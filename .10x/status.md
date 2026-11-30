@@ -10,7 +10,7 @@
 | 3 Planning | ✅ | Task list below |
 | 4 Implementation | 🟡 | Base site done; 6 languages done (379/379 each); design-review fixes done (8 of 8 resolved by the reviewer, plus one settings regression fixed); **new features in progress** |
 | 5 Verification | 🟡 | Security review written (pass); CSP added and verified; QA report pending until the new features land |
-| 6 Delivery | ⬜ | GitHub Pages chosen; repo `bold11/NC-New-Students-Guide` set as remote; push and enable Pages after Phase 5, with the user's final OK |
+| 6 Delivery | 🟡 | User approved (2026-11-30): repo made public, GitHub Pages from `main` /, commits rewritten to the GitHub noreply email. QA report + security review signed off. Live URL: https://bold11.github.io/NC-New-Students-Guide/ |
 
 ## Tasks for the new features (in order)
 1. [ ] Bus data: official route list (502, 503, 509, 60/65, 70/75, 34; NOTL 40/45, 34), stops, U-Pass sign-up wording, customer service number
