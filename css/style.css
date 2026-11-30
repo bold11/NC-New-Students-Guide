@@ -1028,6 +1028,9 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
 .about__name { margin: 0; font-size: 1.059rem; font-weight: 700; }
 .about__made { margin: 2px 0 0; font-size: 0.882rem; color: var(--label-2); }
 .logo { flex: none; display: block; border-radius: 22.5%; }
+@media (prefers-color-scheme: dark) {
+  .logo { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); } /* keeps the navy icon visible on black */
+}
 
 /* ---------- Welcome & setup ---------- */
 .setup {

@@ -58,14 +58,17 @@ FS.icons = {
   clock: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
 };
 
-/* The First Steps Niagara app icon: two lines meeting at your first stop. */
+/* The First Steps Niagara app icon: a student's graduation cap above a short route line,
+   your first steps (two stops done, the ring is your next stop). Original artwork, not the college's logo. */
 FS.logo = function (size) {
   return '<svg class="logo" width="' + size + '" height="' + size + '" viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
     '<rect width="64" height="64" rx="14" fill="#00164d"/>' +
-    '<path d="M9 44h15l11.5-11.5" fill="none" stroke="#97dbf8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<path d="M9 22h17l7.5 7.5" fill="none" stroke="#3d86f0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
-    '<circle cx="9" cy="44" r="3" fill="#fff"/><circle cx="9" cy="22" r="3" fill="#fff"/>' +
-    '<circle cx="41" cy="31" r="7.5" fill="#00164d" stroke="#fff" stroke-width="4"/>' +
-    '<path d="M48.5 31H56" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".35"/>' +
+    '<path d="M32 9.5 56 19.5 32 29.5 8 19.5Z" fill="#fff"/>' +
+    '<path d="M18.5 24.6V33c0 4.1 6 7.4 13.5 7.4S45.5 37.1 45.5 33v-8.4L32 30.2Z" fill="#97dbf8"/>' +
+    '<path d="M53 20.8v10" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<circle cx="53" cy="33.4" r="2.9" fill="#fff"/>' +
+    '<path d="M14 52.5h34" stroke="#3d86f0" stroke-width="4.2" stroke-linecap="round"/>' +
+    '<circle cx="15" cy="52.5" r="3.4" fill="#fff"/><circle cx="29.5" cy="52.5" r="3.4" fill="#fff"/>' +
+    '<circle cx="46" cy="52.5" r="4.9" fill="#00164d" stroke="#fff" stroke-width="2.8"/>' +
     '</svg>';
 };
