@@ -21,7 +21,7 @@ FS.views.checklist = function (params, profile) {
         '<input class="stop__check" type="checkbox" id="chk-' + esc(s.id) + '"' + (done ? ' checked' : '') +
           ' aria-label="' + esc(t('checklist.toggle', { title: title })) + '">' +
         '<a class="stop__link" href="#/step/' + esc(s.id) + '">' +
-          '<span class="stop__title">' + esc(title) + '</span>' +
+          '<span class="stop__head">' + ui.icon(s.icon || 'check', 'stop__icon') + '<span class="stop__title">' + esc(title) + '</span></span>' +
           '<span class="stop__short">' + esc(t('steps.' + s.id + '.short')) + '</span>' +
           ((s.label !== 'all' || s.rulesChange) ? '<span class="stop__meta">' + (s.label !== 'all' ? ui.tag(s.label) : '') +
             (s.rulesChange ? '<span class="stop__rules">' + ui.icon('alert') + '<span class="sr-only">' + esc(t('step.rulesWarning')) + '</span></span>' : '') + '</span>' : '') +

@@ -1,7 +1,7 @@
 /* Offline mode. After the first visit (over https), the site keeps working without internet,
    which helps new arrivals who don't have a phone plan yet.
    When you change any file, raise VERSION so phones download the new files. */
-var VERSION = 'first-steps-2026-11-30-2';
+var VERSION = 'first-steps-2026-11-30-3';
 
 var FILES = [
   './',
@@ -22,6 +22,10 @@ var FILES = [
   'js/storage.js',
   'js/model.js',
   'js/ui.js',
+  'js/map.js',
+  'data/map-places.js',
+  'vendor/leaflet/leaflet.js',
+  'vendor/leaflet/leaflet.css',
   'js/router.js',
   'js/app.js',
   'js/views/onboarding.js',

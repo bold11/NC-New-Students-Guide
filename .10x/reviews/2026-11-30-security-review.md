@@ -29,5 +29,15 @@
 2. **Supply chain:** Inter (OFL) and Lucide icon paths (ISC) are vendored; their licences are in `fonts/OFL.txt` and credited in the README.
 3. **Content integrity:** the biggest real-world risk is **wrong or stale rules**, not code. Mitigated by "last checked" dates, rules-change warnings, `tools/check-links.mjs` and the SRE review cadence.
 
+## Addendum: maps and "About you" (ADR-006, ADR-007)
+| # | Area | Check | Result |
+|---|---|---|---|
+| 13 | CSP change | Only `img-src https://tile.openstreetmap.org` was added. Scripts stay `'self'`: Leaflet is vendored, not loaded from a CDN. | ✅ |
+| 14 | Third-party requests | None until the student taps "Show map" (or enables auto maps). Tile requests reveal IP + viewed area to OSM only; stated in About/privacy text. | ✅ |
+| 15 | Popups and place lists | OSM names and addresses are treated as untrusted. They are escaped in `placeRow()` and the map popup before rendering, and URLs are built with `encodeURIComponent`. | ✅ |
+| 16 | About you data | Optional; stored only in localStorage; validated on read (name ≤40, country ≤56, home id whitelisted, date regex + parse, age enum); escaped on render; wiped by "Erase everything". Gender and full date of birth are deliberately not collected (data minimization). | ✅ |
+| 17 | Data tool | `tools/fetch-places.mjs` sends only addresses and map areas, with a generic user agent. It follows the Nominatim limit of 1 request per second. | ✅ |
+| 18 | Licences | Leaflet BSD-2 (LICENSE vendored); OSM data ODbL credited in the data file, the map attribution and the README. | ✅ |
+
 ## Sign-off
-Security Engineer: approved for release on GitHub Pages.
+Security Engineer: approved for release on GitHub Pages (including the maps and About you addendum).

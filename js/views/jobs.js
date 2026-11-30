@@ -6,9 +6,12 @@ FS.views = FS.views || {};
 FS.views.jobs = function (params, profile) {
   var ui = FS.ui, esc = ui.esc;
   var saved = FS.store.get('jobSearch', null) || {};
+  // Default city: where the student lives (if it's a job-search city), otherwise their campus city.
+  var home = FS.model.about(profile).home;
+  var homeCity = home && FS.jobCities.some(function (c) { return c.id === home.id; }) ? home.id : null;
   var s = {
     what: typeof saved.what === 'string' ? saved.what : '',
-    city: saved.city || FS.campuses[profile.campus].jobCity,
+    city: saved.city || homeCity || FS.campuses[profile.campus].jobCity,
     km: FS.jobDistances.indexOf(saved.km) !== -1 ? saved.km : 10,
     partTime: saved.partTime !== undefined ? !!saved.partTime : true,
   };

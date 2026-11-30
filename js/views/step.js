@@ -22,8 +22,11 @@ FS.views.step = function (params, profile) {
   var total = FS.model.progress(profile).total;
   var parts = [];
 
+  var about = FS.model.about(profile);
+
   // Title block
   parts.push('<header class="large-title large-title--step">' +
+    ui.stepTile(step, 'lg') +
     '<h1>' + esc(get('title')) + '</h1>' +
     '<p class="lead">' + esc(get('short')) + '</p>' +
     '<p class="step-meta">' + ui.phasePill(step.phase) + ui.tag(step.label) +
@@ -35,6 +38,14 @@ FS.views.step = function (params, profile) {
   }
   if (step.rulesChange) {
     parts.push('<p class="callout callout--warn">' + ui.icon('alert') + '<span>' + esc(t('step.rulesWarning')) + '</span></p>');
+  }
+  // Personal notes from "About you" (only when the student told us).
+  var notes = step.notes || [];
+  if (notes.indexOf('under18') !== -1 && about.age === 'under18') {
+    parts.push('<p class="callout callout--info">' + ui.icon('user') + '<span>' + esc(t('step.under18')) + '</span></p>');
+  }
+  if (notes.indexOf('country') !== -1 && about.country && profile.type === 'international') {
+    parts.push('<p class="callout callout--info">' + ui.icon('flag') + '<span>' + esc(t('step.countryLicence', { country: about.country })) + '</span></p>');
   }
 
   // At a glance (rule summary with its check date)
@@ -83,13 +94,24 @@ FS.views.step = function (params, profile) {
     }));
   }
 
+  // Map + list of the nearest places for this step (e.g. Service Canada offices for the SIN).
+  if (step.places && step.places.length) {
+    parts.push(ui.mapSection({
+      key: 'step-' + step.id,
+      types: step.places,
+      perType: step.places.length > 1 ? 4 : 5,
+      profile: profile,
+      title: t('map.stepTitle.' + step.places.join('-')),
+    }));
+  }
+
   var here = '';
   if (step.go) {
     var page = step.go.replace('#/', '');
     var tiles = { jobs: ['briefcase', 'blue'], around: ['bus', 'green'], help: ['lifeBuoy', 'red'] };
     here += ui.row({ href: step.go, tile: tiles[page], title: t('step.go.' + page) });
   }
-  if (step.map) {
+  if (step.map && !step.places) {
     here += ui.row({
       href: FS.mapsUrl(step.map + ' near ' + FS.model.campusAddress(profile)),
       external: true, tile: ['mapPin', 'navy'], title: t('step.map'), sub: ui.campusName(profile),
@@ -133,6 +155,7 @@ FS.views.step = function (params, profile) {
     back: back,
     html: parts.join(''),
     mount: function (root) {
+      FS.map.mount(root);
       root.addEventListener('click', function (e) {
         if (!e.target.closest('[data-action="toggle"]')) return;
         FS.store.setDone(step.id, !FS.store.isDone(step.id));

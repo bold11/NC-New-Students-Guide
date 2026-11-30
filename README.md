@@ -51,6 +51,14 @@ tools/                checkers for links and content (need Node.js)
 
 **Let students report problems:** put a Google Form link in `feedbackUrl` in `js/config.js`.
 
+**Refresh the map places (each term):** run `node tools/fetch-places.mjs`. It rebuilds `data/map-places.js`:
+- **Offices:** Service Canada and ServiceOntario addresses are typed into the tool from the official pages. If an office moves, fix it there first.
+- **Banks, groceries, pharmacies, clinics:** come from OpenStreetMap near each campus.
+
+Then raise `VERSION` in `sw.js`.
+
+**Bus routes:** they're in `data/places.js`, copied word for word from Niagara Transit's Niagara College page. Re-check them every term.
+
 **After changing any file on the live site:** raise `VERSION` in `sw.js` so phones get the new version.
 
 ## Keep it correct
@@ -71,4 +79,6 @@ Offline mode (`sw.js`) turns on automatically on https.
 ## Credits
 
 - Icons: [Lucide](https://lucide.dev) (ISC License).
+- Font: [Inter](https://rsms.me/inter/) (SIL Open Font License, `fonts/OFL.txt`), used where Apple's SF font isn't available.
+- Maps: [Leaflet](https://leafletjs.com) 1.9.4 (BSD-2-Clause, `vendor/leaflet/LICENSE`). Map tiles and place data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors; place data is available under the Open Database License (ODbL). Maps load only when a student taps "Show map".
 - Facts were checked on 2026-11-30 against niagaracollege.ca, international.niagaracollege.ca, canada.ca (IRCC, Service Canada, CRA, FCAC), ontario.ca, nrtransit.ca, good2talk.ca, health811.ontario.ca and jobbank.gc.ca.
