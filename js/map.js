@@ -58,13 +58,15 @@ FS.map = (function () {
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
       }).addTo(map);
       var bounds = [];
+      // Narrow popups that pan clear of the zoom buttons in the top-left corner.
+      var popupOpts = { maxWidth: 230, autoPanPaddingTopLeft: L.point(64, 12), autoPanPaddingBottomRight: L.point(12, 28) };
       if (data.campus) {
         L.marker([data.campus.lat, data.campus.lon], { icon: pin(L, 'campus'), title: data.campus.name, alt: data.campus.name, zIndexOffset: 1000 })
-          .bindPopup(popup(data.campus)).addTo(map);
+          .bindPopup(popup(data.campus), popupOpts).addTo(map);
         bounds.push([data.campus.lat, data.campus.lon]);
       }
       data.places.forEach(function (p) {
-        L.marker([p.lat, p.lon], { icon: pin(L, p.type), title: p.name, alt: p.name }).bindPopup(popup(p)).addTo(map);
+        L.marker([p.lat, p.lon], { icon: pin(L, p.type), title: p.name, alt: p.name }).bindPopup(popup(p), popupOpts).addTo(map);
         bounds.push([p.lat, p.lon]);
       });
       if (bounds.length > 1) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
