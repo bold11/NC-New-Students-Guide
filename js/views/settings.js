@@ -46,6 +46,16 @@ FS.views = FS.views || {};
       ui.aboutFields(profile) +
       '<p class="group__footer">' + esc(t('about.privacy')) + '</p></section>';
 
+    var theme = FS.theme ? FS.theme.get() : 'light';
+    var appearance = ui.group({
+      header: t('settings.appearanceTitle'),
+      body: '<div class="segmented segmented--inset segmented--cell" role="group" aria-label="' + esc(t('settings.appearanceTitle')) + '">' +
+        ['light', 'dark', 'auto'].map(function (v) {
+          var label = { light: 'settings.themeLight', dark: 'settings.themeDark', auto: 'settings.themeAuto' }[v];
+          return '<button type="button" data-theme-choice="' + v + '" aria-pressed="' + (theme === v) + '">' + esc(t(label)) + '</button>';
+        }).join('') + '</div>',
+    });
+
     var maps = ui.group({
       header: t('settings.mapsTitle'),
       body: '<label class="row row--switch" for="set-automaps"><span class="row__text"><span class="row__title">' + esc(t('map.autoShow')) + '</span></span>' +
@@ -92,7 +102,7 @@ FS.views = FS.views || {};
 
     var html =
       '<header class="large-title"><h1>' + esc(t('settings.title')) + '</h1></header>' +
-      language + type + campus + aboutYou + checklist + maps + progress + about;
+      language + appearance + type + campus + aboutYou + checklist + maps + progress + about;
 
     return {
       title: t('settings.title'),
@@ -146,6 +156,16 @@ FS.views = FS.views || {};
           }
         });
         root.addEventListener('click', function (e) {
+          var themeBtn = e.target.closest('[data-theme-choice]');
+          if (themeBtn) {
+            var choice = themeBtn.getAttribute('data-theme-choice');
+            FS.store.set('theme', choice);
+            FS.theme.set(choice);
+            root.querySelectorAll('[data-theme-choice]').forEach(function (b) {
+              b.setAttribute('aria-pressed', String(b === themeBtn));
+            });
+            return;
+          }
           var age = e.target.closest('[data-age]');
           if (age) {
             var on = age.getAttribute('aria-pressed') !== 'true';
@@ -168,6 +188,7 @@ FS.views = FS.views || {};
           } else if (action === 'do-start-over') {
             confirming = null;
             FS.store.clearAll();
+            if (FS.theme) FS.theme.set('light');
             if (FS.views.start.reset) FS.views.start.reset();
             location.hash = '#/start';
           }

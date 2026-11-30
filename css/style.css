@@ -40,8 +40,10 @@
 }
 
 /* ---------- Tokens ---------- */
+/* Light is the default. Dark applies when <html data-theme="dark"> is set by js/theme.js
+   (Settings › Appearance: Light, Dark, or Same as my phone). */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto,
     "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "PingFang SC", "Hiragino Sans GB",
@@ -107,8 +109,8 @@
   --tabbar-h: 50px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+:root[data-theme="dark"] {
+    color-scheme: dark;
     --bg: #000000;
     --cell: #1c1c1e;
     --cell-pressed: #2c2c2e;
@@ -148,7 +150,6 @@
     --line-ongoing: #ff9f0a;
 
     --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.07);
-  }
 }
 
 /* ---------- Base ---------- */
@@ -411,9 +412,7 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
 .tile--indigo { background: #4f46e5; }
 .tile--red { background: #d70015; }
 .tile--gray { background: #6c6c72; }
-@media (prefers-color-scheme: dark) {
-  .tile--navy { background: #1d3f8f; }
-}
+[data-theme="dark"] .tile--navy { background: #1d3f8f; }
 
 /* ---------- Labels (Domestic / International) ---------- */
 .tag {
@@ -531,6 +530,7 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
 }
 .segmented--inset { margin: 0; }
+.segmented--cell { margin: 10px 12px; }
 
 /* Switch */
 .switch {
@@ -1003,7 +1003,7 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-@media (prefers-color-scheme: dark) { .route-no { background: #1d3f8f; } }
+[data-theme="dark"] .route-no { background: #1d3f8f; }
 .route-arrow { width: 16px; height: 16px; vertical-align: -3px; color: var(--label-2); }
 
 /* ---------- Help ---------- */
@@ -1028,9 +1028,7 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
 .about__name { margin: 0; font-size: 1.059rem; font-weight: 700; }
 .about__made { margin: 2px 0 0; font-size: 0.882rem; color: var(--label-2); }
 .logo { flex: none; display: block; border-radius: 22.5%; }
-@media (prefers-color-scheme: dark) {
-  .logo { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); } /* keeps the navy icon visible on black */
-}
+[data-theme="dark"] .logo { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); } /* keeps the navy icon visible on black */
 
 /* ---------- Welcome & setup ---------- */
 .setup {
@@ -1243,11 +1241,9 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
 /* OpenStreetMap, toned down to a calm, Apple-like look (and dimmed in dark mode) */
 .mapbox .leaflet-container { font-family: var(--font); background: var(--tint-soft); }
 .mapbox .leaflet-tile-pane { filter: saturate(0.35) contrast(0.95) brightness(1.04); }
-@media (prefers-color-scheme: dark) {
-  .mapbox .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.85) contrast(0.92); }
-  .mapbox .leaflet-control-attribution { background: rgba(28, 28, 30, 0.8); color: var(--label-2); }
-  .mapbox .leaflet-bar a { background: var(--cell); color: var(--label); border-color: var(--separator); }
-}
+[data-theme="dark"] .mapbox .leaflet-tile-pane { filter: invert(1) hue-rotate(180deg) saturate(0.35) brightness(0.85) contrast(0.92); }
+[data-theme="dark"] .mapbox .leaflet-control-attribution { background: rgba(28, 28, 30, 0.8); color: var(--label-2); }
+[data-theme="dark"] .mapbox .leaflet-bar a { background: var(--cell); color: var(--label); border-color: var(--separator); }
 .mapbox .leaflet-control-attribution { font-size: 10px; }
 .mapbox .leaflet-control-attribution a { color: var(--tint); }
 .mapbox .leaflet-bar { border: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); border-radius: 10px; overflow: hidden; }
