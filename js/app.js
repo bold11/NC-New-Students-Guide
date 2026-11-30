@@ -36,7 +36,8 @@ FS.app = {
   },
 
   start: function () {
-    var lang = FS.store.lang() || FS.i18n.detect();
+    // English is the default; students can pick another language on the first screen or in Settings.
+    var lang = FS.store.lang() || 'en';
     FS.i18n.use(lang).then(function () {
       FS.app.renderChrome();
       FS.router.start();

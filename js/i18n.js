@@ -46,14 +46,6 @@ FS.i18n = (function () {
       return v.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
     },
 
-    // Guess a language from the phone's settings, only among ready languages.
-    detect: function () {
-      var wanted = (navigator.languages || [navigator.language || 'en']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
-      var ready = this.ready().map(function (l) { return l.code; });
-      for (var i = 0; i < wanted.length; i++) if (ready.indexOf(wanted[i]) !== -1) return wanted[i];
-      return 'en';
-    },
-
     // Loads lang/<code>.js (a classic script, so it also works when opened as a file) and switches to it.
     use: function (code) {
       var lang = info(code);
