@@ -1,0 +1,137 @@
+/* #/settings: language, student type, campus, progress and about. */
+window.FS = window.FS || {};
+FS.views = FS.views || {};
+
+(function () {
+  var confirming = null; // 'reset' | 'startOver' | null
+
+  FS.views.settings = function (params, profile) {
+    var ui = FS.ui, esc = ui.esc;
+
+    function choice(name, value, title, sub, checked, lead) {
+      var id = 'set-' + name + '-' + value;
+      return '<label class="row choice" for="' + id + '">' + (lead || '') +
+        '<input class="choice__input" type="radio" name="' + name + '" id="' + id + '" value="' + esc(value) + '"' + (checked ? ' checked' : '') + '>' +
+        '<span class="row__text"><span class="row__title">' + esc(title) + '</span>' +
+        (sub ? '<span class="row__sub">' + esc(sub) + '</span>' : '') + '</span>' +
+        ui.icon('check', 'choice__check') + '</label>';
+    }
+
+    var langs = FS.i18n.ready();
+    var language = langs.length > 1 ? ui.group({
+      header: t('settings.languageTitle'),
+      body: '<div role="radiogroup" aria-label="' + esc(t('settings.languageTitle')) + '">' + langs.map(function (l) {
+        return choice('lang', l.code, l.name, l.draft ? t('common.draft') : '', FS.i18n.code() === l.code);
+      }).join('') + '</div>',
+    }) : '';
+
+    var type = ui.group({
+      header: t('settings.typeTitle'),
+      body: '<div role="radiogroup" aria-label="' + esc(t('settings.typeTitle')) + '">' +
+        choice('type', 'domestic', t('labels.domesticStudent'), t('labels.domesticLong'), profile.type === 'domestic', ui.tag('domestic').replace('class="tag', 'class="tag tag--lead')) +
+        choice('type', 'international', t('labels.internationalStudent'), t('labels.internationalLong'), profile.type === 'international', ui.tag('international').replace('class="tag', 'class="tag tag--lead')) +
+      '</div>',
+    });
+
+    var campus = ui.group({
+      header: t('settings.campusTitle'),
+      body: '<div role="radiogroup" aria-label="' + esc(t('settings.campusTitle')) + '">' + ['welland', 'notl'].map(function (c) {
+        return choice('campus', c, t('campuses.' + c), FS.campuses[c].address, profile.campus === c);
+      }).join('') + '</div>',
+    });
+
+    var checklist = ui.group({
+      header: t('settings.checklistTitle'),
+      body: '<label class="row row--switch" for="set-showall"><span class="row__text"><span class="row__title">' + esc(t('settings.showAll')) + '</span></span>' +
+        '<input class="switch" type="checkbox" id="set-showall" role="switch"' + (FS.model.showAll() ? ' checked' : '') + '></label>',
+      footer: t('settings.showAllFooter'),
+    });
+
+    function confirmPanel(kind) {
+      return '<div class="confirm" role="group" aria-labelledby="confirm-text">' +
+        '<p class="confirm__text" id="confirm-text">' + esc(t(kind === 'reset' ? 'settings.resetText' : 'settings.startOverText')) + '</p>' +
+        '<div class="confirm__actions">' +
+          '<button class="btn btn--tinted" type="button" data-action="cancel">' + esc(t('settings.cancel')) + '</button>' +
+          '<button class="btn btn--destructive" type="button" data-action="' + (kind === 'reset' ? 'do-reset' : 'do-start-over') + '">' +
+            esc(t(kind === 'reset' ? 'settings.resetYes' : 'settings.startOverYes')) + '</button>' +
+        '</div></div>';
+    }
+
+    var progress = ui.group({
+      header: t('settings.progressTitle'),
+      body:
+        ui.row({ button: true, attrs: ' data-action="ask-reset" aria-expanded="' + (confirming === 'reset') + '"', title: t('settings.reset'), cls: 'row--destructive', tile: ['rotate', 'red'], accessory: '' }) +
+        (confirming === 'reset' ? confirmPanel('reset') : '') +
+        ui.row({ button: true, attrs: ' data-action="ask-start-over" aria-expanded="' + (confirming === 'startOver') + '"', title: t('settings.startOver'), cls: 'row--destructive', tile: ['rotate', 'gray'], accessory: '' }) +
+        (confirming === 'startOver' ? confirmPanel('startOver') : ''),
+    });
+
+    var about = ui.group({
+      header: t('settings.aboutTitle'),
+      body:
+        '<div class="about">' + FS.logo(56) +
+          '<div><p class="about__name">' + esc(t('app.name')) + '</p><p class="about__made">' + esc(t('settings.madeBy')) + '</p></div></div>' +
+        '<p class="cell-text">' + esc(t('settings.aboutText')) + '</p>' +
+        '<p class="cell-text">' + esc(t('settings.privacyText')) + '</p>' +
+        (FS.config.feedbackUrl ? ui.row({ href: FS.config.feedbackUrl, external: true, tile: ['flag', 'gray'], title: t('settings.feedback') }) : ''),
+      footer: t('settings.reviewed', { date: ui.date(FS.config.contentReviewed) }),
+    });
+
+    var html =
+      '<header class="large-title"><h1>' + esc(t('settings.title')) + '</h1></header>' +
+      language + type + campus + checklist + progress + about;
+
+    return {
+      title: t('settings.title'),
+      tab: null,
+      back: { href: '#/', label: t('nav.home') },
+      html: html,
+      mount: function (root) {
+        root.addEventListener('change', function (e) {
+          var el = e.target;
+          if (el.id === 'set-showall') {
+            FS.store.set('showAll', el.checked);
+            return;
+          }
+          if (!el.classList.contains('choice__input')) return;
+          if (el.name === 'lang') {
+            FS.i18n.use(el.value).then(function () {
+              FS.store.setLang(el.value);
+              FS.app.renderChrome();
+              FS.router.refresh({ focus: '#set-lang-' + el.value });
+            });
+          } else {
+            var change = {};
+            change[el.name] = el.value;
+            FS.store.setProfile(change);
+            if (el.name === 'campus') {
+              // A new campus means a new default city for job searches.
+              var js = FS.store.get('jobSearch', null);
+              if (js) { js.city = FS.campuses[el.value].jobCity; FS.store.set('jobSearch', js); }
+            }
+            FS.router.refresh({ focus: '#' + el.id });
+          }
+        });
+        root.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          if (action === 'ask-reset') { confirming = confirming === 'reset' ? null : 'reset'; FS.router.refresh({ focus: '[data-action="' + (confirming ? 'cancel' : 'ask-reset') + '"]' }); }
+          else if (action === 'ask-start-over') { confirming = confirming === 'startOver' ? null : 'startOver'; FS.router.refresh({ focus: '[data-action="' + (confirming ? 'cancel' : 'ask-start-over') + '"]' }); }
+          else if (action === 'cancel') { var was = confirming; confirming = null; FS.router.refresh({ focus: '[data-action="' + (was === 'reset' ? 'ask-reset' : 'ask-start-over') + '"]' }); }
+          else if (action === 'do-reset') {
+            confirming = null;
+            FS.store.resetProgress();
+            FS.router.refresh({ focus: '[data-action="ask-reset"]' });
+            FS.app.announce(t('settings.resetDone'));
+          } else if (action === 'do-start-over') {
+            confirming = null;
+            FS.store.clearAll();
+            if (FS.views.start.reset) FS.views.start.reset();
+            location.hash = '#/start';
+          }
+        });
+      },
+    };
+  };
+})();

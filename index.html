@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en-CA" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>First Steps Niagara</title>
+  <meta name="description" content="A student-made checklist for new Niagara College students: SIN, bank, phone, health insurance, bus pass, jobs near campus and help, with links to the official pages.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="First Steps">
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<!--
+THESIS: Your first semester as one transit line in Niagara College navy: phases are coloured lines, steps are stops, the ring is your next stop. Refuses the stock onboarding checklist of identical cards and a progress ring.
+OWN-WORLD: Apple iOS grammar (system SF type, large titles, inset grouped lists, switches, segmented controls, frosted tab bar) on #F2F2F7 and white; NC navy #00164D hero and pass cards; NC blue tint; four line inks (indigo, cyan, green, orange); white station rings.
+STORY: A tired newcomer sees exactly one next stop, does it with the official link, taps done, and watches the line light up behind them.
+FIRST VIEWPORT: Large title "Next stop", type and campus beneath; navy card with the step title, one short line, phase and label chips, Open step and Mark as done, and the route strip across the card's foot.
+FORM: Midnight Transit Map (user-chosen challenger), re-rendered Apple-simple at the user's request; seed 0c1ec2ca.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->
+  <a class="skip-link" href="#app">Skip to content</a>
+
+  <div class="navbar" id="navbar">
+    <div class="navbar__inner">
+      <div class="navbar__left"></div>
+      <div class="navbar__title" aria-hidden="true"></div>
+      <div class="navbar__right"></div>
+    </div>
+  </div>
+
+  <main id="app" tabindex="-1">
+    <noscript>
+      <p class="noscript">First Steps Niagara needs JavaScript to show your checklist. Please turn JavaScript on, or open the official Niagara College site: https://www.niagaracollege.ca</p>
+    </noscript>
+  </main>
+
+  <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Classic scripts (not modules) so the site also works when index.html is opened as a file. Order matters. -->
+  <script src="js/config.js"></script>
+  <script src="js/icons.js"></script>
+  <script src="data/links.js"></script>
+  <script src="data/places.js"></script>
+  <script src="data/steps.js"></script>
+  <script src="data/job-boards.js"></script>
+  <script src="data/help.js"></script>
+  <script src="lang/en.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/model.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/views/onboarding.js"></script>
+  <script src="js/views/home.js"></script>
+  <script src="js/views/checklist.js"></script>
+  <script src="js/views/step.js"></script>
+  <script src="js/views/jobs.js"></script>
+  <script src="js/views/around.js"></script>
+  <script src="js/views/help.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

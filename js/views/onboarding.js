@@ -1,0 +1,139 @@
+/* #/start: first-time setup, one question per screen (language, student type, campus). */
+window.FS = window.FS || {};
+FS.views = FS.views || {};
+
+(function () {
+  var esc = FS.ui.esc;
+  var state = null;
+
+  function pages() {
+    var list = ['welcome'];
+    if (FS.i18n.ready().length > 1) list.push('language');
+    return list.concat(['type', 'campus']);
+  }
+
+  function choice(name, value, title, sub, checked, extra) {
+    var id = 'opt-' + name + '-' + value;
+    return '<label class="row choice" for="' + id + '">' +
+      (extra || '') +
+      '<input class="choice__input" type="radio" name="' + name + '" id="' + id + '" value="' + esc(value) + '"' + (checked ? ' checked' : '') + '>' +
+      '<span class="row__text"><span class="row__title">' + esc(title) + '</span>' +
+      (sub ? '<span class="row__sub">' + esc(sub) + '</span>' : '') + '</span>' +
+      FS.ui.icon('check', 'choice__check') +
+      '</label>';
+  }
+
+  FS.views.start = function () {
+    var existing = FS.store.profile();
+    if (!state) state = { page: 0, draft: Object.assign({}, existing || {}, { lang: FS.i18n.code() }) };
+    var list = pages();
+    if (state.page >= list.length) state.page = list.length - 1;
+    var page = list[state.page];
+    var d = state.draft;
+    var html;
+
+    if (page === 'welcome') {
+      var features = FS.i18n.get('onboarding.features') || [];
+      var icons = ['checklist', 'shield', 'mapPin', 'lock'];
+      html = '<div class="setup setup--welcome">' +
+        '<div class="setup__body">' +
+          '<div class="setup__icon">' + FS.logo(88) + '</div>' +
+          '<h1 class="setup__title">' + esc(t('onboarding.welcomeTitle')) + '</h1>' +
+          '<p class="setup__text">' + esc(t('onboarding.welcomeText')) + '</p>' +
+          '<ul class="features">' + features.map(function (f, i) {
+            return '<li class="feature">' + FS.ui.icon(icons[i] || 'check', 'feature__icon') +
+              '<span><strong>' + esc(f.title) + '</strong><span>' + esc(f.text) + '</span></span></li>';
+          }).join('') + '</ul>' +
+        '</div>' +
+        '<div class="setup__actions">' +
+          '<button class="btn btn--filled btn--large btn--block" type="button" data-action="next">' + esc(t('onboarding.start')) + '</button>' +
+          '<p class="setup__note">' + esc(t('app.notOfficial')) + '</p>' +
+        '</div>' +
+      '</div>';
+    } else {
+      var title, text, body, ready;
+      if (page === 'language') {
+        title = t('onboarding.languageTitle');
+        text = '';
+        body = FS.i18n.ready().map(function (l) {
+          return choice('lang', l.code, l.name, l.draft ? t('common.draft') : '', d.lang === l.code);
+        }).join('');
+        ready = !!d.lang;
+      } else if (page === 'type') {
+        title = t('onboarding.typeTitle');
+        text = t('onboarding.typeText');
+        body = choice('type', 'domestic', t('labels.domesticStudent'), t('labels.domesticLong'), d.type === 'domestic', FS.ui.tag('domestic').replace('class="tag', 'class="tag tag--lead')) +
+               choice('type', 'international', t('labels.internationalStudent'), t('labels.internationalLong'), d.type === 'international', FS.ui.tag('international').replace('class="tag', 'class="tag tag--lead'));
+        ready = !!d.type;
+      } else {
+        title = t('onboarding.campusTitle');
+        text = t('onboarding.campusText');
+        body = ['welland', 'notl'].map(function (c) {
+          return choice('campus', c, t('campuses.' + c), FS.campuses[c].address, d.campus === c, FS.ui.tile('mapPin', c === 'welland' ? 'navy' : 'blue'));
+        }).join('');
+        ready = !!d.campus;
+      }
+      var isLast = state.page === list.length - 1;
+      html = '<div class="setup">' +
+        '<div class="setup__top">' +
+          '<button class="navbar__back" type="button" data-action="back">' + FS.ui.icon('chevronLeft') + '<span>' + esc(t('onboarding.back')) + '</span></button>' +
+          '<span class="setup__count">' + esc(t('onboarding.stepOf', { n: state.page, total: list.length - 1 })) + '</span>' +
+        '</div>' +
+        '<div class="setup__body">' +
+          '<h1 class="setup__title" id="setup-title">' + esc(title) + '</h1>' +
+          (text ? '<p class="setup__text">' + esc(text) + '</p>' : '') +
+          '<div class="group__body choices" role="radiogroup" aria-labelledby="setup-title">' + body + '</div>' +
+        '</div>' +
+        '<div class="setup__actions">' +
+          '<button class="btn btn--filled btn--large btn--block" type="button" data-action="next"' + (ready ? '' : ' disabled') + '>' +
+            esc(isLast ? t('onboarding.finish') : t('onboarding.continue')) + '</button>' +
+          '<p class="setup__note">' + FS.ui.icon('lock') + ' ' + esc(t('onboarding.privacy')) + '</p>' +
+        '</div>' +
+      '</div>';
+    }
+
+    return {
+      title: t('app.name'),
+      chrome: false,
+      html: html,
+      mount: function (root) {
+        root.addEventListener('change', function (e) {
+          var input = e.target;
+          if (!input.classList.contains('choice__input')) return;
+          d[input.name] = input.value;
+          var next = root.querySelector('[data-action="next"]');
+          if (next) next.disabled = false;
+          if (input.name === 'lang') {
+            FS.i18n.use(input.value).then(function () {
+              FS.store.setLang(input.value);
+              FS.app.renderChrome();
+              FS.router.refresh({ focus: '#opt-lang-' + input.value });
+            });
+          }
+        });
+        root.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          var action = btn.getAttribute('data-action');
+          if (action === 'back') {
+            state.page = Math.max(0, state.page - 1);
+            FS.router.refresh({ keepScroll: false, focus: 'h1' });
+          } else if (action === 'next') {
+            if (state.page < pages().length - 1) {
+              state.page++;
+              FS.router.refresh({ keepScroll: false, focus: 'h1' });
+            } else {
+              FS.store.setProfile({ lang: d.lang || FS.i18n.code(), type: d.type, campus: d.campus });
+              FS.store.setLang(d.lang || FS.i18n.code());
+              state = null;
+              location.hash = '#/';
+            }
+          }
+        });
+      },
+    };
+  };
+
+  // Called from Settings > Start over.
+  FS.views.start.reset = function () { state = null; };
+})();
