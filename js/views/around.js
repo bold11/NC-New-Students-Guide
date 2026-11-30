@@ -8,8 +8,6 @@ FS.views.around = function (params, profile) {
   var address = campus.address;
 
   var pass = '<section class="pass" aria-labelledby="pass-title">' +
-    '<div class="pass__head"><span class="pass__badge">' + ui.icon('bus') + '</span>' +
-      '<span class="pass__where">' + esc(t('around.passWhere')) + '</span></div>' +
     '<h2 class="pass__title" id="pass-title">' + esc(t('around.passTitle')) + '</h2>' +
     '<p class="pass__text">' + esc(t('around.passText')) + '</p>' +
     '<div class="pass__stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +

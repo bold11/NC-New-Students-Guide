@@ -31,7 +31,10 @@ FS.store = (function () {
     // { lang: 'en', type: 'domestic' | 'international', campus: 'welland' | 'notl' }
     profile: function () {
       var p = load().profile;
-      return p && p.type && p.campus ? p : null;
+      // Only accept known values, so an old or edited profile sends the student back to setup instead of breaking a page.
+      var okType = p && (p.type === 'domestic' || p.type === 'international');
+      var okCampus = p && FS.campuses && Object.prototype.hasOwnProperty.call(FS.campuses, p.campus);
+      return okType && okCampus ? p : null;
     },
     setProfile: function (changes) {
       var d = load();

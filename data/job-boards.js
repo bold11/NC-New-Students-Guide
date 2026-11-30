@@ -20,7 +20,7 @@ FS.jobBoards = [
   {
     id: 'jobbank',
     icon: 'landmark',
-    tile: 'red',
+    tile: 'indigo',
     partTime: false, // Job Bank has no part-time filter in its link
     url: function (s) {
       // Job Bank finds places by postal code; d = distance in km.

@@ -40,11 +40,11 @@ FS.mapSearches = [
   { id: 'grocery', icon: 'cart', tile: 'green', query: 'grocery store' },
   { id: 'intlGrocery', icon: 'store', tile: 'orange', query: 'international grocery store' },
   { id: 'halal', icon: 'store', tile: 'teal', query: 'halal grocery' },
-  { id: 'pharmacy', icon: 'pill', tile: 'red', query: 'pharmacy' },
-  { id: 'clinic', icon: 'heartPulse', tile: 'pink', query: 'walk-in clinic' },
-  { id: 'bank', icon: 'landmark', tile: 'blue', query: 'bank' },
+  { id: 'pharmacy', icon: 'pill', tile: 'indigo', query: 'pharmacy' },
+  { id: 'clinic', icon: 'heartPulse', tile: 'blue', query: 'walk-in clinic' },
+  { id: 'bank', icon: 'landmark', tile: 'navy', query: 'bank' },
   { id: 'serviceCanada', icon: 'idCard', tile: 'indigo', query: 'Service Canada office' },
-  { id: 'thrift', icon: 'shirt', tile: 'purple', query: 'thrift store' },
+  { id: 'thrift', icon: 'shirt', tile: 'orange', query: 'thrift store' },
 ];
 
 // Builds a Google Maps search link. No API key is needed for this link format.

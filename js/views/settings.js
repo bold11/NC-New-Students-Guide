@@ -8,12 +8,14 @@ FS.views = FS.views || {};
   FS.views.settings = function (params, profile) {
     var ui = FS.ui, esc = ui.esc;
 
-    function choice(name, value, title, sub, checked, lead) {
+    // meta = a tag shown under the title, so every title starts at the same place.
+    function choice(name, value, title, sub, checked, meta) {
       var id = 'set-' + name + '-' + value;
-      return '<label class="row choice" for="' + id + '">' + (lead || '') +
+      return '<label class="row choice" for="' + id + '">' +
         '<input class="choice__input" type="radio" name="' + name + '" id="' + id + '" value="' + esc(value) + '"' + (checked ? ' checked' : '') + '>' +
         '<span class="row__text"><span class="row__title">' + esc(title) + '</span>' +
-        (sub ? '<span class="row__sub">' + esc(sub) + '</span>' : '') + '</span>' +
+        (sub ? '<span class="row__sub">' + esc(sub) + '</span>' : '') +
+        (meta ? '<span class="row__meta">' + meta + '</span>' : '') + '</span>' +
         ui.icon('check', 'choice__check') + '</label>';
     }
 
@@ -28,8 +30,8 @@ FS.views = FS.views || {};
     var type = ui.group({
       header: t('settings.typeTitle'),
       body: '<div role="radiogroup" aria-label="' + esc(t('settings.typeTitle')) + '">' +
-        choice('type', 'domestic', t('labels.domesticStudent'), t('labels.domesticLong'), profile.type === 'domestic', ui.tag('domestic').replace('class="tag', 'class="tag tag--lead')) +
-        choice('type', 'international', t('labels.internationalStudent'), t('labels.internationalLong'), profile.type === 'international', ui.tag('international').replace('class="tag', 'class="tag tag--lead')) +
+        choice('type', 'domestic', t('labels.domesticStudent'), t('labels.domesticLong'), profile.type === 'domestic', ui.tag('domestic')) +
+        choice('type', 'international', t('labels.internationalStudent'), t('labels.internationalLong'), profile.type === 'international', ui.tag('international')) +
       '</div>',
     });
 
@@ -60,9 +62,9 @@ FS.views = FS.views || {};
     var progress = ui.group({
       header: t('settings.progressTitle'),
       body:
-        ui.row({ button: true, attrs: ' data-action="ask-reset" aria-expanded="' + (confirming === 'reset') + '"', title: t('settings.reset'), cls: 'row--destructive', tile: ['rotate', 'red'], accessory: '' }) +
+        ui.row({ button: true, attrs: ' data-action="ask-reset" aria-expanded="' + (confirming === 'reset') + '"', title: t('settings.reset'), sub: t('settings.resetSub'), cls: 'row--destructive', tile: ['rotate', 'orange'], accessory: '' }) +
         (confirming === 'reset' ? confirmPanel('reset') : '') +
-        ui.row({ button: true, attrs: ' data-action="ask-start-over" aria-expanded="' + (confirming === 'startOver') + '"', title: t('settings.startOver'), cls: 'row--destructive', tile: ['rotate', 'gray'], accessory: '' }) +
+        ui.row({ button: true, attrs: ' data-action="ask-start-over" aria-expanded="' + (confirming === 'startOver') + '"', title: t('settings.startOver'), sub: t('settings.startOverSub'), cls: 'row--destructive', tile: ['trash', 'gray'], accessory: '' }) +
         (confirming === 'startOver' ? confirmPanel('startOver') : ''),
     });
 
@@ -83,7 +85,7 @@ FS.views = FS.views || {};
 
     return {
       title: t('settings.title'),
-      tab: null,
+      tab: 'settings',
       back: { href: '#/', label: t('nav.home') },
       html: html,
       mount: function (root) {

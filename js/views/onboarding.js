@@ -12,13 +12,15 @@ FS.views = FS.views || {};
     return list.concat(['type', 'campus']);
   }
 
-  function choice(name, value, title, sub, checked, extra) {
+  // extra = a leading tile (same width on every row); meta = a tag shown under the title.
+  function choice(name, value, title, sub, checked, extra, meta) {
     var id = 'opt-' + name + '-' + value;
     return '<label class="row choice" for="' + id + '">' +
       (extra || '') +
       '<input class="choice__input" type="radio" name="' + name + '" id="' + id + '" value="' + esc(value) + '"' + (checked ? ' checked' : '') + '>' +
       '<span class="row__text"><span class="row__title">' + esc(title) + '</span>' +
-      (sub ? '<span class="row__sub">' + esc(sub) + '</span>' : '') + '</span>' +
+      (sub ? '<span class="row__sub">' + esc(sub) + '</span>' : '') +
+      (meta ? '<span class="row__meta">' + meta + '</span>' : '') + '</span>' +
       FS.ui.icon('check', 'choice__check') +
       '</label>';
   }
@@ -62,8 +64,8 @@ FS.views = FS.views || {};
       } else if (page === 'type') {
         title = t('onboarding.typeTitle');
         text = t('onboarding.typeText');
-        body = choice('type', 'domestic', t('labels.domesticStudent'), t('labels.domesticLong'), d.type === 'domestic', FS.ui.tag('domestic').replace('class="tag', 'class="tag tag--lead')) +
-               choice('type', 'international', t('labels.internationalStudent'), t('labels.internationalLong'), d.type === 'international', FS.ui.tag('international').replace('class="tag', 'class="tag tag--lead'));
+        body = choice('type', 'domestic', t('labels.domesticStudent'), t('labels.domesticLong'), d.type === 'domestic', '', FS.ui.tag('domestic')) +
+               choice('type', 'international', t('labels.internationalStudent'), t('labels.internationalLong'), d.type === 'international', '', FS.ui.tag('international'));
         ready = !!d.type;
       } else {
         title = t('onboarding.campusTitle');

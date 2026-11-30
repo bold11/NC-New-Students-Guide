@@ -12,7 +12,7 @@ FS.helpContacts = [
 ];
 
 FS.helpCollege = [
-  { id: 'hwas', tile: 'pink', icon: 'heartPulse', link: 'ncHwas' },
+  { id: 'hwas', tile: 'teal', icon: 'heartPulse', link: 'ncHwas' },
   { id: 'intlServices', tile: 'blue', icon: 'globe', link: 'ncIntlResources', email: 'international@niagaracollege.ca', label: 'international' },
   { id: 'intlAdvising', tile: 'indigo', icon: 'graduationCap', link: 'ncIntlAdvising', label: 'international' },
   { id: 'ncsac', tile: 'orange', icon: 'users', link: 'ncsac' },

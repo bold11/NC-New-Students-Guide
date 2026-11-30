@@ -21,10 +21,10 @@ FS.config = {
   // draft: true shows a "draft translation" note until a native speaker has reviewed it.
   languages: [
     { code: 'en', name: 'English', htmlLang: 'en-CA', ready: true, draft: false },
-    { code: 'fr', name: 'Français', htmlLang: 'fr-CA', ready: false, draft: true },
-    { code: 'hi', name: 'हिन्दी', htmlLang: 'hi', ready: false, draft: true },
-    { code: 'pa', name: 'ਪੰਜਾਬੀ', htmlLang: 'pa', ready: false, draft: true },
-    { code: 'zh', name: '简体中文', htmlLang: 'zh-Hans', ready: false, draft: true },
-    { code: 'mn', name: 'Монгол', htmlLang: 'mn', ready: false, draft: true },
+    { code: 'fr', name: 'Français', htmlLang: 'fr-CA', ready: true, draft: true },
+    { code: 'hi', name: 'हिन्दी', htmlLang: 'hi', ready: true, draft: true },
+    { code: 'pa', name: 'ਪੰਜਾਬੀ', htmlLang: 'pa', ready: true, draft: true },
+    { code: 'zh', name: '简体中文', htmlLang: 'zh-Hans', ready: true, draft: true },
+    { code: 'mn', name: 'Монгол', htmlLang: 'mn', ready: true, draft: true },
   ],
 };

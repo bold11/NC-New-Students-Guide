@@ -1,7 +1,7 @@
 /* Offline mode. After the first visit (over https), the site keeps working without internet,
    which helps new arrivals who don't have a phone plan yet.
    When you change any file, raise VERSION so phones download the new files. */
-var VERSION = 'first-steps-2026-11-30-1';
+var VERSION = 'first-steps-2026-11-30-2';
 
 var FILES = [
   './',
@@ -10,6 +10,12 @@ var FILES = [
   'css/style.css',
   'img/icon.svg',
   'img/icon-180.png',
+  'img/icon-192.png',
+  'img/icon-512.png',
+  'fonts/inter-latin.woff2',
+  'fonts/inter-latin-ext.woff2',
+  'fonts/inter-cyrillic.woff2',
+  'fonts/inter-cyrillic-ext.woff2',
   'js/config.js',
   'js/icons.js',
   'js/i18n.js',
@@ -32,6 +38,11 @@ var FILES = [
   'data/job-boards.js',
   'data/help.js',
   'lang/en.js',
+  'lang/fr.js',
+  'lang/hi.js',
+  'lang/pa.js',
+  'lang/zh.js',
+  'lang/mn.js',
 ];
 
 self.addEventListener('install', function (event) {

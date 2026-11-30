@@ -13,10 +13,16 @@ FS.app = {
     ];
     var nav = document.getElementById('tabbar');
     nav.setAttribute('aria-label', t('nav.main'));
-    nav.innerHTML = tabs.map(function (tab) {
-      return '<a href="' + tab.href + '" data-tab="' + tab.id + '">' + FS.ui.icon(tab.icon) +
-        '<span>' + FS.ui.esc(t('nav.' + tab.id)) + '</span></a>';
-    }).join('');
+    // The brand only shows when the tab bar becomes a sidebar on wide screens.
+    nav.innerHTML = '<a class="tabbar__brand" href="#/" tabindex="-1" aria-hidden="true">' + FS.logo(34) +
+      '<span>' + FS.ui.esc(t('app.name')) + '</span></a>' +
+      tabs.map(function (tab) {
+        return '<a href="' + tab.href + '" data-tab="' + tab.id + '">' + FS.ui.icon(tab.icon) +
+          '<span>' + FS.ui.esc(t('nav.' + tab.id)) + '</span></a>';
+      }).join('') +
+      // Settings sits at the bottom of the sidebar on wide screens (on phones it's the gear at the top).
+      '<a class="tabbar__settings" href="#/settings" data-tab="settings">' + FS.ui.icon('settings') +
+        '<span>' + FS.ui.esc(t('nav.settings')) + '</span></a>';
     document.querySelector('.skip-link').textContent = t('nav.skip');
   },
 

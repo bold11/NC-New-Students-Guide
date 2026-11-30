@@ -2,15 +2,52 @@
    Apple-style simplicity (system type, large titles, inset grouped lists) in Niagara College colours,
    with one signature idea: your checklist is a transit line. */
 
+/* ---------- Fonts ----------
+   iPhone, iPad and Mac use Apple's own SF font. Everywhere else (Windows, Android) we use
+   Inter (OFL licence, fonts/OFL.txt), the closest free match to SF, stored with the site so it
+   works offline. Hindi, Punjabi and Chinese text falls back to the phone's own fonts. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/inter-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("../fonts/inter-cyrillic-ext.woff2") format("woff2");
+  unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+}
+
 /* ---------- Tokens ---------- */
 :root {
   color-scheme: light dark;
 
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto,
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto,
     "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", "Segoe UI", system-ui,
-    Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "PingFang SC",
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI Variable Display", "Segoe UI",
+    system-ui, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Gurmukhi", "PingFang SC",
     "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
 
   /* iOS surfaces */
@@ -48,11 +85,11 @@
   --orange: #b54200;
   --orange-soft: #fff1e0;
 
-  /* Labels */
-  --dom-bg: #fde8e8;
-  --dom-fg: #b3261e;
-  --intl-bg: #e7ecf8;
-  --intl-fg: #00164d;
+  /* Labels: Domestic = sky chip, International = solid navy chip (shapes differ too) */
+  --dom-bg: #dff2fc;
+  --dom-fg: #0b4f73;
+  --intl-bg: #00164d;
+  --intl-fg: #ffffff;
 
   /* Transit lines: one colour per phase */
   --line-before: #4f46e5;
@@ -100,10 +137,10 @@
     --orange: #ffb340;
     --orange-soft: rgba(255, 159, 10, 0.16);
 
-    --dom-bg: rgba(255, 105, 97, 0.18);
-    --dom-fg: #ff9b94;
-    --intl-bg: rgba(108, 178, 255, 0.18);
-    --intl-fg: #a9d1ff;
+    --dom-bg: rgba(90, 200, 250, 0.18);
+    --dom-fg: #8fd8fb;
+    --intl-bg: #1d3f8f;
+    --intl-fg: #ffffff;
 
     --line-before: #8b85ff;
     --line-week1: #5ac8fa;
@@ -272,7 +309,7 @@ h1[tabindex="-1"]:focus-visible, h2[tabindex="-1"]:focus-visible { outline: none
   font-size: 2rem;
   line-height: 1.18;
   font-weight: 700;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 .large-title__sub { margin: 4px 0 0; color: var(--label-2); font-size: 0.882rem; }
@@ -364,16 +401,16 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
   background: #8e8e93;
 }
 .tile .icon { width: 18px; height: 18px; stroke-width: 2.2; }
-.tile--blue { background: #0a84ff; }
+/* Tiles use only the site's palette: NC navy and blue, the four line inks,
+   and red for emergencies only. */
+.tile--blue { background: #0a5bc4; }
 .tile--navy { background: #00164d; }
-.tile--green { background: #34c759; }
-.tile--red { background: #ff3b30; }
-.tile--orange { background: #ff9500; }
-.tile--teal { background: #30b0c7; }
-.tile--indigo { background: #5856d6; }
-.tile--pink { background: #ff2d55; }
-.tile--purple { background: #af52de; }
-.tile--gray { background: #8e8e93; }
+.tile--green { background: #1f9d55; }
+.tile--orange { background: #d9730d; }
+.tile--teal { background: #0e8fc7; }
+.tile--indigo { background: #4f46e5; }
+.tile--red { background: #d70015; }
+.tile--gray { background: #6c6c72; }
 @media (prefers-color-scheme: dark) {
   .tile--navy { background: #1d3f8f; }
 }
@@ -608,17 +645,23 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
 .hero--done .hero__line { margin-top: 22px; }
 
 /* The route strip: done stops are filled, the ring is your next stop,
-   and the line only lights up behind you. */
-.route { display: flex; align-items: center; height: 22px; overflow: hidden; padding: 0 1px; }
-@media (max-width: 370px) {
-  .route .route__stop { width: 7px; height: 7px; box-shadow: inset 0 0 0 1.5px var(--c); }
-  .route .route__stop.is-done { box-shadow: none; }
-  .route .route__stop.is-current { width: 16px; height: 16px; box-shadow: inset 0 0 0 3.5px #fff; }
-  .route__rail { min-width: 1px; }
+   and the line only lights up behind you. Stop sizes follow the card's width,
+   so every stop fits from a 320px phone to a desktop. */
+.hero__line { container-type: inline-size; }
+.route {
+  --dot: 8px;
+  --ring: 16px;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 1px;
+}
+@supports (width: 1cqi) {
+  .route { --dot: clamp(5px, 2.2cqi, 10px); --ring: clamp(12px, 5cqi, 20px); }
 }
 .route__rail {
   flex: 1 1 0;
-  min-width: 2px;
+  min-width: 3px;
   height: 4px;
   background: linear-gradient(90deg, var(--c1), var(--c2));
   opacity: 0.3;
@@ -628,18 +671,18 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
 .route__stop {
   position: relative;
   flex: none;
-  width: 10px;
-  height: 10px;
+  width: var(--dot);
+  height: var(--dot);
   border-radius: 50%;
   background: var(--navy);
-  box-shadow: inset 0 0 0 2px var(--c);
+  box-shadow: inset 0 0 0 max(1.5px, calc(var(--dot) * 0.2)) var(--c);
 }
 .route__stop.is-done { background: var(--c); box-shadow: none; }
 .route__stop.is-current {
-  width: 20px;
-  height: 20px;
+  width: var(--ring);
+  height: var(--ring);
   background: var(--navy);
-  box-shadow: inset 0 0 0 4px #fff;
+  box-shadow: inset 0 0 0 calc(var(--ring) * 0.2) #fff;
 }
 .route__stop.is-current::after {
   content: "";
@@ -648,28 +691,28 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
   border-radius: 50%;
   border: 2px solid #fff;
   opacity: 0;
-  animation: ping 2.8s var(--ease-out) 1.2s infinite;
+  animation: ping 2.4s var(--ease-out) 0.8s 2;
 }
-.route__stop.is-just-done { animation: stop-pop 0.5s var(--spring); }
-.route__stop.is-arriving { animation: arrive 0.6s var(--spring) 0.18s both; }
-.route__rail.is-lighting { animation: rail-light 0.45s var(--ease-out) both; }
+/* The one authored moment: the rail you just travelled lights up, then the ring settles on the next stop. */
+.route__rail.is-lighting { animation: rail-light 0.5s var(--ease-out) both; }
+.route__stop.is-just-done { animation: stop-pop 0.35s var(--ease-out); }
+.route__stop.is-arriving { animation: arrive 0.45s var(--ease-out) 0.35s both; }
 
 @keyframes ping {
   0% { transform: scale(0.7); opacity: 0.6; }
   70%, 100% { transform: scale(1.5); opacity: 0; }
 }
 @keyframes stop-pop {
-  0% { transform: scale(0.4); }
-  60% { transform: scale(1.4); }
-  100% { transform: scale(1); }
+  from { transform: scale(0.9); }
+  to { transform: scale(1); }
 }
 @keyframes arrive {
-  from { transform: scale(0.2); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  from { transform: scale(0.85); }
+  to { transform: scale(1); }
 }
 @keyframes rail-light {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0 0 0 0); }
+  from { clip-path: inset(0 100% 0 0); opacity: 1; }
+  to { clip-path: inset(0 0 0 0); opacity: 1; }
 }
 
 /* ---------- Checklist: four lines of stops ---------- */
@@ -778,7 +821,7 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
   height: 26px;
   box-shadow: inset 0 0 0 6px var(--ink);
 }
-.stop.is-just-done .stop__check::before { animation: stop-pop 0.45s var(--spring); }
+.stop.is-just-done .stop__check::before { animation: stop-pop 0.35s var(--ease-out); }
 
 .stop__link {
   flex: 1;
@@ -935,10 +978,7 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
   color: #fff;
   box-shadow: var(--shadow-card);
 }
-.pass__head { display: flex; align-items: center; gap: 10px; font-size: 0.765rem; color: #c9d8f5; }
-.pass__badge { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: rgba(255, 255, 255, 0.14); }
-.pass__badge .icon { width: 19px; height: 19px; }
-.pass__title { margin: 20px 0 6px; font-family: var(--font-display); font-size: 2.118rem; font-weight: 800; letter-spacing: -0.015em; line-height: 1; }
+.pass__title { margin: 6px 0 8px; font-family: var(--font-display); font-size: 2.118rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1; }
 .pass__text { margin: 0; max-width: 36ch; color: #dbe6fb; font-size: 0.941rem; line-height: 1.42; }
 .pass__stripes { display: grid; gap: 4px; margin: 20px 0; }
 .pass__stripes span { height: 5px; border-radius: 3px; }
@@ -1114,6 +1154,73 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
   .hero { padding: 26px 26px 0; }
   .hero__line { margin-left: -26px; margin-right: -26px; padding-left: 26px; padding-right: 26px; }
   .hero__title { font-size: 1.882rem; }
+}
+
+/* Desktop and iPad landscape: the tab bar becomes a sidebar (the iPadOS pattern),
+   and Home splits into two columns: the next stop on the left, lists on the right. */
+.tabbar .tabbar__brand, .tabbar .tabbar__settings { display: none; }
+@media (min-width: 1024px) {
+  .navbar__right .navbar__icon { display: none; }
+  .tabbar .tabbar__settings { display: flex; margin-top: auto; }
+  body { padding-left: 248px; padding-bottom: 48px; }
+  .tabbar {
+    top: 0;
+    right: auto;
+    width: 248px;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: calc(env(safe-area-inset-top) + 18px) 14px 24px;
+    box-shadow: 0.5px 0 0 var(--separator);
+  }
+  .tabbar .tabbar__brand {
+    display: flex;
+    flex: none;
+    max-width: none;
+    min-height: 0;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 22px;
+    padding: 6px 10px;
+    color: var(--label);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .tabbar .tabbar__brand .logo { width: 34px; height: 34px; }
+  .tabbar a[data-tab] {
+    flex: none;
+    max-width: none;
+    min-height: 44px;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    padding: 0 12px;
+    border-radius: 10px;
+    font-size: 0.941rem;
+    text-align: left;
+  }
+  .tabbar a[data-tab] .icon { width: 22px; height: 22px; }
+  .tabbar a[data-tab].is-active { background: var(--tint-soft); }
+  .tabbar a[data-tab]:not(.is-active):hover { background: var(--fill); color: var(--label); }
+
+  #app, .navbar__inner { max-width: 1040px; }
+  .view:not(.view--home):not(.view--start) { max-width: 680px; margin: 0 auto; }
+
+  .view--home {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    column-gap: 32px;
+    align-items: start;
+  }
+  .view--home > .large-title, .view--home > .fineprint { grid-column: 1 / -1; }
+  .view--home > .hero { grid-column: 1; grid-row: 2 / span 3; position: sticky; top: 64px; }
+  .view--home > .group { grid-column: 2; }
+
+  .toast { left: calc(50% + 124px); bottom: 28px; }
 }
 
 /* ---------- Respect "reduce motion" ---------- */
