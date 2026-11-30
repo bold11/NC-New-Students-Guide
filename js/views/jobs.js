@@ -53,7 +53,7 @@ FS.views.jobs = function (params, profile) {
         ui.row({ href: '#/step/work-rules', tile: ['alert', 'orange'], title: t('jobs.workRulesStep'),
           sub: t('jobs.workAsOf', { date: ui.date(FS.model.lastChecked(workStep)) }) }) +
         ui.linkRow('irccWorkOffCampus') +
-        ui.row({ href: '#/step/get-sin', tile: [hasSin ? 'check' : 'idCard', hasSin ? 'green' : 'red'],
+        ui.row({ href: '#/step/get-sin', tile: [hasSin ? 'check' : 'idCard', hasSin ? 'green' : 'orange'],
           title: hasSin ? t('jobs.sinDone') : t('jobs.sinNeeded') }),
     });
   }

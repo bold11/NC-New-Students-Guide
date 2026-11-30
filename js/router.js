@@ -45,7 +45,7 @@ FS.router = (function () {
   }
 
   function setTabs(tab) {
-    document.querySelectorAll('.tabbar a').forEach(function (a) {
+    document.querySelectorAll('.tabbar a[data-tab]').forEach(function (a) {
       var on = a.getAttribute('data-tab') === tab;
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -68,7 +68,7 @@ FS.router = (function () {
 
     // Each render gets a fresh container, so old event listeners are thrown away with it.
     var page = document.createElement('div');
-    page.className = 'view';
+    page.className = 'view view--' + (FS.views[route.name] ? route.name : 'home');
     page.innerHTML = view.html;
     document.body.classList.toggle('no-chrome', view.chrome === false);
     app.replaceChildren(page);

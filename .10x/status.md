@@ -1,33 +1,29 @@
 # Status: First Steps Niagara
 
-**Updated:** 2026-11-30 · **Feature:** `first-steps-niagara` · **Current phase:** Discovery Complete → Phase 4 finishing (translations) and Phase 5 Verification in progress
-
-The 10x process joined mid-project. Phases 0–3 happened in conversation with the user: ideas → plan approved → design changes approved. They are now recorded in `.10x/`.
+**Updated:** 2026-11-30 · **Feature:** `first-steps-niagara` · **Current phase:** Phase 3 Planning done for the new features → Phase 4 Implementation (maps, icons, about-you, bus fixes)
 
 | Phase | Status | Evidence |
 |---|---|---|
-| 0 Brainstorming | ✅ Done | Plan approved by the user; spec in `specs/2026-11-30-first-steps-niagara-design.md` |
-| 1 Strategy | ✅ Done | `decisions/cto`, `decisions/product-manager` |
-| 2 Design | ✅ Done | ADR-001 to ADR-005; `decisions/architect`, `decisions/staff-engineer` |
-| 3 Planning | ✅ Done | Milestones M1–M6 in `decisions/engineering-manager` |
-| 4 Implementation | 🟡 Mostly done | M1, M2, M4 done; M3 translations being drafted (fr, hi, pa, zh, mn) |
-| 5 Verification | 🟡 In progress | Scripted browser tests, link and content checks, offline test done; independent design review running; formal QA and security reports pending |
-| 6 Delivery | ⬜ Not started | Needs the user's host choice; nothing is published |
+| 0 Brainstorming | ✅ | Base spec + addendum `specs/2026-11-30-maps-icons-profile-addendum.md` (approved through the user's answers) |
+| 1 Strategy | ✅ | decisions/cto, product-manager |
+| 2 Design | ✅ | ADR-001 to 005, plus **ADR-006** (maps) and **ADR-007** (about-you) |
+| 3 Planning | ✅ | Task list below |
+| 4 Implementation | 🟡 | Base site done; 6 languages done (379/379 each); design-review fixes done (8 of 8 resolved by the reviewer, plus one settings regression fixed); **new features in progress** |
+| 5 Verification | 🟡 | Security review written (pass); CSP added and verified; QA report pending until the new features land |
+| 6 Delivery | ⬜ | GitHub Pages chosen; repo `bold11/NC-New-Students-Guide` set as remote; push and enable Pages after Phase 5, with the user's final OK |
 
-## Tasks
-- [x] Core site, 29 steps, verified links (M1)
-- [x] Jobs, Get around, Help (M2)
-- [ ] Translations: add files, set ready flags, add to sw.js, check rendering (M3)
-- [x] Offline mode, icons, manifest, checkers, README (M4)
-- [ ] Apply design review findings
-- [ ] QA report + security review in `.10x/reviews/`
-- [ ] DESIGN.md (design documenter)
-- [ ] Deploy (host TBD) + post-deploy phone test
-- [ ] Git repository + commits (state files must be committed)
+## Tasks for the new features (in order)
+1. [ ] Bus data: official route list (502, 503, 509, 60/65, 70/75, 34; NOTL 40/45, 34), stops, U-Pass sign-up wording, customer service number
+2. [ ] Icons: one per step (`icon` in data/steps.js) + place-type icons; show them on step page, hero, Coming up, Checklist
+3. [ ] Verify official office addresses (Service Canada, ServiceOntario) near both campuses
+4. [ ] Vendor Leaflet 1.9.4; write `tools/fetch-places.mjs`; generate `data/map-places.js` (ODbL credit)
+5. [ ] `js/map.js` (lazy load, OSM tiles, clean filter, pins, popups) + map card with text list in step pages and Get around (filter chips)
+6. [ ] About-you setup page + Settings group + effects (greeting, countdown, your bus, nearest offices, age and country notes)
+7. [ ] CSP: allow tile.openstreetmap.org images; README/About privacy note; sw.js file list + VERSION
+8. [ ] New English text → translators update the 5 languages
+9. [ ] QA pass (320/390/1280, light/dark, offline, all languages) → QA report; update security review
+10. [ ] Commit; Phase 6 deploy with the user's OK
 
-## Open decisions / blockers
-- **Host:** GitHub Pages, Netlify or Hostinger (the user decides; publishing needs approval).
-- **Git:** the project is not a git repo yet. The process requires commits; waiting for the user's OK to `git init` (local only).
-- **feedbackUrl:** the user to provide a Google Form link (optional).
-- **Translations:** need native-speaker review before the "draft" label is removed.
-- **Manual link checks:** Indeed, NC MyCareer and CRTC block robots. Open them once in a browser.
+## Open
+- Native-speaker review of the 5 draft translations.
+- feedbackUrl (optional Google Form).
