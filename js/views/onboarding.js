@@ -9,7 +9,7 @@ FS.views = FS.views || {};
   function pages() {
     var list = ['welcome'];
     if (FS.i18n.ready().length > 1) list.push('language');
-    return list.concat(['type', 'campus']);
+    return list.concat(['type', 'campus', 'about']);
   }
 
   // extra = a leading tile (same width on every row); meta = a tag shown under the title.
@@ -67,15 +67,24 @@ FS.views = FS.views || {};
         body = choice('type', 'domestic', t('labels.domesticStudent'), t('labels.domesticLong'), d.type === 'domestic', '', FS.ui.tag('domestic')) +
                choice('type', 'international', t('labels.internationalStudent'), t('labels.internationalLong'), d.type === 'international', '', FS.ui.tag('international'));
         ready = !!d.type;
-      } else {
+      } else if (page === 'campus') {
         title = t('onboarding.campusTitle');
         text = t('onboarding.campusText');
         body = ['welland', 'notl'].map(function (c) {
           return choice('campus', c, t('campuses.' + c), FS.campuses[c].address, d.campus === c, FS.ui.tile('mapPin', c === 'welland' ? 'navy' : 'blue'));
         }).join('');
         ready = !!d.campus;
+      } else {
+        // "About you": every field optional, so the button is always ready.
+        title = t('about.title');
+        text = t('about.text');
+        body = FS.ui.aboutFields(d);
+        ready = true;
       }
       var isLast = state.page === list.length - 1;
+      var wrap = page === 'about'
+        ? body
+        : '<div class="group__body choices" role="radiogroup" aria-labelledby="setup-title">' + body + '</div>';
       html = '<div class="setup">' +
         '<div class="setup__top">' +
           '<button class="navbar__back" type="button" data-action="back">' + FS.ui.icon('chevronLeft') + '<span>' + esc(t('onboarding.back')) + '</span></button>' +
@@ -84,11 +93,12 @@ FS.views = FS.views || {};
         '<div class="setup__body">' +
           '<h1 class="setup__title" id="setup-title">' + esc(title) + '</h1>' +
           (text ? '<p class="setup__text">' + esc(text) + '</p>' : '') +
-          '<div class="group__body choices" role="radiogroup" aria-labelledby="setup-title">' + body + '</div>' +
+          wrap +
         '</div>' +
         '<div class="setup__actions">' +
           '<button class="btn btn--filled btn--large btn--block" type="button" data-action="next"' + (ready ? '' : ' disabled') + '>' +
             esc(isLast ? t('onboarding.finish') : t('onboarding.continue')) + '</button>' +
+          (page === 'about' ? '<button class="btn btn--plain btn--block" type="button" data-action="skip">' + esc(t('about.skip')) + '</button>' : '') +
           '<p class="setup__note">' + FS.ui.icon('lock') + ' ' + esc(t('onboarding.privacy')) + '</p>' +
         '</div>' +
       '</div>';
@@ -114,21 +124,36 @@ FS.views = FS.views || {};
           }
         });
         root.addEventListener('click', function (e) {
+          var age = e.target.closest('[data-age]');
+          if (age) {
+            var on = age.getAttribute('aria-pressed') !== 'true';
+            root.querySelectorAll('[data-age]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+            age.setAttribute('aria-pressed', String(on)); // tap again to clear
+            return;
+          }
           var btn = e.target.closest('[data-action]');
           if (!btn) return;
           var action = btn.getAttribute('data-action');
+          var finish = function (withAbout) {
+            var save = { lang: d.lang || FS.i18n.code(), type: d.type, campus: d.campus };
+            if (withAbout) Object.assign(save, FS.ui.readAbout(root));
+            FS.store.setProfile(save);
+            FS.store.setLang(save.lang);
+            state = null;
+            location.hash = '#/';
+          };
           if (action === 'back') {
+            if (pages()[state.page] === 'about') Object.assign(d, FS.ui.readAbout(root));
             state.page = Math.max(0, state.page - 1);
             FS.router.refresh({ keepScroll: false, focus: 'h1' });
+          } else if (action === 'skip') {
+            finish(false);
           } else if (action === 'next') {
             if (state.page < pages().length - 1) {
               state.page++;
               FS.router.refresh({ keepScroll: false, focus: 'h1' });
             } else {
-              FS.store.setProfile({ lang: d.lang || FS.i18n.code(), type: d.type, campus: d.campus });
-              FS.store.setLang(d.lang || FS.i18n.code());
-              state = null;
-              location.hash = '#/';
+              finish(pages()[state.page] === 'about');
             }
           }
         });

@@ -64,7 +64,6 @@ FS.ui = (function () {
       (opts.tile ? tile(opts.tile[0], opts.tile[1]) : '') +
       (opts.lead || '') +
       '<span class="row__text">' +
-        (opts.kicker ? '<span class="row__source">' + esc(opts.kicker) + '</span>' : '') +
         '<span class="row__title">' + (opts.titleHtml || esc(opts.title)) + '</span>' +
         (opts.sub ? '<span class="row__sub">' + (opts.subHtml ? opts.sub : esc(opts.sub)) + '</span>' : '') +
         (opts.meta ? '<span class="row__meta">' + opts.meta + '</span>' : '') +
@@ -127,9 +126,107 @@ FS.ui = (function () {
     return t('campuses.' + profile.campus);
   }
 
+  // A step's own icon, on a tile in its phase colour. size: 'sm' | 'md' | 'lg'
+  function stepTile(step, size) {
+    return '<span class="step-tile step-tile--' + (size || 'md') + '" style="--c: var(--line-' + esc(step.phase) + ')" aria-hidden="true">' +
+      icon(step.icon || 'check') + '</span>';
+  }
+
+  // Official route names use "⬌" between places; show it as an arrow icon.
+  function routeName(name) {
+    return name.split('⬌').map(function (part) { return esc(part.trim()); })
+      .join(' ' + icon('arrowLeftRight', 'route-arrow') + '<span class="sr-only"> – </span> ');
+  }
+
+  function km(value) {
+    if (value == null) return '';
+    return t('map.km', { n: value < 10 ? value.toFixed(1) : Math.round(value) });
+  }
+
+  // One place in a list: icon, name, address, distance, Directions (+ official page for offices).
+  function placeRow(p) {
+    var type = FS.placeTypes[p.type] || FS.placeTypes.campus;
+    var addr = p.address || t('map.noAddress');
+    return '<div class="place">' + tile(type.icon, type.color) +
+      '<div class="place__body"><h3 class="place__name">' + esc(p.name) + '</h3>' +
+      '<p class="place__addr">' + esc(addr) + (p.km != null ? ' · <span class="place__km">' + esc(km(p.km)) + '</span>' : '') + '</p>' +
+      '<div class="place__actions">' +
+        '<a class="pill-btn" href="' + esc(FS.directionsUrl(p.lat, p.lon)) + '" target="_blank" rel="noopener">' + icon('navigation') +
+          esc(t('map.directions')) + '<span class="sr-only"> ' + esc(t('common.opensNewTab')) + '</span></a>' +
+        (p.url ? '<a class="pill-btn pill-btn--quiet" href="' + esc(p.url) + '" target="_blank" rel="noopener">' + esc(t('map.official')) + icon('arrowUpRight') +
+          '<span class="sr-only"> ' + esc(t('common.opensNewTab')) + '</span></a>' : '') +
+      '</div></div></div>';
+  }
+
+  // A map section: a "Show map" box (nothing loads until tapped) + the same places as a list.
+  function mapSection(opts) {
+    var places = FS.model.places(opts.types, opts.profile, opts.perType);
+    if (!places.length) return '';
+    var origin = FS.model.origin(opts.profile);
+    FS.map.register(opts.key, { places: places, campus: FS.model.campusPin(opts.profile) });
+    var hid = 'map-h-' + esc(opts.key);
+    var hasOffices = places.some(function (p) { return p.url; });
+    return '<section class="group" aria-labelledby="' + hid + '">' +
+      '<h2 class="group__header" id="' + hid + '">' + esc(opts.title) + '</h2>' +
+      '<div class="group__body">' +
+        '<div class="mapbox" data-map="' + esc(opts.key) + '">' +
+          '<div class="mapbox__canvas" role="region" aria-label="' + esc(t('map.mapLabel', { title: opts.title })) + '"></div>' +
+          '<button class="mapbox__show" type="button">' + icon('map') + '<span><strong>' + esc(t('map.show')) + '</strong>' +
+            '<small>' + esc(t('map.note')) + '</small></span></button>' +
+          '<p class="mapbox__state mapbox__state--loading">' + esc(t('map.loading')) + '</p>' +
+          '<p class="mapbox__state mapbox__state--offline">' + esc(t('map.offline')) + '</p>' +
+          '<p class="mapbox__state mapbox__state--failed">' + esc(t('map.failed')) + '</p>' +
+        '</div>' +
+        places.map(placeRow).join('') +
+      '</div>' +
+      '<p class="group__footer">' + esc(t('map.fromPlace', { place: origin ? origin.name : '' })) + ' ' +
+        esc(t(hasOffices ? 'map.dataNoteOffices' : 'map.dataNote', { date: date(FS.mapData.generated) })) + '</p>' +
+    '</section>';
+  }
+
+  // "About you" fields (all optional). Used by first-time setup and by Settings.
+  function aboutFields(profile) {
+    var a = FS.model.about(profile);
+    var homes = (FS.mapData && FS.mapData.homeCities) || [];
+    var homeOptions = '<option value="">' + esc(t('about.homeNone')) + '</option>' + homes.map(function (h) {
+      return '<option value="' + esc(h.id) + '"' + (a.home && a.home.id === h.id ? ' selected' : '') + '>' + esc(h.name) + '</option>';
+    }).join('');
+    var ageBtn = function (v) {
+      return '<button type="button" data-age="' + v + '" aria-pressed="' + (a.age === v) + '">' + esc(t('about.' + v)) + '</button>';
+    };
+    return '<div class="group__body form">' +
+      '<label class="field" for="ab-name"><span class="field__label">' + esc(t('about.name')) + '</span>' +
+        '<input class="field__input" id="ab-name" type="text" maxlength="40" autocomplete="given-name" spellcheck="false" placeholder="' + esc(t('about.namePh')) + '" value="' + esc(a.name) + '"></label>' +
+      '<label class="field" for="ab-home"><span class="field__label">' + esc(t('about.home')) + '</span>' +
+        '<select class="field__input" id="ab-home">' + homeOptions + '</select></label>' +
+      '<label class="field" for="ab-start"><span class="field__label">' + esc(t('about.start')) + '</span>' +
+        '<input class="field__input" id="ab-start" type="date" min="2024-01-01" max="2032-12-31" value="' + esc(a.start) + '"></label>' +
+      '<div class="field" role="group" aria-labelledby="ab-age-l"><span class="field__label" id="ab-age-l">' + esc(t('about.age')) + '</span>' +
+        '<div class="segmented segmented--inset">' + ageBtn('under18') + ageBtn('adult') + '</div></div>' +
+      (profile.type === 'international'
+        ? '<label class="field" for="ab-country"><span class="field__label">' + esc(t('about.country')) + '</span>' +
+          '<input class="field__input" id="ab-country" type="text" maxlength="56" autocomplete="country-name" placeholder="' + esc(t('about.countryPh')) + '" value="' + esc(a.country) + '"></label>'
+        : '') +
+    '</div>';
+  }
+
+  // Reads the "About you" fields back (unknown or empty values become '').
+  function readAbout(root) {
+    var val = function (id) { var el = root.querySelector('#' + id); return el ? el.value.trim() : ''; };
+    var pressed = root.querySelector('[data-age][aria-pressed="true"]');
+    return {
+      name: val('ab-name').slice(0, 40),
+      home: val('ab-home'),
+      start: val('ab-start'),
+      age: pressed ? pressed.getAttribute('data-age') : '',
+      country: val('ab-country').slice(0, 56),
+    };
+  }
+
   return {
+    aboutFields: aboutFields, readAbout: readAbout,
     esc: esc, rich: rich, icon: icon, tile: tile, tag: tag, phasePill: phasePill, date: date,
     row: row, linkRow: linkRow, group: group, routeStrip: routeStrip, notOfficial: notOfficial,
-    campusName: campusName,
+    campusName: campusName, stepTile: stepTile, routeName: routeName, placeRow: placeRow, mapSection: mapSection,
   };
 })();

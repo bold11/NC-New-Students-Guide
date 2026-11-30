@@ -9,9 +9,20 @@ FS.views.home = function (params, profile) {
   var progress = FS.model.progress(profile);
   var showLabel = function (s) { return s.label !== 'all' ? ui.tag(s.label) : ''; };
 
+  var about = FS.model.about(profile);
+
+  // "Classes start in N days" (only if the student gave a start date in the future or today).
+  var countdown = '';
+  if (about.start) {
+    var days = FS.model.daysUntil(about.start);
+    var key = days > 1 ? 'home.startsIn' : days === 1 ? 'home.startsTomorrow' : days === 0 ? 'home.startsToday' : '';
+    if (key) countdown = '<p class="countdown">' + ui.icon('calendar') + '<span>' + esc(t(key, { n: days })) + '</span></p>';
+  }
+
   var hero;
   if (current) {
     hero = '<section class="hero" aria-labelledby="hero-title">' +
+      ui.stepTile(current, 'md') +
       '<h2 class="hero__title" id="hero-title"><a href="#/step/' + esc(current.id) + '">' + esc(t('steps.' + current.id + '.title')) + '</a></h2>' +
       '<p class="hero__short">' + esc(t('steps.' + current.id + '.short')) + '</p>' +
       '<p class="hero__meta">' + ui.phasePill(current.phase) + showLabel(current) +
@@ -36,7 +47,7 @@ FS.views.home = function (params, profile) {
   var coming = upcoming.slice(1).map(function (s) {
     return ui.row({
       href: '#/step/' + s.id,
-      lead: '<span class="stop-dot" style="--c: var(--line-' + s.phase + ')" aria-hidden="true"></span>',
+      lead: ui.stepTile(s, 'sm'),
       title: t('steps.' + s.id + '.title'),
       sub: t('phases.' + s.phase),
       meta: showLabel(s),
@@ -61,7 +72,8 @@ FS.views.home = function (params, profile) {
 
   var html =
     '<header class="large-title"><h1>' + esc(t('home.title')) + '</h1>' +
-      '<p class="large-title__sub">' + esc(t('labels.' + profile.type + 'Student')) + ' · ' + esc(ui.campusName(profile)) + '</p></header>' +
+      '<p class="large-title__sub">' + (about.name ? esc(t('home.hi', { name: about.name })) + ' ' : '') +
+        esc(t('labels.' + profile.type + 'Student')) + ' · ' + esc(ui.campusName(profile)) + '</p>' + countdown + '</header>' +
     hero +
     (coming ? ui.group({ header: t('home.comingUp'), body: coming }) : '') +
     (rules ? ui.group({ header: t('home.rulesTitle'), body: rules, footer: t('home.rulesFooter') }) : '') +

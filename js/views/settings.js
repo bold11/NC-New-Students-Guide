@@ -42,6 +42,17 @@ FS.views = FS.views || {};
       }).join('') + '</div>',
     });
 
+    var aboutYou = '<section class="group" aria-labelledby="you-h"><h2 class="group__header" id="you-h">' + esc(t('about.title')) + '</h2>' +
+      ui.aboutFields(profile) +
+      '<p class="group__footer">' + esc(t('about.privacy')) + '</p></section>';
+
+    var maps = ui.group({
+      header: t('settings.mapsTitle'),
+      body: '<label class="row row--switch" for="set-automaps"><span class="row__text"><span class="row__title">' + esc(t('map.autoShow')) + '</span></span>' +
+        '<input class="switch" type="checkbox" id="set-automaps" role="switch"' + (FS.store.get('autoMaps', false) ? ' checked' : '') + '></label>',
+      footer: t('map.autoShowFooter'),
+    });
+
     var checklist = ui.group({
       header: t('settings.checklistTitle'),
       body: '<label class="row row--switch" for="set-showall"><span class="row__text"><span class="row__title">' + esc(t('settings.showAll')) + '</span></span>' +
@@ -81,7 +92,7 @@ FS.views = FS.views || {};
 
     var html =
       '<header class="large-title"><h1>' + esc(t('settings.title')) + '</h1></header>' +
-      language + type + campus + checklist + progress + about;
+      language + type + campus + aboutYou + checklist + maps + progress + about;
 
     return {
       title: t('settings.title'),
@@ -89,10 +100,30 @@ FS.views = FS.views || {};
       back: { href: '#/', label: t('nav.home') },
       html: html,
       mount: function (root) {
+        // "About you" saves as you go (no Save button), then says so quietly.
+        var timer = null;
+        function saveAbout() {
+          clearTimeout(timer);
+          FS.store.setProfile(ui.readAbout(root));
+          FS.app.announce(t('about.saved'));
+        }
+        root.addEventListener('input', function (e) {
+          if (e.target.id !== 'ab-name' && e.target.id !== 'ab-country') return;
+          clearTimeout(timer);
+          timer = setTimeout(saveAbout, 700);
+        });
         root.addEventListener('change', function (e) {
           var el = e.target;
           if (el.id === 'set-showall') {
             FS.store.set('showAll', el.checked);
+            return;
+          }
+          if (el.id === 'set-automaps') {
+            FS.store.set('autoMaps', el.checked);
+            return;
+          }
+          if (/^ab-/.test(el.id)) {
+            saveAbout();
             return;
           }
           if (!el.classList.contains('choice__input')) return;
@@ -115,6 +146,14 @@ FS.views = FS.views || {};
           }
         });
         root.addEventListener('click', function (e) {
+          var age = e.target.closest('[data-age]');
+          if (age) {
+            var on = age.getAttribute('aria-pressed') !== 'true';
+            root.querySelectorAll('[data-age]').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+            age.setAttribute('aria-pressed', String(on)); // tap again to clear
+            saveAbout();
+            return;
+          }
           var btn = e.target.closest('[data-action]');
           if (!btn) return;
           var action = btn.getAttribute('data-action');
