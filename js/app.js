@@ -1,0 +1,47 @@
+/* Starts the site: picks the language, draws the tab bar, opens the right page. */
+window.FS = window.FS || {};
+
+FS.app = {
+  // Tab bar labels and icons (redrawn when the language changes).
+  renderChrome: function () {
+    var tabs = [
+      { id: 'home', href: '#/', icon: 'home' },
+      { id: 'checklist', href: '#/checklist', icon: 'checklist' },
+      { id: 'jobs', href: '#/jobs', icon: 'briefcase' },
+      { id: 'around', href: '#/around', icon: 'bus' },
+      { id: 'help', href: '#/help', icon: 'lifeBuoy' },
+    ];
+    var nav = document.getElementById('tabbar');
+    nav.setAttribute('aria-label', t('nav.main'));
+    nav.innerHTML = tabs.map(function (tab) {
+      return '<a href="' + tab.href + '" data-tab="' + tab.id + '">' + FS.ui.icon(tab.icon) +
+        '<span>' + FS.ui.esc(t('nav.' + tab.id)) + '</span></a>';
+    }).join('');
+    document.querySelector('.skip-link').textContent = t('nav.skip');
+  },
+
+  // Tell screen readers (and show briefly) a short message.
+  announce: function (message) {
+    var el = document.getElementById('toast');
+    el.textContent = message;
+    el.classList.add('is-visible');
+    clearTimeout(FS.app._toast);
+    FS.app._toast = setTimeout(function () { el.classList.remove('is-visible'); }, 2600);
+  },
+
+  start: function () {
+    var lang = FS.store.lang() || FS.i18n.detect();
+    FS.i18n.use(lang).then(function () {
+      FS.app.renderChrome();
+      FS.router.start();
+    });
+
+    // Offline mode: only works when the site is served over https (or localhost), not from a file.
+    if ('serviceWorker' in navigator && /^https:$|^http:$/.test(location.protocol) &&
+        (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      navigator.serviceWorker.register('sw.js').catch(function () { /* offline mode is optional */ });
+    }
+  },
+};
+
+FS.app.start();

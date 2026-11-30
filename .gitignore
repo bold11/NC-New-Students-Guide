@@ -1,0 +1,8 @@
+# Local design-review artefacts (screenshots, third-party reference images)
+.impeccable/review/
+.impeccable/ref/
+
+# OS / editor files
+.DS_Store
+Thumbs.db
+desktop.ini

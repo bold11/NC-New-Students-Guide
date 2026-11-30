@@ -1,0 +1,118 @@
+{
+  "title": "First Steps Niagara: choose the look",
+  "question": "This is how the website could look. The roll picked Campus Notice Board. Keep it, take an alternate, or re-roll for new ideas.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "Campus Notice Board",
+      "kicker": "THE ROLL",
+      "lineage": "The cork boards by every college cafeteria, residence laundry room and bus stop",
+      "thesis": "Each step is a flyer pinned to your board, and its official links are tear-off tabs you take with you.",
+      "palette": ["#b9773f", "#fffdf6", "#ffe066", "#1f2430", "#2e6be6", "#1f9d55"],
+      "materials": ["cork board field", "paper flyers with tear-off tabs", "push pins and masking tape"],
+      "viewport": "Your board: the 'Up next' flyer pinned large at the top with tear-off official-link tabs, a taped progress strip above it, and the next flyers peeking below.",
+      "risk": "Collage can get noisy. It only works if flyers keep a strict order and no text ever sits on the cork.",
+      "raised": [
+        { "from": "challenger-lexicon", "raise": "A running head taped to the board always names the phase you're in and how many flyers are left." },
+        { "from": "challenger-labanotation", "raise": "Label pins differ by shape as well as colour (round = all students, square = domestic, diamond = international), so labels still read in greyscale or for colour-blind students." },
+        { "from": "challenger-emission-rail", "raise": "State is shown by form, never colour alone: a finished flyer has its tabs torn off and a DONE stamp, and a 'rules can change' flyer has a hazard-taped corner." }
+      ]
+    },
+    {
+      "id": "challenger-gate-board",
+      "label": "Arrivals Gate Board",
+      "verdict": "competitive",
+      "lineage": "Airport departure boards and boarding passes",
+      "thesis": "Your steps as a departures board: the next one is 'boarding now', finished ones drop off, and a changed rule flashes until you've seen it.",
+      "palette": ["#0d0f12", "#f2b200", "#f4f4f0", "#e03a3a"],
+      "materials": ["split-flap board", "segmented boarding pass", "tabular figures"],
+      "viewport": "A gate board of your next steps by phase. The top row, 'Boarding now', opens into a boarding-pass ticket with the official links.",
+      "case": "Fits well: phases work like departure times and rule changes like gate changes. It wins on clarity but speaks mostly to students who just flew in, not domestic students.",
+      "risk": "Domestic students may feel it isn't for them, and a dark board is harder to read on a phone in sunlight.",
+      "hero": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/vernacular-ephemera-boarding-pass-and-gate-board.webp"
+    },
+    {
+      "id": "challenger-transit-map",
+      "label": "Midnight Transit Map",
+      "verdict": "competitive",
+      "lineage": "Enamel metro maps (also the top of my own list: students ride buses daily)",
+      "thesis": "Your first semester as a transit line: every step is a stop, phases are interchanges, and you always see where you are.",
+      "palette": ["#0f1f45", "#e2412f", "#2f6fdc", "#f1b434", "#2a9d5c", "#f6f1e7"],
+      "materials": ["enamel panel", "45-degree route lines", "interchange rings"],
+      "viewport": "A scarlet line runs down the screen. The 'You are here' stop is large with its official links, and the next stops follow below.",
+      "case": "Fits well: ordered stops match ordered steps. It wins on clarity, but a metro map is generic city imagery, not Niagara College life.",
+      "risk": "The dark enamel background can feel heavy and night-time for a daytime checklist.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-midnight-transit-diagram.webp"
+    },
+    {
+      "id": "challenger-monochrome",
+      "label": "Quiet Monochrome",
+      "verdict": "competitive",
+      "lineage": "Neutral-scale software product pages",
+      "thesis": "Almost no colour. Each step is paired with its proof: the official page it points to.",
+      "palette": ["#fafafa", "#111111", "#6b6b6b", "#2f6df6"],
+      "materials": ["neutral grey scale", "hairline borders", "framed source previews"],
+      "viewport": "A clean list with one accent colour on the next step, each step showing its official source beside it.",
+      "case": "Fits easily and reads very clearly, but nothing about it says students or Niagara.",
+      "risk": "Looks like every app's onboarding checklist.",
+      "hero": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing-hero.webp",
+      "board": "https://impeccable.style/worlds/cards/digital-design-canon-monochrome-product-marketing.webp"
+    },
+    {
+      "id": "challenger-lexicon",
+      "label": "Lexicon Page",
+      "verdict": "declined",
+      "lineage": "Nineteenth-century dictionary spreads",
+      "thesis": "Steps set like dictionary entries, with guide words naming the span you're in.",
+      "palette": ["#111111", "#f4f1ea", "#7a2e2a"],
+      "materials": ["tight black text", "bordered colour plates"],
+      "viewport": "A dense column of entries with guide words at the top.",
+      "case": "Fits poorly: stressed newcomers don't identify with an old reference book, and dense text hurts second-language readers.",
+      "risk": "Too dense for tired readers on a small phone.",
+      "kept": "The running head that names where you are (kept by Notice Board).",
+      "hero": "https://impeccable.style/worlds/cards/rw-lexicon-shoulder-and-plate-hero.webp"
+    },
+    {
+      "id": "challenger-labanotation",
+      "label": "Dance Score",
+      "verdict": "declined",
+      "lineage": "Labanotation movement scores",
+      "thesis": "Steps as a vertical score where shape means direction and length means time.",
+      "palette": ["#1a1a1a", "#ffffff", "#8a8a8a"],
+      "materials": ["centre staff", "shaded symbols"],
+      "viewport": "A vertical staff read upward, each step a symbol.",
+      "case": "Fits poorly: students can't read the notation, and the steps have no exact durations to show.",
+      "risk": "Needs a legend before anyone can use it.",
+      "kept": "Shape carries meaning, not only colour (kept as shaped label pins).",
+      "hero": "https://impeccable.style/worlds/cards/notation-diagram-systems-labanotation-hero.webp"
+    },
+    {
+      "id": "challenger-emission-rail",
+      "label": "Spectrogram Rail",
+      "verdict": "declined",
+      "lineage": "Lab spectrogram plates",
+      "thesis": "Every step a hairline on one rail, with state shown by line form.",
+      "palette": ["#2a2c2e", "#e8e2d6", "#f6c343"],
+      "materials": ["charcoal continuum", "hairline emission lines"],
+      "viewport": "One off-centre rail with the open step blooming into a plate.",
+      "case": "Fits poorly: cold lab imagery, and tiny type hurts this audience.",
+      "risk": "Tiny single-size type fails accessibility here.",
+      "kept": "State shown by form (torn tabs, DONE stamp), never by colour alone.",
+      "hero": "https://impeccable.style/worlds/cards/operate-c-emission-line-rail-hero.webp"
+    }
+  ],
+  "reroll": { "registers": ["safer", "bolder"] },
+  "buildPath": { "value": "code", "toggle": false },
+  "canon": true,
+  "canonCard": {
+    "label": "The category standard",
+    "thesis": "A clean app checklist: white cards, one blue accent and a progress ring, done really well.",
+    "palette": ["#ffffff", "#111827", "#2563eb", "#e5e7eb"],
+    "materials": ["white cards", "rounded progress ring", "soft shadows"],
+    "viewport": "A progress ring and a list of step cards, with the next step highlighted.",
+    "risk": "Looks like every other onboarding checklist by design."
+  },
+  "steer": true
+}

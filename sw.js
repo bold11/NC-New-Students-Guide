@@ -1,0 +1,70 @@
+/* Offline mode. After the first visit (over https), the site keeps working without internet,
+   which helps new arrivals who don't have a phone plan yet.
+   When you change any file, raise VERSION so phones download the new files. */
+var VERSION = 'first-steps-2026-11-30-1';
+
+var FILES = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/style.css',
+  'img/icon.svg',
+  'img/icon-180.png',
+  'js/config.js',
+  'js/icons.js',
+  'js/i18n.js',
+  'js/storage.js',
+  'js/model.js',
+  'js/ui.js',
+  'js/router.js',
+  'js/app.js',
+  'js/views/onboarding.js',
+  'js/views/home.js',
+  'js/views/checklist.js',
+  'js/views/step.js',
+  'js/views/jobs.js',
+  'js/views/around.js',
+  'js/views/help.js',
+  'js/views/settings.js',
+  'data/links.js',
+  'data/places.js',
+  'data/steps.js',
+  'data/job-boards.js',
+  'data/help.js',
+  'lang/en.js',
+];
+
+self.addEventListener('install', function (event) {
+  event.waitUntil(
+    caches.open(VERSION)
+      .then(function (cache) { return cache.addAll(FILES); })
+      .then(function () { return self.skipWaiting(); })
+  );
+});
+
+self.addEventListener('activate', function (event) {
+  event.waitUntil(
+    caches.keys()
+      .then(function (keys) {
+        return Promise.all(keys.filter(function (k) { return k !== VERSION; }).map(function (k) { return caches.delete(k); }));
+      })
+      .then(function () { return self.clients.claim(); })
+  );
+});
+
+// Serve from the phone first (fast, works offline), and refresh the copy in the background.
+self.addEventListener('fetch', function (event) {
+  var req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith(
+    caches.open(VERSION).then(function (cache) {
+      return cache.match(req, { ignoreSearch: true }).then(function (cached) {
+        var network = fetch(req).then(function (res) {
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        }).catch(function () { return cached; });
+        return cached || network;
+      });
+    })
+  );
+});
