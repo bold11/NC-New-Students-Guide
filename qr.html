@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="theme-color" content="#f2f2f7">
+  <title>Scan to open · First Steps Niagara</title>
+  <link rel="icon" href="img/icon.svg" type="image/svg+xml">
+  <style>
+    /* A full-screen "scan me" page for presentations and posters. No scripts. */
+    @font-face { font-family: Inter; src: url("fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+    :root { --navy: #00164d; --blue: #0a5bc4; --sky: #97dbf8; --peri: #c3d4fb; }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow: hidden;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: var(--navy);
+      background: #f2f2f7;
+    }
+    /* soft background bubbles, like the app */
+    body::before, body::after {
+      content: "";
+      position: fixed;
+      z-index: -1;
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+    body::before { width: 62vmax; height: 62vmax; left: -22vmax; top: -26vmax; background: radial-gradient(circle at 35% 35%, var(--sky), transparent 68%); opacity: 0.55; }
+    body::after { width: 56vmax; height: 56vmax; right: -20vmax; bottom: -24vmax; background: radial-gradient(circle at 60% 60%, var(--peri), transparent 68%); opacity: 0.7; }
+    .card {
+      display: grid;
+      grid-template-columns: auto auto;
+      align-items: center;
+      gap: clamp(24px, 5vw, 72px);
+      max-width: 1200px;
+      padding: clamp(22px, 4vw, 48px);
+      border-radius: 40px;
+      background: #fff;
+      box-shadow: 0 2px 4px rgba(0, 22, 77, 0.05), 0 40px 80px -40px rgba(0, 22, 77, 0.45);
+    }
+    .code { display: block; width: min(68vh, 44vw); height: auto; aspect-ratio: 1; border-radius: 24px; }
+    .brand { display: flex; align-items: center; gap: 14px; margin: 0 0 22px; font-weight: 700; font-size: clamp(1rem, 1.6vw, 1.3rem); }
+    .brand img { width: clamp(40px, 4vw, 56px); height: auto; border-radius: 22.5%; }
+    h1 { margin: 0; font-size: clamp(2rem, 4.6vw, 4rem); line-height: 1.04; letter-spacing: -0.02em; }
+    .lead { margin: 16px 0 0; max-width: 22em; font-size: clamp(1.05rem, 1.7vw, 1.45rem); line-height: 1.4; color: #3c4a6b; }
+    .steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 0; padding: 0; list-style: none; }
+    .steps li { padding: 7px 14px; border-radius: 999px; background: #e7ecf8; color: var(--blue); font-weight: 600; font-size: clamp(0.85rem, 1.2vw, 1rem); }
+    .url { margin: 26px 0 0; font-weight: 700; font-size: clamp(1rem, 1.6vw, 1.35rem); color: var(--blue); overflow-wrap: anywhere; }
+    .url a { color: inherit; text-decoration: none; }
+    .note { margin: 18px 0 0; font-size: clamp(0.8rem, 1vw, 0.95rem); color: #5f6b85; }
+    @media (max-width: 760px), (orientation: portrait) {
+      body { overflow: auto; align-items: start; }
+      .card { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .code { width: min(78vw, 52vh); }
+      .brand, .steps { justify-content: center; }
+      .lead { margin-left: auto; margin-right: auto; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <img class="code" src="img/qr.svg" alt="QR code that opens First Steps Niagara at bold11.github.io/NC-New-Students-Guide" width="600" height="600">
+    <div>
+      <p class="brand"><img src="img/icon.svg" alt="" width="56" height="56">First Steps Niagara</p>
+      <h1>Scan to start your first steps</h1>
+      <p class="lead">A free checklist for new Niagara College students: SIN, bank, phone, bus pass, jobs and help, linked to the official pages.</p>
+      <ul class="steps" aria-label="Works for">
+        <li>Domestic &amp; International</li>
+        <li>6 languages</li>
+        <li>No login</li>
+        <li>Works offline</li>
+      </ul>
+      <p class="url"><a href="./">bold11.github.io/NC-New-Students-Guide</a></p>
+      <p class="note">Student-made project. Not an official Niagara College website.</p>
+    </div>
+  </main>
+</body>
+</html>

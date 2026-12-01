@@ -46,6 +46,16 @@ FS.views = FS.views || {};
             return '<li class="feature">' + FS.ui.icon(icons[i] || 'check', 'feature__icon') +
               '<span><strong>' + esc(f.title) + '</strong><span>' + esc(f.text) + '</span></span></li>';
           }).join('') + '</ul>' +
+          // Scan to open: on a computer or projector it opens the guide on your phone; on a phone, a friend can scan it.
+          '<div class="qr-card">' +
+            '<img class="qr-card__code" src="img/qr.svg" alt="" width="148" height="148">' +
+            '<p class="qr-card__text">' +
+              '<strong class="qr-card__title qr-card__title--wide">' + esc(t('onboarding.qrTitleWide')) + '</strong>' +
+              '<strong class="qr-card__title qr-card__title--phone">' + esc(t('onboarding.qrTitlePhone')) + '</strong>' +
+              '<span>' + esc(t('onboarding.qrText')) + '</span>' +
+              '<span class="qr-card__url" translate="no">' + esc(FS.config.siteUrl.replace(/^https:\/\//, '').replace(/\/$/, '')) + '</span>' +
+            '</p>' +
+          '</div>' +
         '</div>' +
         '<div class="setup__actions">' +
           '<button class="btn btn--filled btn--large btn--block" type="button" data-action="next">' + esc(t('onboarding.start')) + '</button>' +

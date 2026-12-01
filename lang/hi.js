@@ -75,6 +75,9 @@ FS.lang.hi = {
     back: 'वापस',
     privacy: 'आपके जवाब इसी फ़ोन पर रहते हैं।',
     stepOf: '{total} में से स्टेप {n}',
+    qrTitleWide: 'इसे अपने फ़ोन पर खोलें',
+    qrTitlePhone: 'किसी दोस्त के साथ शेयर करें',
+    qrText: 'First Steps Niagara खोलने के लिए फ़ोन के कैमरे से यह कोड स्कैन करें।',
   },
 
   colours: {

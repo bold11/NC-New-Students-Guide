@@ -75,6 +75,9 @@ FS.lang.pa = {
     back: "ਪਿੱਛੇ",
     privacy: "ਤੁਹਾਡੇ ਜਵਾਬ ਇਸੇ ਫ਼ੋਨ ’ਤੇ ਰਹਿੰਦੇ ਹਨ।",
     stepOf: "{total} ਵਿੱਚੋਂ ਕਦਮ {n}",
+    qrTitleWide: "ਇਸਨੂੰ ਆਪਣੇ ਫ਼ੋਨ ’ਤੇ ਖੋਲ੍ਹੋ",
+    qrTitlePhone: "ਕਿਸੇ ਦੋਸਤ ਨਾਲ ਸਾਂਝਾ ਕਰੋ",
+    qrText: "First Steps Niagara ਖੋਲ੍ਹਣ ਲਈ ਫ਼ੋਨ ਦੇ ਕੈਮਰੇ ਨਾਲ ਇਹ ਕੋਡ ਸਕੈਨ ਕਰੋ।",
   },
 
   colours: {

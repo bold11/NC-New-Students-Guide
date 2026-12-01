@@ -1227,6 +1227,28 @@ a.row:active, button.row:active, label.row:active { background: var(--cell-press
 .feature__icon { width: 30px; height: 30px; color: var(--tint); stroke-width: 1.8; }
 .feature strong { display: block; font-size: 0.941rem; }
 .feature span span { display: block; margin-top: 2px; font-size: 0.882rem; line-height: 1.38; color: var(--label-2); }
+
+/* Scan-to-open QR card on the welcome screen. The code keeps its own white background so it scans in dark mode too. */
+.qr-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 30px 0 6px;
+  padding: 14px 18px 14px 14px;
+  border-radius: var(--radius-lg);
+  background: var(--cell);
+  box-shadow: var(--shadow-soft);
+}
+.qr-card__code { flex: none; width: 112px; height: 112px; border-radius: 16px; background: #fff; box-shadow: 0 0 0 1px var(--separator); }
+.qr-card__text { margin: 0; min-width: 0; font-size: 0.882rem; line-height: 1.38; color: var(--label-2); }
+.qr-card__title { display: block; margin: 0 0 3px; font-size: 1.059rem; color: var(--label); }
+.qr-card__title--wide { display: none; }
+.qr-card__url { display: block; margin-top: 7px; font-weight: 600; color: var(--tint); overflow-wrap: anywhere; }
+@media (min-width: 700px) {
+  .qr-card__title--wide { display: block; }
+  .qr-card__title--phone { display: none; }
+  .qr-card__code { width: 148px; height: 148px; }
+}
 .setup__actions {
   position: sticky;
   bottom: 0;
