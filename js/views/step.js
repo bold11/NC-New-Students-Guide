@@ -157,7 +157,9 @@ FS.views.step = function (params, profile) {
     mount: function (root) {
       FS.map.mount(root);
       root.addEventListener('click', function (e) {
-        if (!e.target.closest('[data-action="toggle"]')) return;
+        var toggle = e.target.closest('[data-action="toggle"]');
+        if (!toggle) return;
+        if (!FS.store.isDone(step.id)) FS.ui.burst(toggle);
         FS.store.setDone(step.id, !FS.store.isDone(step.id));
         FS.router.refresh({ focus: '[data-action="toggle"]' });
       });

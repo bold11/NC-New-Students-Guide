@@ -53,7 +53,7 @@ FS.views = FS.views || {};
         ['light', 'dark', 'auto'].map(function (v) {
           var label = { light: 'settings.themeLight', dark: 'settings.themeDark', auto: 'settings.themeAuto' }[v];
           return '<button type="button" data-theme-choice="' + v + '" aria-pressed="' + (theme === v) + '">' + esc(t(label)) + '</button>';
-        }).join('') + '</div>',
+        }).join('') + '</div>' + ui.colourPicker(),
     });
 
     var maps = ui.group({
@@ -110,6 +110,7 @@ FS.views = FS.views || {};
       back: { href: '#/', label: t('nav.home') },
       html: html,
       mount: function (root) {
+        ui.bindColourPicker(root);
         // "About you" saves as you go (no Save button), then says so quietly.
         var timer = null;
         function saveAbout() {
@@ -188,7 +189,7 @@ FS.views = FS.views || {};
           } else if (action === 'do-start-over') {
             confirming = null;
             FS.store.clearAll();
-            if (FS.theme) FS.theme.set('light');
+            if (FS.theme) { FS.theme.set('light'); FS.theme.setAccent('niagara'); }
             if (FS.views.start.reset) FS.views.start.reset();
             location.hash = '#/start';
           }

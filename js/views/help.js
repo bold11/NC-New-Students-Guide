@@ -45,7 +45,7 @@ FS.views.help = function (params, profile) {
   }).join('');
 
   var html =
-    '<header class="large-title"><h1>' + esc(t('help.title')) + '</h1></header>' +
+    '<header class="large-title' + (ui.mascot('knight') ? ' mascot-row' : '') + '"><h1>' + esc(t('help.title')) + '</h1>' + ui.mascot('knight') + '</header>' +
     emergency +
     '<section class="group" aria-labelledby="talk-h"><h2 class="group__header" id="talk-h">' + esc(t('help.talkTitle')) + '</h2>' +
       '<div class="group__body">' + talk + '</div></section>' +

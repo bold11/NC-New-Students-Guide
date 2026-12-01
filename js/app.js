@@ -1,9 +1,10 @@
-/* Starts the site: picks the language, draws the tab bar, opens the right page. */
+/* Starts the site: picks the language, draws the top menu, opens the right page. */
 window.FS = window.FS || {};
 
 FS.app = {
-  // Tab bar labels and icons (redrawn when the language changes).
+  // The floating top menu: logo, pill buttons and Settings (redrawn when the language changes).
   renderChrome: function () {
+    var esc = FS.ui.esc;
     var tabs = [
       { id: 'home', href: '#/', icon: 'home' },
       { id: 'checklist', href: '#/checklist', icon: 'checklist' },
@@ -11,18 +12,16 @@ FS.app = {
       { id: 'around', href: '#/around', icon: 'bus' },
       { id: 'help', href: '#/help', icon: 'lifeBuoy' },
     ];
-    var nav = document.getElementById('tabbar');
-    nav.setAttribute('aria-label', t('nav.main'));
-    // The brand only shows when the tab bar becomes a sidebar on wide screens.
-    nav.innerHTML = '<a class="tabbar__brand" href="#/" tabindex="-1" aria-hidden="true">' + FS.logo(34) +
-      '<span>' + FS.ui.esc(t('app.name')) + '</span></a>' +
-      tabs.map(function (tab) {
-        return '<a href="' + tab.href + '" data-tab="' + tab.id + '">' + FS.ui.icon(tab.icon) +
-          '<span>' + FS.ui.esc(t('nav.' + tab.id)) + '</span></a>';
-      }).join('') +
-      // Settings sits at the bottom of the sidebar on wide screens (on phones it's the gear at the top).
-      '<a class="tabbar__settings" href="#/settings" data-tab="settings">' + FS.ui.icon('settings') +
-        '<span>' + FS.ui.esc(t('nav.settings')) + '</span></a>';
+    document.getElementById('brand').innerHTML = FS.logo(36) + '<span>' + esc(t('app.name')) + '</span>';
+    var pills = document.getElementById('pills');
+    pills.setAttribute('aria-label', t('nav.main'));
+    pills.innerHTML = tabs.map(function (tab) {
+      return '<a href="' + tab.href + '" data-tab="' + tab.id + '">' + FS.ui.icon(tab.icon) +
+        '<span>' + esc(t('nav.' + tab.id)) + '</span></a>';
+    }).join('');
+    var settings = document.getElementById('settings-link');
+    settings.setAttribute('aria-label', t('nav.settings'));
+    settings.innerHTML = FS.ui.icon('settings');
     document.querySelector('.skip-link').textContent = t('nav.skip');
   },
 

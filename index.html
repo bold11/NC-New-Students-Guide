@@ -32,13 +32,17 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 -->
   <a class="skip-link" href="#app">Skip to content</a>
 
-  <div class="navbar" id="navbar">
-    <div class="navbar__inner">
-      <div class="navbar__left"></div>
-      <div class="navbar__title" aria-hidden="true"></div>
-      <div class="navbar__right"></div>
+  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar__bubble">
+      <div class="topbar__row">
+        <a class="brand" href="#/" id="brand"></a>
+        <nav class="pills" id="pills" aria-label="Main"></nav>
+        <a class="topbar__settings" href="#/settings" id="settings-link" data-tab="settings"></a>
+      </div>
     </div>
-  </div>
+  </header>
 
   <main id="app" tabindex="-1">
     <noscript>
@@ -46,7 +50,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </noscript>
   </main>
 
-  <nav class="tabbar" id="tabbar" aria-label="Main"></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <!-- Classic scripts (not modules) so the site also works when index.html is opened as a file. Order matters. -->

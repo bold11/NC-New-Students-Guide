@@ -37,6 +37,7 @@ FS.views.home = function (params, profile) {
     '</section>';
   } else {
     hero = '<section class="hero hero--done" aria-labelledby="hero-title">' +
+      ui.mascot('robot') +
       '<h2 class="hero__title" id="hero-title">' + esc(t('home.allDoneTitle')) + '</h2>' +
       '<p class="hero__short">' + esc(t('home.allDoneText')) + '</p>' +
       '<div class="hero__actions"><a class="btn btn--light" href="#/checklist">' + esc(t('home.seeChecklist')) + ui.icon('arrowRight') + '</a></div>' +
@@ -89,6 +90,7 @@ FS.views.home = function (params, profile) {
       root.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-action="done"]');
         if (!btn) return;
+        FS.ui.burst(btn);
         FS.store.setDone(btn.getAttribute('data-id'), true);
         FS.anim = { justDone: btn.getAttribute('data-id') };
         FS.router.refresh({ focus: '#hero-title' });

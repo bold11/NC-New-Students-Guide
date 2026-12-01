@@ -1,7 +1,7 @@
 /* Offline mode. After the first visit (over https), the site keeps working without internet,
    which helps new arrivals who don't have a phone plan yet.
    When you change any file, raise VERSION so phones download the new files. */
-var VERSION = 'first-steps-2026-11-30-6';
+var VERSION = 'first-steps-2026-11-30-7';
 
 var FILES = [
   './',

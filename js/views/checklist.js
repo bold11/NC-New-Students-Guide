@@ -75,6 +75,7 @@ FS.views.checklist = function (params, profile) {
         var box = e.target;
         if (!box.classList.contains('stop__check')) return;
         var li = box.closest('.stop');
+        if (box.checked) FS.ui.burst(box);
         FS.store.setDone(li.getAttribute('data-id'), box.checked);
         li.classList.toggle('is-done', box.checked);
         li.classList.toggle('is-just-done', box.checked);

@@ -13,6 +13,13 @@ FS.config = {
   // Each step can also have its own "lastChecked" date in data/steps.js.
   contentReviewed: '2026-11-30',
 
+  // Mascot pictures (optimized copies of the owner's images in img/mascots/).
+  // Leave a path as '' and that mascot is simply not shown.
+  mascots: {
+    robot: '',
+    knight: '',
+  },
+
   // Where progress is saved on the phone (localStorage). Change the version
   // only if you change the shape of the saved data.
   storageKey: 'firstStepsNiagara.v1',

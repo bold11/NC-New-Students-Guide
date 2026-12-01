@@ -223,7 +223,62 @@ FS.ui = (function () {
     };
   }
 
+  // Theme colour bubbles. Tapping one recolours the whole app straight away.
+  function colourPicker() {
+    var current = FS.theme ? FS.theme.accent() : 'niagara';
+    var list = FS.theme ? FS.theme.accents : ['niagara'];
+    return '<div class="swatches" role="group" aria-label="' + esc(t('colours.title')) + '">' + list.map(function (a) {
+      return '<button type="button" class="swatch swatch--' + a + '" data-accent="' + a + '" aria-pressed="' + (current === a) + '">' +
+        '<span class="swatch__dot">' + icon('check') + '</span><span>' + esc(t('colours.' + a)) + '</span></button>';
+    }).join('') + '</div>';
+  }
+
+  // Wires up colour bubbles inside root (used by setup and Settings).
+  function bindColourPicker(root) {
+    root.addEventListener('click', function (e) {
+      var sw = e.target.closest('[data-accent]');
+      if (!sw || !root.contains(sw)) return;
+      var value = sw.getAttribute('data-accent');
+      FS.store.set('accent', value);
+      FS.theme.setAccent(value);
+      root.querySelectorAll('[data-accent]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === sw)); });
+      burst(sw.querySelector('.swatch__dot'));
+    });
+  }
+
+  // A little burst of confetti bubbles from an element (skipped if the student prefers less motion).
+  function burst(el) {
+    if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var r = el.getBoundingClientRect();
+    var box = document.createElement('div');
+    box.className = 'burst';
+    box.setAttribute('aria-hidden', 'true');
+    box.style.left = (r.left + r.width / 2) + 'px';
+    box.style.top = (r.top + r.height / 2) + 'px';
+    var colours = ['var(--tint-fill)', 'var(--line-before)', 'var(--line-week1)', 'var(--line-month1)', 'var(--line-ongoing)', 'var(--bubble-a)'];
+    for (var i = 0; i < 16; i++) {
+      var s = document.createElement('span');
+      var angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
+      var dist = 50 + Math.random() * 60;
+      s.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
+      s.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
+      s.style.setProperty('--c', colours[i % colours.length]);
+      s.style.setProperty('--s', (8 + Math.round(Math.random() * 8)) + 'px');
+      box.appendChild(s);
+    }
+    document.body.appendChild(box);
+    setTimeout(function () { box.remove(); }, 1000);
+  }
+
+  // A mascot picture in a round bubble, or nothing if that picture isn't in img/mascots yet.
+  function mascot(name, size) {
+    var src = FS.config.mascots && FS.config.mascots[name];
+    if (!src) return '';
+    return '<img class="mascot" src="' + esc(src) + '" alt="" aria-hidden="true"' + (size ? ' style="--size: ' + size + 'px"' : '') + '>';
+  }
+
   return {
+    colourPicker: colourPicker, bindColourPicker: bindColourPicker, burst: burst, mascot: mascot,
     aboutFields: aboutFields, readAbout: readAbout,
     esc: esc, rich: rich, icon: icon, tile: tile, tag: tag, phasePill: phasePill, date: date,
     row: row, linkRow: linkRow, group: group, routeStrip: routeStrip, notOfficial: notOfficial,
