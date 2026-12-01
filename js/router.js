@@ -5,7 +5,6 @@ FS.views = FS.views || {};
 
 FS.router = (function () {
   var lastRoute = null;
-  var observer = null;
 
   function parse() {
     var hash = location.hash.replace(/^#\/?/, '');
@@ -15,41 +14,18 @@ FS.router = (function () {
     return { name: parts[0] || 'home', params: parts.slice(1), key: hash };
   }
 
-  function setNavbar(view) {
-    var bar = document.getElementById('navbar');
-    var left = bar.querySelector('.navbar__left');
-    var right = bar.querySelector('.navbar__right');
-    var title = bar.querySelector('.navbar__title');
-    var esc = FS.ui.esc;
-
-    left.innerHTML = view.back
-      ? '<a class="navbar__back" href="' + esc(view.back.href) + '">' + FS.ui.icon('chevronLeft') + '<span>' + esc(view.back.label) + '</span></a>'
-      : '';
-    right.innerHTML = view.settings
-      ? '<a class="navbar__icon" href="#/settings" aria-label="' + esc(t('nav.settings')) + '">' + FS.ui.icon('settings') + '</a>'
-      : '';
-    title.textContent = view.navTitle || view.title || '';
-    bar.classList.remove('is-condensed');
-
-    // Show the small title in the bar once the big page title scrolls away (like iOS).
-    if (observer) observer.disconnect();
-    var big = document.querySelector('.large-title h1');
-    if (big && 'IntersectionObserver' in window) {
-      observer = new IntersectionObserver(function (entries) {
-        bar.classList.toggle('is-condensed', !entries[0].isIntersecting);
-      }, { rootMargin: '-52px 0px 0px 0px' });
-      observer.observe(big);
-    } else {
-      bar.classList.toggle('is-condensed', !big);
-    }
-  }
-
+  // Highlight the active pill in the top menu (and slide it into view on phones).
   function setTabs(tab) {
-    document.querySelectorAll('.tabbar a[data-tab]').forEach(function (a) {
+    document.querySelectorAll('#pills a[data-tab], #settings-link').forEach(function (a) {
       var on = a.getAttribute('data-tab') === tab;
       a.classList.toggle('is-active', on);
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
+    var pills = document.getElementById('pills');
+    var active = pills && pills.querySelector('.is-active');
+    if (active && pills.scrollWidth > pills.clientWidth) {
+      pills.scrollTo({ left: Math.max(0, active.offsetLeft - 12), behavior: 'smooth' });
+    }
   }
 
   function render(opts) {
@@ -68,12 +44,14 @@ FS.router = (function () {
 
     // Each render gets a fresh container, so old event listeners are thrown away with it.
     var page = document.createElement('div');
-    page.className = 'view view--' + (FS.views[route.name] ? route.name : 'home');
-    page.innerHTML = view.html;
+    page.className = 'view view--' + (FS.views[route.name] ? route.name : 'home') + (isNewPage ? ' view--enter' : '');
+    var back = view.back
+      ? '<a class="back-pill" href="' + FS.ui.esc(view.back.href) + '">' + FS.ui.icon('chevronLeft') + '<span>' + FS.ui.esc(view.back.label) + '</span></a>'
+      : '';
+    page.innerHTML = back + view.html;
     document.body.classList.toggle('no-chrome', view.chrome === false);
     app.replaceChildren(page);
     document.title = (view.title && view.title !== t('app.name') ? view.title + ' · ' : '') + t('app.name');
-    setNavbar(view);
     setTabs(view.tab);
     if (view.mount) view.mount(page, profile);
 

@@ -77,6 +77,15 @@ FS.lang.zh = {
     stepOf: '第 {n} 步，共 {total} 步',
   },
 
+  colours: {
+    title: '你的颜色',
+    niagara: 'Niagara 蓝',
+    sky: '天蓝',
+    bubblegum: '泡泡糖粉',
+    rose: '玫瑰色',
+    mint: '薄荷绿',
+  },
+
   about: {
     title: '关于你',
     text: '全部选填。填写后，这份指南会更贴合你，而且信息只保存在这部手机上。',

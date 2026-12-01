@@ -24,6 +24,13 @@
 9. [ ] QA pass (320/390/1280, light/dark, offline, all languages) → QA report; update security review
 10. [ ] Commit; Phase 6 deploy with the user's OK
 
+## Update 2026-11-30: bubbly redesign (ADR-008), shipped
+- Top menu on every screen (floating bubble, pill buttons, Settings button). Bottom tab bar and sidebar removed.
+- Bubbly and animated: rounder shapes, soft tinted shadows, drifting background bubbles, springy taps, pop-in pages, confetti on "done". Reduced motion is respected.
+- Theme colours: Niagara Blue (default), Sky Blue, Bubblegum Pink, Rose, Mint. They can be picked at setup ("About you") and in Settings › Appearance, and the app recolours live.
+- 23/23 journey checks pass; all 6 languages 452/452.
+- **Waiting on the user:** mascot files in `img/mascots/` (robot, knight). The slots are built and hidden until the files exist.
+
 ## Open
 - Native-speaker review of the 5 draft translations.
 - feedbackUrl (optional Google Form).

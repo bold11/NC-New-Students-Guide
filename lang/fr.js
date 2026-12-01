@@ -77,6 +77,15 @@ FS.lang.fr = {
     stepOf: "Étape {n} sur {total}",
   },
 
+  colours: {
+    title: "Votre couleur",
+    niagara: "Bleu Niagara",
+    sky: "Bleu ciel",
+    bubblegum: "Rose bonbon",
+    rose: "Rose",
+    mint: "Vert menthe",
+  },
+
   about: {
     title: "À propos de vous",
     text: "Tout est facultatif. Cela rend le guide plus personnel, et tout reste sur ce téléphone.",

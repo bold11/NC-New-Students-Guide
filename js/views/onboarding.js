@@ -39,7 +39,7 @@ FS.views = FS.views || {};
       var icons = ['checklist', 'shield', 'mapPin', 'lock'];
       html = '<div class="setup setup--welcome">' +
         '<div class="setup__body">' +
-          '<div class="setup__icon">' + FS.logo(88) + '</div>' +
+          '<div class="setup__icon">' + (FS.ui.mascot('robot', 156) || FS.logo(88)) + '</div>' +
           '<h1 class="setup__title">' + esc(t('onboarding.welcomeTitle')) + '</h1>' +
           '<p class="setup__text">' + esc(t('onboarding.welcomeText')) + '</p>' +
           '<ul class="features">' + features.map(function (f, i) {
@@ -78,7 +78,9 @@ FS.views = FS.views || {};
         // "About you": every field optional, so the button is always ready.
         title = t('about.title');
         text = t('about.text');
-        body = FS.ui.aboutFields(d);
+        body = '<section class="group" aria-labelledby="colour-h"><h2 class="group__header" id="colour-h">' + esc(t('colours.title')) + '</h2>' +
+          '<div class="group__body">' + FS.ui.colourPicker() + '</div></section>' +
+          FS.ui.aboutFields(d);
         ready = true;
       }
       var isLast = state.page === list.length - 1;
@@ -109,6 +111,7 @@ FS.views = FS.views || {};
       chrome: false,
       html: html,
       mount: function (root) {
+        FS.ui.bindColourPicker(root);
         root.addEventListener('change', function (e) {
           var input = e.target;
           if (!input.classList.contains('choice__input')) return;
