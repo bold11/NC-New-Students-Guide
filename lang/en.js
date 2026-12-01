@@ -75,6 +75,9 @@ FS.lang.en = {
     back: 'Back',
     privacy: 'Your answers stay on this phone.',
     stepOf: 'Step {n} of {total}',
+    qrTitleWide: 'Open it on your phone',
+    qrTitlePhone: 'Share it with a friend',
+    qrText: 'Scan this code with a phone camera to open First Steps Niagara.',
   },
 
   colours: {

@@ -4,6 +4,7 @@ window.FS = window.FS || {};
 
 FS.config = {
   siteName: 'First Steps Niagara',
+  siteUrl: 'https://bold11.github.io/NC-New-Students-Guide/', // the QR code (img/qr.svg) opens this
 
   // A link where students can report outdated or wrong information,
   // for example a Google Form. Leave it as '' to hide the "Report a problem" buttons.

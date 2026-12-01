@@ -75,6 +75,9 @@ FS.lang.zh = {
     back: '返回',
     privacy: '你的回答只保存在这部手机上。',
     stepOf: '第 {n} 步，共 {total} 步',
+    qrTitleWide: '在手机上打开',
+    qrTitlePhone: '分享给朋友',
+    qrText: '用手机相机扫描这个二维码，就能打开 First Steps Niagara。',
   },
 
   colours: {

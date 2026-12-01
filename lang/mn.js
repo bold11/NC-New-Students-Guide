@@ -75,6 +75,9 @@ FS.lang.mn = {
     back: 'Буцах',
     privacy: 'Таны хариултууд зөвхөн энэ утсанд үлдэнэ.',
     stepOf: 'Алхам {n}/{total}',
+    qrTitleWide: 'Утсан дээрээ нээх',
+    qrTitlePhone: 'Найздаа хуваалцах',
+    qrText: 'Утасныхаа камераар энэ кодыг уншуулж First Steps Niagara-г нээнэ үү.',
   },
 
   colours: {

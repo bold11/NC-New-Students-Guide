@@ -75,6 +75,9 @@ FS.lang.fr = {
     back: "Retour",
     privacy: "Vos réponses restent sur ce téléphone.",
     stepOf: "Étape {n} sur {total}",
+    qrTitleWide: "Ouvrez-le sur votre téléphone",
+    qrTitlePhone: "Partagez-le avec un ami",
+    qrText: "Scannez ce code avec l’appareil photo d’un téléphone pour ouvrir First Steps Niagara.",
   },
 
   colours: {
