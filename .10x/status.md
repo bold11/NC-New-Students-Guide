@@ -31,6 +31,13 @@
 - 23/23 journey checks pass; all 6 languages 452/452.
 - **Waiting on the user:** mascot files in `img/mascots/` (robot, knight). The slots are built and hidden until the files exist.
 
+## Update 2026-12-11: clean guidebook redesign (ADR-010)
+- Simpler and reading-first, as the user asked: a white page, one reading column, real headings, hairline lists instead of cards, and no boxes around the writing (only the red 911 panel on Help stays a panel). An independent design review asked for that last step; it was applied before shipping.
+- A slim top menu with text tabs that slides away while reading and comes back when you scroll up.
+- Bubbles, confetti and pop-in animations removed. Theme colours, light and dark mode, maps and all 6 languages unchanged (455/455 each).
+- English step texts shortened (plain-language pass). The offline cache version is now `-9`, and installs always fetch fresh files.
+- Claude co-author lines removed from the whole git history at the user's request (force-pushed; local backup branch `backup/with-claude-credit`).
+
 ## Open
 - Native-speaker review of the 5 draft translations.
 - feedbackUrl (optional Google Form).

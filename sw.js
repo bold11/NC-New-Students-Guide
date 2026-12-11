@@ -1,7 +1,7 @@
 /* Offline mode. After the first visit (over https), the site keeps working without internet,
    which helps new arrivals who don't have a phone plan yet.
    When you change any file, raise VERSION so phones download the new files. */
-var VERSION = 'first-steps-2026-11-30-8';
+var VERSION = 'first-steps-2026-12-11-10';
 
 var FILES = [
   './',
@@ -54,7 +54,8 @@ var FILES = [
 self.addEventListener('install', function (event) {
   event.waitUntil(
     caches.open(VERSION)
-      .then(function (cache) { return cache.addAll(FILES); })
+      // 'reload' skips the browser's own cache, so a new VERSION always stores the newest files.
+      .then(function (cache) { return cache.addAll(FILES.map(function (f) { return new Request(f, { cache: 'reload' }); })); })
       .then(function () { return self.skipWaiting(); })
   );
 });

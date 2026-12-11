@@ -94,8 +94,8 @@ FS.ui = (function () {
       '</section>';
   }
 
-  // The signature: your checklist as one transit line. Filled stops are done,
-  // the ring is your next stop, and the line only lights up behind you.
+  // Your progress as one quiet line of stops. Filled stops are done,
+  // the ring is your next step, and the line only fills in behind you.
   function routeStrip(profile) {
     var steps = FS.model.mine(profile);
     var next = FS.model.upcoming(profile, 1)[0];
@@ -108,12 +108,10 @@ FS.ui = (function () {
       if (i > 0) {
         var prev = steps[i - 1];
         html += '<span class="route__rail' + (FS.store.isDone(prev.id) ? ' is-lit' : '') +
-          (anim.justDone === prev.id ? ' is-lighting' : '') +
-          '" style="--c1: var(--line-' + prev.phase + '); --c2: var(--line-' + s.phase + ')"></span>';
+          (anim.justDone === prev.id ? ' is-lighting' : '') + '"></span>';
       }
       html += '<span class="route__stop' + (done ? ' is-done' : '') + (isCurrent ? ' is-current' : '') +
-        (anim.justDone === s.id ? ' is-just-done' : '') + (anim.justDone && isCurrent ? ' is-arriving' : '') +
-        '" style="--c: var(--line-' + s.phase + ')"></span>';
+        (anim.justDone === s.id ? ' is-just-done' : '') + (anim.justDone && isCurrent ? ' is-arriving' : '') + '"></span>';
     });
     return html + '</div>';
   }
@@ -143,11 +141,12 @@ FS.ui = (function () {
     return t('map.km', { n: value < 10 ? value.toFixed(1) : Math.round(value) });
   }
 
-  // One place in a list: icon, name, address, distance, Directions (+ official page for offices).
-  function placeRow(p) {
+  // One place in a list: name, address, distance, Directions (+ official page for offices).
+  // The type icon shows only when the list mixes kinds of place; on a one-kind list it would repeat on every row.
+  function placeRow(p, withIcon) {
     var type = FS.placeTypes[p.type] || FS.placeTypes.campus;
     var addr = p.address || t('map.noAddress');
-    return '<div class="place">' + tile(type.icon, type.color) +
+    return '<div class="place">' + (withIcon ? tile(type.icon, type.color) : '') +
       '<div class="place__body"><h3 class="place__name">' + esc(p.name) + '</h3>' +
       '<p class="place__addr">' + esc(addr) + (p.km != null ? ' · <span class="place__km">' + esc(km(p.km)) + '</span>' : '') + '</p>' +
       '<div class="place__actions">' +
@@ -166,6 +165,7 @@ FS.ui = (function () {
     FS.map.register(opts.key, { places: places, campus: FS.model.campusPin(opts.profile) });
     var hid = 'map-h-' + esc(opts.key);
     var hasOffices = places.some(function (p) { return p.url; });
+    var mixed = places.some(function (p) { return p.type !== places[0].type; });
     return '<section class="group" aria-labelledby="' + hid + '">' +
       '<h2 class="group__header" id="' + hid + '">' + esc(opts.title) + '</h2>' +
       '<div class="group__body">' +
@@ -177,7 +177,7 @@ FS.ui = (function () {
           '<p class="mapbox__state mapbox__state--offline">' + esc(t('map.offline')) + '</p>' +
           '<p class="mapbox__state mapbox__state--failed">' + esc(t('map.failed')) + '</p>' +
         '</div>' +
-        places.map(placeRow).join('') +
+        places.map(function (p) { return placeRow(p, mixed); }).join('') +
       '</div>' +
       '<p class="group__footer">' + esc(t('map.fromPlace', { place: origin ? origin.name : '' })) + ' ' +
         esc(t(hasOffices ? 'map.dataNoteOffices' : 'map.dataNote', { date: date(FS.mapData.generated) })) + '</p>' +
@@ -223,7 +223,7 @@ FS.ui = (function () {
     };
   }
 
-  // Theme colour bubbles. Tapping one recolours the whole app straight away.
+  // Theme colour choices. Tapping one recolours the whole app straight away.
   function colourPicker() {
     var current = FS.theme ? FS.theme.accent() : 'niagara';
     var list = FS.theme ? FS.theme.accents : ['niagara'];
@@ -233,7 +233,7 @@ FS.ui = (function () {
     }).join('') + '</div>';
   }
 
-  // Wires up colour bubbles inside root (used by setup and Settings).
+  // Wires up the colour choices inside root (used by setup and Settings).
   function bindColourPicker(root) {
     root.addEventListener('click', function (e) {
       var sw = e.target.closest('[data-accent]');
@@ -242,35 +242,10 @@ FS.ui = (function () {
       FS.store.set('accent', value);
       FS.theme.setAccent(value);
       root.querySelectorAll('[data-accent]').forEach(function (b) { b.setAttribute('aria-pressed', String(b === sw)); });
-      burst(sw.querySelector('.swatch__dot'));
     });
   }
 
-  // A little burst of confetti bubbles from an element (skipped if the student prefers less motion).
-  function burst(el) {
-    if (!el || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    var r = el.getBoundingClientRect();
-    var box = document.createElement('div');
-    box.className = 'burst';
-    box.setAttribute('aria-hidden', 'true');
-    box.style.left = (r.left + r.width / 2) + 'px';
-    box.style.top = (r.top + r.height / 2) + 'px';
-    var colours = ['var(--tint-fill)', 'var(--line-before)', 'var(--line-week1)', 'var(--line-month1)', 'var(--line-ongoing)', 'var(--bubble-a)'];
-    for (var i = 0; i < 16; i++) {
-      var s = document.createElement('span');
-      var angle = (Math.PI * 2 * i) / 16 + Math.random() * 0.4;
-      var dist = 50 + Math.random() * 60;
-      s.style.setProperty('--dx', Math.round(Math.cos(angle) * dist) + 'px');
-      s.style.setProperty('--dy', Math.round(Math.sin(angle) * dist) + 'px');
-      s.style.setProperty('--c', colours[i % colours.length]);
-      s.style.setProperty('--s', (8 + Math.round(Math.random() * 8)) + 'px');
-      box.appendChild(s);
-    }
-    document.body.appendChild(box);
-    setTimeout(function () { box.remove(); }, 1000);
-  }
-
-  // A mascot picture in a round bubble, or nothing if that picture isn't in img/mascots yet.
+  // A mascot picture in a circle, or nothing if that picture isn't in img/mascots yet.
   function mascot(name, size) {
     var src = FS.config.mascots && FS.config.mascots[name];
     if (!src) return '';
@@ -278,7 +253,7 @@ FS.ui = (function () {
   }
 
   return {
-    colourPicker: colourPicker, bindColourPicker: bindColourPicker, burst: burst, mascot: mascot,
+    colourPicker: colourPicker, bindColourPicker: bindColourPicker, mascot: mascot,
     aboutFields: aboutFields, readAbout: readAbout,
     esc: esc, rich: rich, icon: icon, tile: tile, tag: tag, phasePill: phasePill, date: date,
     row: row, linkRow: linkRow, group: group, routeStrip: routeStrip, notOfficial: notOfficial,

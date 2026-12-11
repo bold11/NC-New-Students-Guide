@@ -16,7 +16,7 @@ FS.theme = (function () {
     var dark = choice === 'dark' || (choice === 'auto' && !!media && media.matches);
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', dark ? '#000000' : '#f2f2f7');
+    if (meta) meta.setAttribute('content', dark ? '#111318' : '#ffffff');
   }
 
   function applyAccent(accent) {

@@ -10,7 +10,7 @@
   <title>First Steps Niagara</title>
   <meta name="description" content="A student-made checklist for new Niagara College students: SIN, bank, phone, health insurance, bus pass, jobs near campus and help, with links to the official pages.">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f2f2f7">
+  <meta name="theme-color" content="#ffffff">
   <script src="js/theme.js"></script>
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -23,22 +23,19 @@
 </head>
 <body>
 <!--
-THESIS: Your first semester as one transit line in Niagara College navy: phases are coloured lines, steps are stops, the ring is your next stop. Refuses the stock onboarding checklist of identical cards and a progress ring.
-OWN-WORLD: Apple iOS grammar (system SF type, large titles, inset grouped lists, switches, segmented controls, frosted tab bar) on #F2F2F7 and white; NC navy #00164D hero and pass cards; NC blue tint; four line inks (indigo, cyan, green, orange); white station rings.
-STORY: A tired newcomer sees exactly one next stop, does it with the official link, taps done, and watches the line light up behind them.
-FIRST VIEWPORT: Large title "Next stop", type and campus beneath; navy card with the step title, one short line, phase and label chips, Open step and Mark as done, and the route strip across the card's foot.
-FORM: Midnight Transit Map (user-chosen challenger), re-rendered Apple-simple at the user's request; seed 0c1ec2ca.
+THESIS: A new student's first semester as a clean printed guidebook: one calm column of plain words, real headings, hairline lists, and the next step always first. Refuses the app-dashboard pile of cards, bubbles and badges.
+OWN-WORLD: White page (#fff), navy-black ink (#131b2e), grey secondary ink, 1px rules; one theme colour (Niagara Blue by default) only on links, buttons, tabs and the line of stops; no panels around reading text (the one exception is the red 911 panel on Help); small phase markers; SF / Inter.
+STORY: A tired newcomer opens the guide, reads the one next step in plain words, follows the official link, taps done, and sees the line fill in.
+FIRST VIEWPORT: Slim menu (one row from 760px; on phones name + Settings above the five text tabs, because six languages' tab labels and 44px targets do not fit beside the name at 390px); "Next stop" title with type and campus; an open section with the step title, one line, phase, Open step and Mark as done, and a quiet line of stops, closed by a hairline rule.
+FORM: Clean guidebook, pinned by the user over roll 5cb2076d (seed noted, assignment overridden by the user's choice).
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
--->
-  <a class="skip-link" href="#app">Skip to content</a>
-
-  <div class="bubbles" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+-->  <a class="skip-link" href="#app">Skip to content</a>
 
   <header class="topbar" id="topbar">
-    <div class="topbar__bubble">
+    <div class="topbar__inner">
       <div class="topbar__row">
         <a class="brand" href="#/" id="brand"></a>
-        <nav class="pills" id="pills" aria-label="Main"></nav>
+        <nav class="tabs" id="pills" aria-label="Main"></nav>
         <a class="topbar__settings" href="#/settings" id="settings-link" data-tab="settings"></a>
       </div>
     </div>

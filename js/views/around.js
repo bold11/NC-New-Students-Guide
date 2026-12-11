@@ -22,10 +22,9 @@ FS.views = FS.views || {};
     var pass = '<section class="pass" aria-labelledby="pass-title">' +
       '<h2 class="pass__title" id="pass-title">' + esc(t('around.passTitle')) + '</h2>' +
       '<p class="pass__text">' + esc(t('around.passText')) + '</p>' +
-      '<div class="pass__stripes" aria-hidden="true"><span></span><span></span><span></span><span></span></div>' +
       '<div class="pass__actions">' +
-        '<a class="btn btn--light" href="' + esc(FS.model.linkUrl('nrtNcStudents')) + '" target="_blank" rel="noopener">' + esc(t('around.passHow')) + ui.icon('arrowUpRight') + ext() + '</a>' +
-        '<a class="btn btn--glass" href="' + esc(FS.model.linkUrl('transitApp')) + '" target="_blank" rel="noopener">' + esc(t('around.passApp')) + ui.icon('arrowUpRight') + ext() + '</a>' +
+        '<a class="btn btn--filled" href="' + esc(FS.model.linkUrl('nrtNcStudents')) + '" target="_blank" rel="noopener">' + esc(t('around.passHow')) + ui.icon('arrowUpRight') + ext() + '</a>' +
+        '<a class="btn btn--secondary" href="' + esc(FS.model.linkUrl('transitApp')) + '" target="_blank" rel="noopener">' + esc(t('around.passApp')) + ui.icon('arrowUpRight') + ext() + '</a>' +
       '</div>' +
     '</section>';
 

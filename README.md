@@ -15,7 +15,7 @@ Progress is saved only in the browser on that device (localStorage). There are n
 
 ```
 index.html            the page shell (all pages are drawn by JavaScript)
-css/style.css         the whole design (Apple-style, Niagara College colours, light + dark mode)
+css/style.css         the whole design ("clean guidebook": one reading column, theme colours, light + dark mode)
 js/config.js          settings: languages, feedback link, content review date
 js/views/*.js         one file per page (home, checklist, step, jobs, around, help, settings, onboarding)
 js/*.js               the engine: storage, translations, routing, small UI helpers

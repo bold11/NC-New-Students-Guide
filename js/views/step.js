@@ -26,7 +26,6 @@ FS.views.step = function (params, profile) {
 
   // Title block
   parts.push('<header class="large-title large-title--step">' +
-    ui.stepTile(step, 'lg') +
     '<h1>' + esc(get('title')) + '</h1>' +
     '<p class="lead">' + esc(get('short')) + '</p>' +
     '<p class="step-meta">' + ui.phasePill(step.phase) + ui.tag(step.label) +
@@ -75,7 +74,7 @@ FS.views.step = function (params, profile) {
     parts.push(ui.group({
       header: t('step.bring'),
       body: '<ul class="bring">' + bring.map(function (b) {
-        return '<li>' + ui.icon('file') + '<span>' + ui.rich(b) + '</span></li>';
+        return '<li>' + ui.rich(b) + '</li>';
       }).join('') + '</ul>',
     }));
   }
@@ -159,7 +158,6 @@ FS.views.step = function (params, profile) {
       root.addEventListener('click', function (e) {
         var toggle = e.target.closest('[data-action="toggle"]');
         if (!toggle) return;
-        if (!FS.store.isDone(step.id)) FS.ui.burst(toggle);
         FS.store.setDone(step.id, !FS.store.isDone(step.id));
         FS.router.refresh({ focus: '[data-action="toggle"]' });
       });

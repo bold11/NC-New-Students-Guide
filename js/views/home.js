@@ -1,4 +1,4 @@
-/* #/ Home: your next stop, your line, what's coming up, and shortcuts. */
+/* #/ Home: your next step, your progress, what's coming up, and shortcuts. */
 window.FS = window.FS || {};
 FS.views = FS.views || {};
 
@@ -22,14 +22,13 @@ FS.views.home = function (params, profile) {
   var hero;
   if (current) {
     hero = '<section class="hero" aria-labelledby="hero-title">' +
-      ui.stepTile(current, 'md') +
       '<h2 class="hero__title" id="hero-title"><a href="#/step/' + esc(current.id) + '">' + esc(t('steps.' + current.id + '.title')) + '</a></h2>' +
       '<p class="hero__short">' + esc(t('steps.' + current.id + '.short')) + '</p>' +
       '<p class="hero__meta">' + ui.phasePill(current.phase) + showLabel(current) +
         '<span class="hero__stop">' + esc(t('home.stopOf', { n: FS.model.stopNumber(current.id, profile), total: progress.total })) + '</span></p>' +
       '<div class="hero__actions">' +
-        '<a class="btn btn--light" href="#/step/' + esc(current.id) + '">' + esc(t('home.openStep')) + ui.icon('arrowRight') + '</a>' +
-        '<button class="btn btn--glass" type="button" data-action="done" data-id="' + esc(current.id) + '">' + ui.icon('check') + esc(t('home.markDone')) + '</button>' +
+        '<a class="btn btn--filled" href="#/step/' + esc(current.id) + '">' + esc(t('home.openStep')) + ui.icon('arrowRight') + '</a>' +
+        '<button class="btn btn--secondary" type="button" data-action="done" data-id="' + esc(current.id) + '">' + ui.icon('check') + esc(t('home.markDone')) + '</button>' +
       '</div>' +
       '<div class="hero__line">' + ui.routeStrip(profile) +
         '<p class="hero__caption"><span>' + esc(t('home.lineLabel', { done: progress.done, total: progress.total })) + '</span></p>' +
@@ -40,7 +39,7 @@ FS.views.home = function (params, profile) {
       ui.mascot('robot') +
       '<h2 class="hero__title" id="hero-title">' + esc(t('home.allDoneTitle')) + '</h2>' +
       '<p class="hero__short">' + esc(t('home.allDoneText')) + '</p>' +
-      '<div class="hero__actions"><a class="btn btn--light" href="#/checklist">' + esc(t('home.seeChecklist')) + ui.icon('arrowRight') + '</a></div>' +
+      '<div class="hero__actions"><a class="btn btn--filled" href="#/checklist">' + esc(t('home.seeChecklist')) + ui.icon('arrowRight') + '</a></div>' +
       '<div class="hero__line">' + ui.routeStrip(profile) + '</div>' +
     '</section>';
   }
@@ -90,7 +89,6 @@ FS.views.home = function (params, profile) {
       root.addEventListener('click', function (e) {
         var btn = e.target.closest('[data-action="done"]');
         if (!btn) return;
-        FS.ui.burst(btn);
         FS.store.setDone(btn.getAttribute('data-id'), true);
         FS.anim = { justDone: btn.getAttribute('data-id') };
         FS.router.refresh({ focus: '#hero-title' });

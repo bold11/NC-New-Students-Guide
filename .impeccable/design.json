@@ -1,140 +1,226 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T23:16:03.205Z",
+  "generatedAt": "2026-12-11T17:12:45.701Z",
   "title": "Design System: First Steps Niagara",
   "extensions": {
     "colorMeta": {
-      "navy": {
-        "role": "primary",
-        "displayName": "Niagara Night Navy",
-        "canonical": "oklch(22.9% 0.106 261.9)",
-        "tonalRamp": [
-          "#000729",
-          "#041f56",
-          "#1f3d77",
-          "#3c5c99",
-          "#5d80bf",
-          "#7da1e4",
-          "#aac8ff",
-          "#e6efff"
-        ],
-        "dark": "#06205e (cards); small surfaces #1d3f8f"
-      },
-      "navy-2": {
-        "role": "primary",
-        "displayName": "Lifted Navy",
-        "canonical": "oklch(33.0% 0.120 262.1)",
-        "tonalRamp": [
-          "#00072a",
-          "#001c5d",
-          "#193b7e",
-          "#365ba1",
-          "#587fc8",
-          "#78a1ed",
-          "#aac8fe",
-          "#e6effe"
-        ],
-        "dark": "#0f3072"
-      },
       "tint": {
         "role": "primary",
-        "displayName": "NC Action Blue (text)",
+        "displayName": "Theme Colour (text)",
         "canonical": "oklch(49.3% 0.179 258.4)",
         "tonalRamp": [
-          "#000923",
-          "#002152",
-          "#003b87",
-          "#0357c0",
-          "#337de8",
-          "#64a1fe",
-          "#a6c9ff",
-          "#e5effe"
+          "#000826",
+          "#002254",
+          "#033d8a",
+          "#0a5bc4",
+          "#357feb",
+          "#6da6fb",
+          "#aacbfc",
+          "#e6effe"
         ],
         "dark": "#6cb2ff"
       },
       "tint-fill": {
         "role": "primary",
-        "displayName": "NC Action Blue (fill)",
-        "canonical": "#0a5bc4",
+        "displayName": "Theme Colour (fill)",
+        "canonical": "oklch(49.3% 0.179 258.4)",
+        "tonalRamp": [
+          "#000826",
+          "#002254",
+          "#033d8a",
+          "#0a5bc4",
+          "#357feb",
+          "#6da6fb",
+          "#aacbfc",
+          "#e6effe"
+        ],
         "dark": "#1d6fd1"
       },
       "tint-pressed": {
         "role": "primary",
-        "displayName": "Pressed Blue",
+        "displayName": "Theme Colour (pressed)",
         "canonical": "oklch(42.6% 0.151 258.1)",
         "tonalRamp": [
-          "#000922",
-          "#002152",
-          "#003b86",
-          "#1d5ab1",
-          "#427fd9",
-          "#63a2fe",
-          "#a5c9ff",
-          "#e5effe"
+          "#000926",
+          "#002254",
+          "#023d8a",
+          "#215eb5",
+          "#4481db",
+          "#6ca6fb",
+          "#aacbfc",
+          "#e6effe"
         ],
         "dark": "#175eb4"
       },
       "tint-soft": {
         "role": "primary",
-        "displayName": "Ice",
-        "canonical": "oklch(94.3% 0.017 267.8)",
+        "displayName": "Theme Colour (soft)",
+        "canonical": "oklch(95.1% 0.016 262.8)",
         "tonalRamp": [
           "#080b12",
-          "#20242d",
-          "#3c4049",
-          "#595d68",
-          "#7c808b",
-          "#9da1ad",
-          "#c2c7d3",
-          "#e9eefa"
+          "#21252d",
+          "#3d424b",
+          "#5c616b",
+          "#7d838c",
+          "#a0a5af",
+          "#c4c9d4",
+          "#e9effa"
         ],
-        "dark": "rgba(29, 111, 209, 0.24)"
+        "dark": "rgba(29, 111, 209, 0.2)"
       },
-      "ink": {
+      "accent-sky": {
         "role": "primary",
-        "displayName": "You-are-here Ink",
-        "canonical": "oklch(22.9% 0.106 261.9)",
+        "displayName": "Sky Blue (theme)",
+        "canonical": "oklch(50.0% 0.119 242.7)",
         "tonalRamp": [
-          "#000729",
-          "#041f56",
-          "#1f3d77",
-          "#3c5c99",
-          "#5d80bf",
-          "#7da1e4",
-          "#aac8ff",
-          "#e6efff"
+          "#000c1b",
+          "#022840",
+          "#09466b",
+          "#15679a",
+          "#3589c4",
+          "#5badea",
+          "#98d0fd",
+          "#e1f1fe"
         ],
-        "dark": "#ffffff"
+        "dark": "#38bdf8 (text)",
+        "theme": {
+          "accent": "sky",
+          "light": {
+            "tint": "#0369a1",
+            "fill": "#0369a1",
+            "pressed": "#075985",
+            "soft": "#e5f4fd"
+          },
+          "dark": {
+            "tint": "#38bdf8",
+            "fill": "#0369a1",
+            "pressed": "#075985",
+            "soft": "rgba(56, 189, 248, 0.16)"
+          }
+        }
+      },
+      "accent-bubblegum": {
+        "role": "primary",
+        "displayName": "Bubblegum Pink (theme)",
+        "canonical": "oklch(54.9% 0.206 1.1)",
+        "tonalRamp": [
+          "#1e0009",
+          "#4a0122",
+          "#7a073d",
+          "#ae135b",
+          "#dd377b",
+          "#fa6f9e",
+          "#ffafc5",
+          "#fee8ed"
+        ],
+        "dark": "#f472b6 (text)",
+        "theme": {
+          "accent": "bubblegum",
+          "light": {
+            "tint": "#be185d",
+            "fill": "#c81e6a",
+            "pressed": "#9d174d",
+            "soft": "#fdebf4"
+          },
+          "dark": {
+            "tint": "#f472b6",
+            "fill": "#be185d",
+            "pressed": "#9d174d",
+            "soft": "rgba(244, 114, 182, 0.16)"
+          }
+        }
+      },
+      "accent-rose": {
+        "role": "primary",
+        "displayName": "Rose (theme)",
+        "canonical": "oklch(51.4% 0.198 16.9)",
+        "tonalRamp": [
+          "#200003",
+          "#4b0312",
+          "#7c0d25",
+          "#b60036",
+          "#df3d56",
+          "#fc737f",
+          "#fcb3b5",
+          "#ffe8e9"
+        ],
+        "dark": "#fb7185 (text)",
+        "theme": {
+          "accent": "rose",
+          "light": {
+            "tint": "#be123c",
+            "fill": "#be123c",
+            "pressed": "#9f1239",
+            "soft": "#ffeaec"
+          },
+          "dark": {
+            "tint": "#fb7185",
+            "fill": "#be123c",
+            "pressed": "#9f1239",
+            "soft": "rgba(251, 113, 133, 0.16)"
+          }
+        }
+      },
+      "accent-mint": {
+        "role": "primary",
+        "displayName": "Mint (theme)",
+        "canonical": "oklch(50.8% 0.105 165.6)",
+        "tonalRamp": [
+          "#001008",
+          "#012d1f",
+          "#084e38",
+          "#147254",
+          "#369673",
+          "#5dba95",
+          "#82dfb9",
+          "#c3fee4"
+        ],
+        "dark": "#34d399 (text)",
+        "theme": {
+          "accent": "mint",
+          "light": {
+            "tint": "#047857",
+            "fill": "#047857",
+            "pressed": "#065f46",
+            "soft": "#e3f7ee"
+          },
+          "dark": {
+            "tint": "#34d399",
+            "fill": "#047857",
+            "pressed": "#065f46",
+            "soft": "rgba(52, 211, 153, 0.15)"
+          }
+        }
       },
       "line-before": {
         "role": "secondary",
-        "displayName": "Before You Start Indigo",
-        "canonical": "oklch(51.1% 0.230 277.0)",
+        "displayName": "Before You Start Purple",
+        "canonical": "oklch(55.8% 0.252 302.3)",
         "tonalRamp": [
-          "#070031",
-          "#1b016e",
-          "#3201b3",
-          "#483bda",
-          "#6668fe",
-          "#8b96ff",
-          "#b9c3fe",
-          "#eaeefe"
+          "#130028",
+          "#34005b",
+          "#580495",
+          "#800fd3",
+          "#a247fb",
+          "#b988fa",
+          "#d4bbfc",
+          "#f2ebfe"
         ],
-        "dark": "#8b85ff"
+        "dark": "#c084fc"
       },
       "line-week1": {
         "role": "secondary",
         "displayName": "First Week Cyan",
         "canonical": "oklch(61.5% 0.129 235.8)",
         "tonalRamp": [
-          "#000d17",
-          "#01283b",
-          "#014563",
-          "#00658f",
-          "#088ac1",
-          "#3eade7",
-          "#87d2fe",
-          "#def2ff"
+          "#000d18",
+          "#01293c",
+          "#064866",
+          "#106992",
+          "#068dc4",
+          "#43b1ea",
+          "#8dd3fd",
+          "#def2fe"
         ],
         "dark": "#5ac8fa"
       },
@@ -143,14 +229,14 @@
         "displayName": "First Month Green",
         "canonical": "oklch(61.4% 0.150 152.3)",
         "tonalRamp": [
-          "#001004",
-          "#002d12",
-          "#014e25",
-          "#037138",
-          "#179951",
-          "#48bc72",
-          "#72e396",
-          "#c7ffd5"
+          "#001003",
+          "#002e13",
+          "#005026",
+          "#05753b",
+          "#1b9b53",
+          "#4cbf75",
+          "#74e598",
+          "#c8fed6"
         ],
         "dark": "#30d158"
       },
@@ -159,178 +245,112 @@
         "displayName": "Ongoing Orange",
         "canonical": "oklch(65.9% 0.159 55.7)",
         "tonalRamp": [
-          "#160700",
-          "#3a1a01",
-          "#633000",
-          "#8e4803",
-          "#c06402",
-          "#ea832a",
-          "#ffb480",
+          "#190500",
+          "#3c1b01",
+          "#653306",
+          "#914d10",
+          "#c2660b",
+          "#ee862f",
+          "#feb786",
           "#feeadd"
         ],
         "dark": "#ff9f0a"
       },
-      "line-before-on-navy": {
+      "tick": {
         "role": "secondary",
-        "displayName": "Lifted Indigo (on navy)",
-        "canonical": "oklch(75.3% 0.132 285.2)",
+        "displayName": "Tick",
+        "canonical": "oklch(100.0% 0.000 0)",
         "tonalRamp": [
-          "#0b002d",
-          "#230c5f",
-          "#3c2f81",
-          "#584fa4",
-          "#7973cb",
-          "#9a94f0",
-          "#c1c0ff",
-          "#ecedff"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ],
-        "dark": "#a7a2ff"
+        "dark": "#111318"
       },
-      "line-week1-on-navy": {
-        "role": "secondary",
-        "displayName": "Lifted Cyan (on navy)",
-        "canonical": "oklch(78.9% 0.122 230.8)",
-        "tonalRamp": [
-          "#000d16",
-          "#002839",
-          "#004660",
-          "#00668a",
-          "#018cba",
-          "#3dafe0",
-          "#7bd4ff",
-          "#dcf3fe"
-        ],
-        "dark": "#5ac8fa"
-      },
-      "line-month1-on-navy": {
-        "role": "secondary",
-        "displayName": "Lifted Green (on navy)",
-        "canonical": "oklch(80.0% 0.182 151.7)",
-        "tonalRamp": [
-          "#001004",
-          "#012d12",
-          "#004e23",
-          "#037137",
-          "#039a4d",
-          "#1ac064",
-          "#56e889",
-          "#c7ffd4"
-        ],
-        "dark": "#4ade80"
-      },
-      "line-ongoing-on-navy": {
-        "role": "secondary",
-        "displayName": "Lifted Orange (on navy)",
-        "canonical": "oklch(80.9% 0.158 71.5)",
-        "tonalRamp": [
-          "#130800",
-          "#341f01",
-          "#593801",
-          "#815201",
-          "#af7101",
-          "#db8f0a",
-          "#ffb758",
-          "#feebd5"
-        ],
-        "dark": "#ffad33"
-      },
-      "on-navy": {
-        "role": "neutral",
-        "displayName": "On-navy Text",
-        "canonical": "oklch(92.3% 0.031 263.5)",
-        "tonalRamp": [
-          "#050b18",
-          "#1c2433",
-          "#374050",
-          "#555e70",
-          "#778093",
-          "#98a2b5",
-          "#bdc8dc",
-          "#e7efff"
-        ],
-        "dark": "#dbe6fb"
-      },
-      "on-navy-muted": {
-        "role": "neutral",
-        "displayName": "On-navy Muted",
-        "canonical": "oklch(81.5% 0.060 262.8)",
-        "tonalRamp": [
-          "#010824",
-          "#142341",
-          "#2f3f60",
-          "#4c5e80",
-          "#6d81a5",
-          "#8ea2c8",
-          "#b3c8ef",
-          "#e7effe"
-        ],
-        "dark": "#aec3ea"
-      },
-      "on-accent": {
-        "role": "neutral",
-        "displayName": "On-accent White",
-        "canonical": "#ffffff",
-        "dark": "#ffffff"
-      },
-      "dom-bg": {
+      "orange": {
         "role": "tertiary",
-        "displayName": "Domestic Sky Chip",
-        "canonical": "oklch(95.0% 0.024 230.4)",
+        "displayName": "Caution Orange",
+        "canonical": "oklch(51.3% 0.147 44.7)",
         "tonalRamp": [
-          "#020d13",
-          "#18262e",
-          "#33424a",
-          "#506069",
-          "#72838c",
-          "#93a5ae",
-          "#b8cbd4",
-          "#dff2fc"
+          "#1b0300",
+          "#411500",
+          "#6d2b04",
+          "#9d410c",
+          "#c8602c",
+          "#ef8451",
+          "#fbb799",
+          "#feeae1"
         ],
-        "dark": "rgba(90, 200, 250, 0.18)"
+        "dark": "#ffb340"
       },
-      "dom-fg": {
+      "red": {
         "role": "tertiary",
-        "displayName": "Domestic Sky Ink",
-        "canonical": "oklch(40.7% 0.087 239.0)",
+        "displayName": "Emergency Red",
+        "canonical": "oklch(53.0% 0.207 22.3)",
         "tonalRamp": [
-          "#000d18",
-          "#00273d",
-          "#014566",
-          "#266489",
-          "#4b87ae",
-          "#6da9d2",
-          "#92d0fa",
-          "#dff1ff"
+          "#200001",
+          "#4d000a",
+          "#7f0519",
+          "#b51129",
+          "#e43845",
+          "#fa7675",
+          "#ffb2ae",
+          "#fee9e7"
         ],
-        "dark": "#8fd8fb"
+        "dark": "#ff7b72"
       },
-      "intl-bg": {
+      "red-fill": {
         "role": "tertiary",
-        "displayName": "International Navy Chip",
-        "canonical": "#00164d",
-        "dark": "#1d3f8f"
+        "displayName": "Emergency Red (fill)",
+        "canonical": "oklch(53.0% 0.207 22.3)",
+        "tonalRamp": [
+          "#200001",
+          "#4d000a",
+          "#7f0519",
+          "#b51129",
+          "#e43845",
+          "#fa7675",
+          "#ffb2ae",
+          "#fee9e7"
+        ],
+        "dark": "#d1242f"
       },
-      "intl-fg": {
+      "red-soft": {
         "role": "tertiary",
-        "displayName": "International Chip Text",
-        "canonical": "#ffffff",
-        "dark": "#ffffff"
+        "displayName": "Emergency Red Soft",
+        "canonical": "oklch(95.7% 0.019 9.3)",
+        "tonalRamp": [
+          "#120809",
+          "#2d2123",
+          "#4b3e40",
+          "#6b5d5f",
+          "#8d7e80",
+          "#b0a0a2",
+          "#d5c4c6",
+          "#fbeaec"
+        ],
+        "dark": "rgba(255, 69, 58, 0.16)"
       },
       "green": {
         "role": "tertiary",
         "displayName": "Done Green",
         "canonical": "oklch(51.4% 0.135 147.5)",
         "tonalRamp": [
-          "#001002",
-          "#012d0c",
-          "#024e1a",
-          "#0d712b",
-          "#3d954e",
-          "#61b86f",
-          "#88df94",
-          "#c9ffce"
+          "#001001",
+          "#022e0d",
+          "#09501d",
+          "#14752f",
+          "#409850",
+          "#65bc72",
+          "#89e195",
+          "#cafecf"
         ],
-        "dark": "#30d158"
+        "dark": "#4ade80"
       },
       "green-soft": {
         "role": "tertiary",
@@ -338,381 +358,349 @@
         "canonical": "oklch(95.3% 0.026 154.5)",
         "tonalRamp": [
           "#030e07",
-          "#1a281e",
-          "#35443a",
-          "#536257",
-          "#758579",
-          "#96a69a",
-          "#bbcdc0",
+          "#1b291f",
+          "#38463c",
+          "#56665b",
+          "#77877c",
+          "#99aa9e",
+          "#bdcec2",
           "#e2f4e7"
         ],
-        "dark": "rgba(48, 209, 88, 0.16)"
+        "dark": "rgba(48, 209, 88, 0.15)"
       },
-      "red": {
-        "role": "tertiary",
-        "displayName": "Emergency Red",
-        "canonical": "oklch(55.3% 0.225 27.3)",
-        "tonalRamp": [
-          "#1f0000",
-          "#4b0003",
-          "#7c0208",
-          "#b20110",
-          "#e82728",
-          "#ff6c60",
-          "#feb0a6",
-          "#fee9e6"
-        ],
-        "dark": "#ff6961 (text); fills stay #d70015"
-      },
-      "red-soft": {
-        "role": "tertiary",
-        "displayName": "Emergency Red Soft",
-        "canonical": "oklch(94.8% 0.023 17.6)",
-        "tonalRamp": [
-          "#140708",
-          "#2e2020",
-          "#4b3b3b",
-          "#6a5959",
-          "#8e7b7b",
-          "#b09c9c",
-          "#d6c2c2",
-          "#fee9e9"
-        ],
-        "dark": "rgba(255, 69, 58, 0.18)"
-      },
-      "orange": {
-        "role": "tertiary",
-        "displayName": "Caution Orange",
-        "canonical": "oklch(53.3% 0.161 41.8)",
-        "tonalRamp": [
-          "#1b0400",
-          "#421200",
-          "#6d2501",
-          "#9d3800",
-          "#cc5723",
-          "#f37a49",
-          "#feb396",
-          "#fee9e2"
-        ],
-        "dark": "#ffb340"
-      },
-      "orange-soft": {
-        "role": "tertiary",
-        "displayName": "Caution Orange Soft",
-        "canonical": "oklch(96.5% 0.027 72.8)",
-        "tonalRamp": [
-          "#120901",
-          "#2c2215",
-          "#493e30",
-          "#675b4d",
-          "#8a7e6f",
-          "#ac9f8f",
-          "#d2c5b5",
-          "#faecdb"
-        ],
-        "dark": "rgba(255, 159, 10, 0.16)"
-      },
-      "bg": {
+      "page": {
         "role": "neutral",
-        "displayName": "Grouped Grey",
-        "canonical": "oklch(96.3% 0.007 286.3)",
-        "tonalRamp": [
-          "#0b0b0e",
-          "#242427",
-          "#3f3f43",
-          "#5d5d61",
-          "#808084",
-          "#a1a1a5",
-          "#c7c7cb",
-          "#eeeef3"
-        ],
-        "dark": "#000000"
-      },
-      "cell": {
-        "role": "neutral",
-        "displayName": "Cell White",
-        "canonical": "oklch(100.0% 0.000 89.9)",
+        "displayName": "Paper",
+        "canonical": "oklch(100.0% 0.000 0)",
         "tonalRamp": [
           "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a1a1a1",
-          "#c7c7c7",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
           "#eeeeee"
         ],
-        "dark": "#1c1c1e"
+        "dark": "#111318"
       },
-      "cell-pressed": {
+      "ink": {
         "role": "neutral",
-        "displayName": "Cell Pressed",
-        "canonical": "oklch(92.3% 0.007 286.3)",
+        "displayName": "Ink",
+        "canonical": "oklch(22.5% 0.039 266.0)",
         "tonalRamp": [
-          "#0b0b0e",
-          "#242427",
-          "#3f3f43",
-          "#5d5d61",
-          "#808084",
-          "#a1a1a6",
-          "#c7c7cc",
-          "#eeeef3"
+          "#050a1b",
+          "#1c2538",
+          "#384257",
+          "#576178",
+          "#77829b",
+          "#9aa5be",
+          "#bdc9e3",
+          "#e8effe"
         ],
-        "dark": "#2c2c2e"
+        "dark": "#eceef3"
       },
-      "label": {
+      "ink-2": {
         "role": "neutral",
-        "displayName": "Label",
-        "canonical": "oklch(0.0% 0.000 0.0)",
+        "displayName": "Secondary Ink",
+        "canonical": "oklch(44.2% 0.033 265.1)",
         "tonalRamp": [
-          "#0b0b0b",
-          "#242424",
-          "#404040",
-          "#5d5d5d",
-          "#808080",
-          "#a1a1a1",
-          "#c7c7c7",
-          "#eeeeee"
+          "#050a19",
+          "#1d2536",
+          "#394254",
+          "#586175",
+          "#798297",
+          "#9ba5bb",
+          "#bfc9e0",
+          "#e7effe"
         ],
-        "dark": "#ffffff"
+        "dark": "#a8afbd"
       },
-      "label-2": {
+      "ink-3": {
         "role": "neutral",
-        "displayName": "Label 2 (secondary)",
-        "canonical": "oklch(48.8% 0.011 286.0)",
+        "displayName": "Faint Ink (accessories only)",
+        "canonical": "oklch(66.3% 0.028 266.5)",
         "tonalRamp": [
-          "#0b0b10",
-          "#232329",
-          "#3f3f45",
-          "#5d5d64",
-          "#7f7f87",
-          "#a1a1a8",
-          "#c6c6ce",
-          "#edeef6"
+          "#060b17",
+          "#1f2533",
+          "#3b4251",
+          "#5a6172",
+          "#7a8294",
+          "#9da5b7",
+          "#c1c9dc",
+          "#e8effe"
         ],
-        "dark": "#a1a1a8"
+        "dark": "#6e7584"
       },
-      "label-3": {
+      "rule": {
         "role": "neutral",
-        "displayName": "Label 3 (accessories only)",
-        "canonical": "oklch(64.8% 0.007 286.2)",
+        "displayName": "Rule",
+        "canonical": "oklch(92.2% 0.010 267.4)",
         "tonalRamp": [
-          "#0b0b0e",
-          "#242427",
-          "#3f3f44",
-          "#5d5d62",
-          "#808084",
-          "#a1a1a6",
-          "#c7c7cc",
-          "#eeeef3"
+          "#090b0f",
+          "#23252a",
+          "#404247",
+          "#5f6167",
+          "#808289",
+          "#a2a5ac",
+          "#c6c9d0",
+          "#ebeef5"
         ],
-        "dark": "#7c7c82"
+        "dark": "#262a33"
       },
-      "separator": {
+      "rule-strong": {
         "role": "neutral",
-        "displayName": "Hairline Separator",
-        "canonical": "rgba(60, 60, 67, 0.22)",
-        "dark": "rgba(84, 84, 88, 0.65)"
+        "displayName": "Strong Rule",
+        "canonical": "oklch(85.1% 0.017 267.8)",
+        "tonalRamp": [
+          "#080b13",
+          "#21252e",
+          "#3e424c",
+          "#5d616c",
+          "#7e828d",
+          "#a0a5b0",
+          "#c4c9d5",
+          "#e9eefb"
+        ],
+        "dark": "#3b404c"
       },
-      "fill": {
+      "wash": {
         "role": "neutral",
-        "displayName": "Fill",
-        "canonical": "rgba(118, 118, 128, 0.12)",
-        "dark": "rgba(118, 118, 128, 0.24)"
+        "displayName": "Wash",
+        "canonical": "oklch(97.0% 0.004 271.4)",
+        "tonalRamp": [
+          "#0a0b0d",
+          "#242527",
+          "#414244",
+          "#606164",
+          "#818285",
+          "#a4a5a8",
+          "#c8c9cc",
+          "#edeef1"
+        ],
+        "dark": "#1a1d24"
       },
-      "fill-2": {
+      "wash-2": {
         "role": "neutral",
-        "displayName": "Fill Strong",
-        "canonical": "rgba(118, 118, 128, 0.2)",
-        "dark": "rgba(118, 118, 128, 0.32)"
-      },
-      "bar-bg": {
-        "role": "neutral",
-        "displayName": "Bar Material",
-        "canonical": "rgba(246, 246, 250, 0.82)",
-        "dark": "rgba(22, 22, 24, 0.8)"
+        "displayName": "Wash 2 (pressed, tracks)",
+        "canonical": "oklch(94.0% 0.009 264.5)",
+        "tonalRamp": [
+          "#090b0f",
+          "#232529",
+          "#404247",
+          "#5f6166",
+          "#808288",
+          "#a2a5ab",
+          "#c6c9cf",
+          "#ebeef4"
+        ],
+        "dark": "#252932"
       },
       "seg-on": {
         "role": "neutral",
         "displayName": "Segment Thumb",
-        "canonical": "#ffffff",
-        "dark": "#636366"
-      },
-      "switch-on": {
-        "role": "neutral",
-        "displayName": "Switch Green",
-        "canonical": "oklch(73.0% 0.194 147.4)",
+        "canonical": "oklch(100.0% 0.000 0)",
         "tonalRamp": [
-          "#001002",
-          "#002d0b",
-          "#004e19",
-          "#017229",
-          "#079a3b",
-          "#2ac053",
-          "#5de879",
-          "#c9ffce"
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
         ],
-        "dark": "#30d158"
+        "dark": "#333845"
       },
       "switch-off": {
         "role": "neutral",
         "displayName": "Switch Off",
-        "canonical": "#8e8e93",
-        "dark": "#6c6c70"
-      },
-      "tile-gray": {
-        "role": "neutral",
-        "displayName": "Tile Gray",
-        "canonical": "oklch(53.3% 0.009 286.1)",
+        "canonical": "oklch(65.7% 0.027 267.8)",
         "tonalRamp": [
-          "#0b0b0f",
-          "#232328",
-          "#3f3f45",
-          "#5d5d63",
-          "#7f7f86",
-          "#a1a1a7",
-          "#c6c6cd",
-          "#eeeef5"
+          "#070b16",
+          "#1f2532",
+          "#3c4251",
+          "#5b6171",
+          "#7b8293",
+          "#9ea5b6",
+          "#c2c9db",
+          "#e8eefe"
         ],
-        "dark": "#6c6c72"
+        "dark": "#5d6372"
+      },
+      "on-fill": {
+        "role": "neutral",
+        "displayName": "On-fill White",
+        "canonical": "oklch(100.0% 0.000 0)",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ],
+        "dark": "#ffffff"
+      },
+      "toast": {
+        "role": "neutral",
+        "displayName": "Toast",
+        "canonical": "oklch(25.3% 0.032 265.9)",
+        "tonalRamp": [
+          "#050a19",
+          "#1e2535",
+          "#3a4254",
+          "#596174",
+          "#798296",
+          "#9ca5ba",
+          "#bfc9df",
+          "#e7efff"
+        ],
+        "dark": "#2c3240"
       }
     },
     "typographyMeta": {
       "display": {
-        "displayName": "Large Title",
-        "purpose": "Opens every tab view; 34px, 38px at >=760px. Also welcome and setup titles."
+        "displayName": "Page Title",
+        "purpose": "Opens every section page and the welcome and setup screens. 34px, 38px from 760px."
       },
       "display-step": {
         "displayName": "Step Title",
-        "purpose": "Long step-page titles (30px)."
+        "purpose": "Step-page titles, often long. 30px, 34px from 760px."
       },
       "headline": {
-        "displayName": "Card Headline",
-        "purpose": "The step title inside the navy next-stop card (27px, 32px at >=760px)."
+        "displayName": "Feature Title",
+        "purpose": "The next step on Home (27px, 32px from 760px) and the U-Pass title."
       },
-      "title": {
-        "displayName": "Title",
-        "purpose": "Checklist line headers, About app name, sidebar brand (18px/700)."
+      "heading": {
+        "displayName": "Section Heading",
+        "purpose": "Every sentence-case section heading and the checklist phase names (20px/700)."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "One-line step summary and setup text in Label 2."
+        "purpose": "Summary under a step title, and setup text (19px, ink-2)."
       },
       "body": {
-        "displayName": "Body",
-        "purpose": "Row titles, cell text, how-to steps (17px root, Dynamic Type on Apple)."
+        "displayName": "Reading Body",
+        "purpose": "Reading prose: why it matters, how-to steps, bullets, tips (17px at 1.6). Page base is 1.5."
+      },
+      "row-title": {
+        "displayName": "Row Title",
+        "purpose": "List-row and checklist titles (17px/500; 600 for contact and place names, 700 for the next stop)."
       },
       "button": {
         "displayName": "Button",
-        "purpose": "All buttons; 18px on large buttons."
+        "purpose": "All buttons (17px/600; 18px on large buttons)."
       },
       "callout": {
         "displayName": "Callout",
-        "purpose": "Callouts, confirm text, sidebar items (16px)."
+        "purpose": "Notes, descriptions, confirm text, page sublines (16px); back link, field labels and desktop tabs at 600."
       },
       "subhead": {
         "displayName": "Subhead",
-        "purpose": "Row subtitles, chips, pill buttons, toast (15px)."
+        "purpose": "Row subtitles, checklist summaries, counts, toast, route numbers (15px)."
+      },
+      "control-label": {
+        "displayName": "Control Label",
+        "purpose": "Phone tabs, pill buttons, segmented controls (15px/600); chips at 500."
       },
       "footnote": {
         "displayName": "Footnote",
-        "purpose": "Group footers, last-checked dates, captions, stop counts (13px)."
+        "purpose": "Section footers, last-checked dates, Stop n of N, captions, hints, fine print (14px). The floor for anything a student reads."
       },
-      "section-header": {
-        "displayName": "Section Header",
-        "purpose": "Uppercase 13px header above a grouped list or the search field only."
-      },
-      "tag": {
-        "displayName": "Tag",
-        "purpose": "Domestic / International / All students chips (12px/600)."
-      },
-      "tab-label": {
-        "displayName": "Tab Label",
-        "purpose": "Bottom tab bar labels only (11px/500)."
+      "label": {
+        "displayName": "Label",
+        "purpose": "Tags and phase markers (14px/600, ink-2)."
       }
     },
     "shadows": [
       {
-        "name": "night-card",
-        "value": "0 1px 2px rgba(0, 22, 77, 0.08), 0 14px 32px -16px rgba(0, 22, 77, 0.45)",
-        "dark": "0 0 0 1px rgba(255, 255, 255, 0.07)",
-        "purpose": "Navy next-stop and U-Pass cards only."
+        "name": "menu-hairline",
+        "value": "0 1px 0 var(--rule)",
+        "purpose": "The 1px line under the top menu, drawn as a shadow. Not elevation."
+      },
+      {
+        "name": "inset-ring",
+        "value": "inset 0 0 0 1.5px var(--rule-strong)",
+        "purpose": "Outline of chips, fields and the search field (secondary buttons use tint at 45%). Not elevation."
       },
       {
         "name": "segment-thumb",
-        "value": "0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04)",
-        "purpose": "Selected segment of a segmented control."
+        "value": "0 1px 2px rgba(16, 24, 40, 0.1), 0 1px 4px rgba(16, 24, 40, 0.06)",
+        "purpose": "The selected segment of a segmented control."
       },
       {
         "name": "switch-knob",
-        "value": "0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06)",
-        "purpose": "iOS switch thumb."
+        "value": "0 2px 4px rgba(0, 0, 0, 0.18)",
+        "purpose": "The white knob of a switch."
       },
       {
-        "name": "bar-hairline",
-        "value": "0 0.5px 0 var(--separator)",
-        "purpose": "Under the condensed navbar; 0 -0.5px 0 above the tab bar; 0.5px 0 0 beside the sidebar."
-      },
-      {
-        "name": "inset-hairline",
-        "value": "inset 0 0 0 0.5px var(--separator)",
-        "purpose": "Outline for chips and the search field instead of a border."
+        "name": "map-button",
+        "value": "inset 0 0 0 1px var(--rule-strong), 0 6px 18px -10px rgba(16, 24, 40, 0.35)",
+        "purpose": "The floating \"Show map\" button over the map placeholder."
       },
       {
         "name": "focus-ring",
-        "value": "outline: 3px solid color-mix(in srgb, var(--tint) 75%, transparent); outline-offset: 2px",
-        "purpose": "Keyboard focus everywhere; the search field uses 0 0 0 3px at 40%."
+        "value": "outline: 3px solid color-mix(in srgb, var(--tint) 70%, transparent); outline-offset: 2px; border-radius: 8px",
+        "purpose": "Keyboard focus everywhere; inset (-3px) on choice rows; fields add a 2px inset tint ring."
       },
       {
-        "name": "bar-material",
-        "value": "background: var(--bar-bg); backdrop-filter: saturate(180%) blur(20px)",
-        "purpose": "Tab bar, sidebar, condensed navbar."
+        "name": "swatch-selected",
+        "value": "0 0 0 3px var(--page), 0 0 0 5px var(--sw)",
+        "purpose": "Double ring around the selected theme swatch."
       }
     ],
     "motion": [
       {
         "name": "ease-out",
         "value": "cubic-bezier(0.22, 1, 0.36, 1)",
-        "purpose": "Default curve for state transitions and the rail-light sequence."
+        "purpose": "The one curve for every transition and the authored moment."
       },
       {
-        "name": "spring",
-        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
-        "purpose": "Exponential ease-out for the switch knob, choice checkmark and checklist check."
+        "name": "state",
+        "value": "0.15s-0.25s background-color / color / box-shadow / opacity",
+        "purpose": "Rows, chips, buttons, rings, the choice checkmark, the switch knob (0.25s), the checklist tick (0.2s)."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px) on :active",
+        "purpose": "Buttons."
+      },
+      {
+        "name": "menu-tuck",
+        "value": "transform translateY(-100%), 0.28s ease-out",
+        "purpose": "Top menu slides away while reading down; returns on scroll up, focus or page change; never in the first 80px; ignores moves under 12px."
+      },
+      {
+        "name": "line-brighten",
+        "value": "opacity 0.4s (checklist line), 0.5s (Home rails), ease-out",
+        "purpose": "The line turns fully opaque behind done stops."
       },
       {
         "name": "rail-light",
         "value": "clip-path inset(0 100% 0 0) -> inset(0), 0.5s ease-out",
-        "purpose": "The one authored moment: the rail you just travelled lights up."
+        "purpose": "The one authored moment: the stretch just finished draws in."
       },
       {
         "name": "stop-pop",
-        "value": "scale 0.9 -> 1, 0.35s ease-out",
-        "purpose": "The stop just marked done settles."
+        "value": "scale 0.85 -> 1, 0.35s ease-out",
+        "purpose": "The stop just marked done settles (Home line and checklist ring)."
       },
       {
         "name": "arrive",
-        "value": "scale 0.85 -> 1, 0.45s ease-out, 0.35s delay",
-        "purpose": "The new current ring arrives after the rail."
+        "value": "scale 0.8 -> 1, 0.45s ease-out, 0.35s delay",
+        "purpose": "The current ring arrives on the next stop."
       },
       {
-        "name": "ping",
-        "value": "scale 0.7 -> 1.5, opacity 0.6 -> 0, 2.4s ease-out, 0.8s delay, 2 iterations",
-        "purpose": "Soft halo on the current stop, then still."
-      },
-      {
-        "name": "press",
-        "value": "scale(0.97) over 0.18s ease-out (chips 0.96, 0.15s)",
-        "purpose": "Button and chip press."
-      },
-      {
-        "name": "state",
-        "value": "0.15s-0.3s background-color / opacity / transform",
-        "purpose": "Row press, navbar material and title, checkmarks, toast (0.3-0.35s)."
+        "name": "toast",
+        "value": "opacity 0.25s, translateY 10px -> 0 0.3s, ease-out",
+        "purpose": "Toast in and out."
       },
       {
         "name": "reduced-motion",
-        "value": "all animation and transition durations 0.01ms; ping removed",
+        "value": "animation and transition durations 0.01ms; scroll-behavior auto",
         "purpose": "prefers-reduced-motion: reduce."
       }
     ],
@@ -723,180 +711,231 @@
         "purpose": "Chip rows wrap instead of scrolling sideways."
       },
       {
-        "name": "tablet",
+        "name": "qr-wide",
+        "value": "700px",
+        "purpose": "Welcome QR code grows from 112 to 140px; computer wording for its title."
+      },
+      {
+        "name": "hanging-numerals",
+        "value": "720px",
+        "purpose": "How-to numerals hang in the left margin."
+      },
+      {
+        "name": "menu-one-row",
         "value": "760px",
-        "purpose": "Large title 38px, hero title 32px, hero padding 26px."
+        "purpose": "Top menu fits one 60px row; page title 38px, step title 34px, next-step title 32px; title block 44px from the top."
       },
       {
-        "name": "sidebar",
+        "name": "map-tall",
         "value": "1024px",
-        "purpose": "Tab bar becomes a 248px sidebar; canvas 1040px; Home splits into two columns."
+        "purpose": "Map box grows from 250 to 320px."
       },
       {
-        "name": "route-container",
-        "value": "container-type: inline-size on the hero foot band",
-        "purpose": "Route-strip dot clamp(5px, 2.2cqi, 10px), ring clamp(12px, 5cqi, 20px)."
+        "name": "line-container",
+        "value": "container-type: inline-size on the line holder",
+        "purpose": "Line of stops: dot clamp(5px, 2cqi, 9px), current ring clamp(12px, 4.4cqi, 18px)."
       }
-    ]
+    ],
+    "layout": {
+      "measure": "36rem column plus an 18px gutter each side (safe-area aware), the same at every width",
+      "topbarMax": "64rem",
+      "setupColumn": "32rem",
+      "rowBleed": "rows reach 12px past the column; hairlines inset 12px, or start at 50px after a leading icon (52px in the checklist)"
+    },
+    "themes": {
+      "attribute": "data-accent on <html>, set by js/theme.js",
+      "default": "niagara",
+      "options": [
+        "niagara",
+        "sky",
+        "bubblegum",
+        "rose",
+        "mint"
+      ],
+      "modes": "data-theme=\"light\" (default) or \"dark\"; Settings offers Light, Dark or Same as my phone"
+    }
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Filled Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "NC blue filled button for the one main action; the large full-width version (52px, 14px radius) ends setup and step pages.",
-      "html": "<button class=\"ds-btn-primary\" type=\"button\">Mark as done</button>",
-      "css": ".ds-btn-primary { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--tint-fill, #0a5bc4); color: #fff; font-size: 17px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s; } .ds-btn-primary:hover { background: var(--tint-pressed, #084a9f); } .ds-btn-primary:active { transform: scale(0.97); } .ds-btn-primary:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: 2px; } .ds-btn-primary:disabled { background: var(--fill-2, rgba(118, 118, 128, 0.2)); color: var(--label-2, #5f5f66); cursor: not-allowed; transform: none; }"
+      "description": "The one main action: theme-colour fill, white 17px/600 text, 48px tall, 12px corners. The large full-width version (54px) ends step pages and setup.",
+      "html": "<button class=\"ds-btn-filled\" type=\"button\">Open step <svg class=\"ds-btn__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-filled { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; background: var(--tint-fill, #0a5bc4); color: #fff; } .ds-btn-filled:hover { background: var(--tint-pressed, #084a9f); } .ds-btn-filled:active { transform: translateY(1px); } .ds-btn-filled:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; border-radius: 8px; } .ds-btn-filled:disabled { background: var(--wash-2, #e8ebf1); color: var(--ink-2, #4a5366); cursor: not-allowed; transform: none; } .ds-btn__i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.2; }"
     },
     {
-      "name": "Tinted Button",
+      "name": "Secondary Button",
       "kind": "button",
-      "refersTo": "button-tinted",
-      "description": "Ice-ground secondary action (Cancel, Back to checklist).",
-      "html": "<button class=\"ds-btn-tinted\" type=\"button\">Cancel</button>",
-      "css": ".ds-btn-tinted { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 0; border-radius: 12px; background: var(--tint-soft, #e7ecf8); color: var(--tint, #0a5bc4); font-size: 17px; font-weight: 600; line-height: 1.2; cursor: pointer; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1); } .ds-btn-tinted:hover { background: color-mix(in srgb, var(--tint, #0a5bc4) 16%, var(--tint-soft, #e7ecf8)); } .ds-btn-tinted:active { transform: scale(0.97); } .ds-btn-tinted:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: 2px; }"
-    },
-    {
-      "name": "Next-stop Card with Route Strip",
-      "kind": "custom",
-      "refersTo": "next-stop-card",
-      "description": "The signature: one navy card per screen with the next step, the Light + Glass action pair, and the route strip that lights up only behind you.",
-      "html": "<section class=\"ds-hero\"><h2 class=\"ds-hero__title\">Get your Social Insurance Number (SIN)</h2><p class=\"ds-hero__short\">You need a SIN to work in Canada. Skip this if you have one.</p><p class=\"ds-hero__meta\"><span class=\"ds-phase\"><span class=\"ds-phase__line\"></span>First week</span><span class=\"ds-hero__stop\">Stop 5 of 12</span></p><div class=\"ds-hero__actions\"><a class=\"ds-btn-light\" href=\"#\">Open step <svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a><button class=\"ds-btn-glass\" type=\"button\"><svg class=\"ds-i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> Mark as done</button></div><div class=\"ds-hero__line\"><div class=\"ds-route\" role=\"img\" aria-label=\"Your line: 4 of 12 steps done\"><span class=\"ds-stop is-done\" style=\"--c: var(--ds-b)\"></span><span class=\"ds-rail is-lit\" style=\"--c1: var(--ds-b); --c2: var(--ds-b)\"></span><span class=\"ds-stop is-done\" style=\"--c: var(--ds-b)\"></span><span class=\"ds-rail is-lit\" style=\"--c1: var(--ds-b); --c2: var(--ds-b)\"></span><span class=\"ds-stop is-done\" style=\"--c: var(--ds-b)\"></span><span class=\"ds-rail is-lit\" style=\"--c1: var(--ds-b); --c2: var(--ds-w)\"></span><span class=\"ds-stop is-done\" style=\"--c: var(--ds-w)\"></span><span class=\"ds-rail is-lit\" style=\"--c1: var(--ds-w); --c2: var(--ds-w)\"></span><span class=\"ds-stop is-current\" style=\"--c: var(--ds-w)\"></span><span class=\"ds-rail\" style=\"--c1: var(--ds-w); --c2: var(--ds-w)\"></span><span class=\"ds-stop\" style=\"--c: var(--ds-w)\"></span><span class=\"ds-rail\" style=\"--c1: var(--ds-w); --c2: var(--ds-w)\"></span><span class=\"ds-stop\" style=\"--c: var(--ds-w)\"></span><span class=\"ds-rail\" style=\"--c1: var(--ds-w); --c2: var(--ds-m)\"></span><span class=\"ds-stop\" style=\"--c: var(--ds-m)\"></span><span class=\"ds-rail\" style=\"--c1: var(--ds-m); --c2: var(--ds-m)\"></span><span class=\"ds-stop\" style=\"--c: var(--ds-m)\"></span><span class=\"ds-rail\" style=\"--c1: var(--ds-m); --c2: var(--ds-m)\"></span><span class=\"ds-stop\" style=\"--c: var(--ds-m)\"></span><span class=\"ds-rail\" style=\"--c1: var(--ds-m); --c2: var(--ds-o)\"></span><span class=\"ds-stop\" style=\"--c: var(--ds-o)\"></span><span class=\"ds-rail\" style=\"--c1: var(--ds-o); --c2: var(--ds-o)\"></span><span class=\"ds-stop\" style=\"--c: var(--ds-o)\"></span></div><p class=\"ds-hero__caption\">Your line: 4 of 12 steps done</p></div></section>",
-      "css": ".ds-hero { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; --ds-b: #a7a2ff; --ds-w: #5ac8fa; --ds-m: #4ade80; --ds-o: #ffad33; position: relative; overflow: hidden; max-width: 420px; padding: 22px 20px 0; border-radius: 22px; background: radial-gradient(120% 90% at 100% 0%, var(--navy-2, #0f3072) 0%, var(--navy, #00164d) 62%); color: #fff; box-shadow: 0 1px 2px rgba(0, 22, 77, 0.08), 0 14px 32px -16px rgba(0, 22, 77, 0.45); } .ds-hero__title { margin: 0; font-size: 27px; line-height: 1.16; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; } .ds-hero__short { margin: 8px 0 0; color: #c9d8f5; font-size: 17px; line-height: 1.4; } .ds-hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 16px 0 0; } .ds-phase { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: #dbe6fb; } .ds-phase__line { width: 20px; height: 5px; border-radius: 3px; background: var(--ds-w); } .ds-hero__stop, .ds-hero__caption { font-size: 13px; color: #aec3ea; font-variant-numeric: tabular-nums; } .ds-hero__caption { margin: 12px 0 0; } .ds-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; } .ds-btn-light, .ds-btn-glass { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; font: inherit; font-size: 17px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s; } .ds-btn-light { background: #fff; color: #00164d; } .ds-btn-glass { background: rgba(255, 255, 255, 0.14); color: #fff; } .ds-btn-glass:hover { background: rgba(255, 255, 255, 0.2); } .ds-btn-light:active, .ds-btn-glass:active { transform: scale(0.97); } .ds-btn-light:focus-visible, .ds-btn-glass:focus-visible { outline: 3px solid rgba(108, 178, 255, 0.8); outline-offset: 2px; } .ds-i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.4; } .ds-hero__line { container-type: inline-size; margin: 22px -20px 0; padding: 18px 20px 16px; background: rgba(0, 0, 0, 0.2); border-top: 1px solid rgba(255, 255, 255, 0.08); } .ds-route { --dot: clamp(5px, 2.2cqi, 10px); --ring: clamp(12px, 5cqi, 20px); display: flex; align-items: center; height: 22px; } .ds-rail { flex: 1 1 0; min-width: 3px; height: 4px; background: linear-gradient(90deg, var(--c1), var(--c2)); opacity: 0.3; } .ds-rail.is-lit { opacity: 1; } .ds-stop { position: relative; flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; background: #00164d; box-shadow: inset 0 0 0 max(1.5px, calc(var(--dot) * 0.2)) var(--c); } .ds-stop.is-done { background: var(--c); box-shadow: none; } .ds-stop.is-current { width: var(--ring); height: var(--ring); background: #00164d; box-shadow: inset 0 0 0 calc(var(--ring) * 0.2) #fff; } .ds-stop.is-current::after { content: \"\"; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #fff; opacity: 0; animation: ds-ping 2.4s cubic-bezier(0.22, 1, 0.36, 1) 0.8s 2; } @keyframes ds-ping { 0% { transform: scale(0.7); opacity: 0.6; } 70%, 100% { transform: scale(1.5); opacity: 0; } } @media (prefers-reduced-motion: reduce) { .ds-stop.is-current::after { display: none; } }"
-    },
-    {
-      "name": "Checklist Line",
-      "kind": "custom",
-      "refersTo": "list-group",
-      "description": "One phase as a line of stops: ink swatch header, a 4px line through 44px checkbox rings, the next stop as a thick ring, tags and alerts under the title.",
-      "html": "<section class=\"ds-line\" style=\"--c: var(--line-week1, #0e8fc7)\"><h3 class=\"ds-line__head\"><span class=\"ds-line__swatch\"></span><span class=\"ds-line__name\">First week</span><span class=\"ds-line__count\">1 of 3</span></h3><ol class=\"ds-line__list\"><li class=\"ds-lstop is-done\"><input class=\"ds-lstop__check\" type=\"checkbox\" checked aria-label=\"Check your study permit at the airport\"><a class=\"ds-lstop__link\" href=\"#\"><span class=\"ds-lstop__title\">Check your study permit at the airport</span><span class=\"ds-lstop__short\">Mistakes are easiest to fix before you leave.</span><span class=\"ds-lstop__meta\"><span class=\"ds-tag ds-tag--intl\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 .6 9.4 5 5 9.4.6 5z\"/></svg>International</span></span></a><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></li><li class=\"ds-lstop is-next\"><input class=\"ds-lstop__check\" type=\"checkbox\" aria-label=\"Get your Social Insurance Number\"><a class=\"ds-lstop__link\" href=\"#\"><span class=\"ds-lstop__title\">Get your Social Insurance Number (SIN)</span><span class=\"ds-lstop__short\">You need a SIN to work in Canada.</span><span class=\"ds-lstop__meta\"><span class=\"ds-rules\"><svg class=\"ds-alert\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg></span></span></a><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></li><li class=\"ds-lstop\"><input class=\"ds-lstop__check\" type=\"checkbox\" aria-label=\"Open a bank account\"><a class=\"ds-lstop__link\" href=\"#\"><span class=\"ds-lstop__title\">Open a bank account</span><span class=\"ds-lstop__short\">To get paid, pay rent and avoid carrying cash.</span></a><svg class=\"ds-chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></li></ol></section>",
-      "css": ".ds-line { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 420px; padding: 0 0 4px; background: var(--bg, #f2f2f7); } .ds-line__head { display: flex; align-items: center; gap: 10px; margin: 0; padding: 10px 16px 8px; font-size: 18px; font-weight: 700; color: var(--label, #000); } .ds-line__swatch { width: 22px; height: 6px; border-radius: 3px; background: var(--c); } .ds-line__name { flex: 1; } .ds-line__count { font-size: 15px; font-weight: 500; color: var(--label-2, #5f5f66); font-variant-numeric: tabular-nums; } .ds-line__list { margin: 0; padding: 0; list-style: none; border-radius: 12px; background: var(--cell, #fff); overflow: hidden; } .ds-lstop { position: relative; display: flex; align-items: center; min-height: 66px; padding-right: 14px; background-color: var(--cell, #fff); transition: background-color 0.15s; } .ds-lstop + .ds-lstop { background-image: linear-gradient(var(--separator, rgba(60, 60, 67, 0.22)), var(--separator, rgba(60, 60, 67, 0.22))); background-size: calc(100% - 60px) 0.5px; background-position: right top; background-repeat: no-repeat; } .ds-lstop:hover { background-color: color-mix(in srgb, var(--cell-pressed, #e5e5ea) 45%, var(--cell, #fff)); } .ds-lstop::before, .ds-lstop::after { content: \"\"; position: absolute; left: 28px; width: 4px; background: var(--c); opacity: 0.22; } .ds-lstop::before { top: 0; height: 50%; } .ds-lstop::after { top: 50%; bottom: 0; } .ds-lstop:first-child::before, .ds-lstop:last-child::after { display: none; } .ds-lstop.is-done::after, .ds-lstop.is-done + .ds-lstop::before { opacity: 1; } .ds-lstop__check { position: relative; z-index: 1; flex: none; width: 44px; height: 44px; margin: 0 4px 0 8px; border-radius: 50%; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; } .ds-lstop__check::before { content: \"\"; position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--cell, #fff); box-shadow: inset 0 0 0 3.5px var(--c); transition: background-color 0.2s, box-shadow 0.2s; } .ds-lstop__check::after { content: \"\"; position: absolute; left: 17.5px; top: 18px; width: 9px; height: 5px; border-left: 2.5px solid #fff; border-bottom: 2.5px solid #fff; transform: rotate(-45deg) scale(0); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-lstop__check:checked::before { background: var(--c); box-shadow: none; } .ds-lstop__check:checked::after { transform: rotate(-45deg) scale(1); } .ds-lstop__check:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: 2px; } .ds-lstop.is-next .ds-lstop__check::before { left: 9px; top: 9px; width: 26px; height: 26px; box-shadow: inset 0 0 0 6px var(--ink, #00164d); } .ds-lstop__link { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 12px 8px 12px 4px; color: var(--label, #000); text-decoration: none; } .ds-lstop__title { font-size: 17px; line-height: 1.3; } .ds-lstop.is-next .ds-lstop__title { font-weight: 600; } .ds-lstop.is-done .ds-lstop__title { color: var(--label-2, #5f5f66); } .ds-lstop__short { font-size: 15px; line-height: 1.3; color: var(--label-2, #5f5f66); } .ds-lstop__meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; } .ds-rules { display: inline-flex; color: var(--orange, #b54200); } .ds-alert { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; } .ds-chev { width: 16px; height: 16px; color: var(--label-3, #8e8e93); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.6; } .ds-tag { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; } .ds-tag svg { width: 8px; height: 8px; fill: currentColor; } .ds-tag--intl { background: var(--intl-bg, #00164d); color: var(--intl-fg, #fff); }"
-    },
-    {
-      "name": "Inset Grouped List",
-      "kind": "card",
-      "refersTo": "list-group",
-      "description": "The default container: uppercase section header, a white 12px group of rows led by icon tiles or stop dots, hairlines inset to the text, footnote below.",
-      "html": "<section class=\"ds-group\"><h3 class=\"ds-group__header\">Shortcuts</h3><div class=\"ds-group__body\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-tile\" style=\"background: #0a5bc4\"><svg class=\"ds-tile__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/></svg></span><span class=\"ds-row__text\"><span class=\"ds-row__title\">Jobs near campus</span></span><svg class=\"ds-row__acc\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-tile\" style=\"background: #1f9d55\"><svg class=\"ds-tile__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/></svg></span><span class=\"ds-row__text\"><span class=\"ds-row__title\">Buses and essentials</span></span><svg class=\"ds-row__acc\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-tile\" style=\"background: #d70015\"><svg class=\"ds-tile__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg></span><span class=\"ds-row__text\"><span class=\"ds-row__title\">Help and emergency</span></span><svg class=\"ds-row__acc\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-dot\" style=\"--c: #0e8fc7\"></span><span class=\"ds-row__text\"><span class=\"ds-row__title\">Open a bank account</span><span class=\"ds-row__sub\">First week</span></span><svg class=\"ds-row__acc\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a></div><p class=\"ds-group__footer\">These rules change from time to time. Always check the official page.</p></section>",
-      "css": ".ds-group { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 420px; margin: 0; } .ds-group__header { margin: 0; padding: 0 16px 7px; font-size: 13px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; color: var(--label-2, #5f5f66); } .ds-group__body { background: var(--cell, #fff); border-radius: 12px; overflow: hidden; } .ds-group__footer { margin: 0; padding: 7px 16px 0; font-size: 13px; line-height: 1.38; color: var(--label-2, #5f5f66); } .ds-row { position: relative; display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 11px 16px; background: var(--cell, #fff); color: var(--label, #000); text-decoration: none; transition: background-color 0.15s; } .ds-row + .ds-row::before { content: \"\"; position: absolute; top: 0; right: 0; left: 58px; border-top: 0.5px solid var(--separator, rgba(60, 60, 67, 0.22)); } .ds-row:hover { background: color-mix(in srgb, var(--cell-pressed, #e5e5ea) 55%, var(--cell, #fff)); } .ds-row:active { background: var(--cell-pressed, #e5e5ea); } .ds-row:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: -3px; } .ds-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; } .ds-row__title { font-size: 17px; line-height: 1.3; } .ds-row__sub { font-size: 15px; line-height: 1.3; color: var(--label-2, #5f5f66); } .ds-row__acc { width: 17px; height: 17px; color: var(--label-3, #8e8e93); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.6; } .ds-tile { display: grid; place-items: center; flex: none; width: 30px; height: 30px; border-radius: 7px; color: #fff; } .ds-tile__i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.2; } .ds-dot { flex: none; width: 16px; height: 16px; margin: 0 7px; border-radius: 50%; box-shadow: inset 0 0 0 3.5px var(--c); }"
-    },
-    {
-      "name": "Label Tags",
-      "kind": "chip",
-      "refersTo": "tag-domestic",
-      "description": "All students (grey, circle), Domestic (sky chip, square), International (solid navy chip, diamond): the shape carries the label without colour.",
-      "html": "<div class=\"ds-tags\"><span class=\"ds-tag2 ds-tag2--all\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>All students</span><span class=\"ds-tag2 ds-tag2--dom\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><rect x=\"1.2\" y=\"1.2\" width=\"7.6\" height=\"7.6\" rx=\"1\"/></svg>Domestic</span><span class=\"ds-tag2 ds-tag2--intl\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 .6 9.4 5 5 9.4.6 5z\"/></svg>International</span></div>",
-      "css": ".ds-tags { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 6px; } .ds-tag2 { display: inline-flex; align-items: center; gap: 5px; height: 22px; padding: 0 9px 0 8px; border-radius: 999px; font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; } .ds-tag2 svg { width: 8px; height: 8px; fill: currentColor; } .ds-tag2--all { background: var(--fill, rgba(118, 118, 128, 0.12)); color: var(--label-2, #5f5f66); } .ds-tag2--dom { background: var(--dom-bg, #dff2fc); color: var(--dom-fg, #0b4f73); } .ds-tag2--intl { background: var(--intl-bg, #00164d); color: var(--intl-fg, #fff); }"
+      "refersTo": "button-secondary",
+      "description": "The partner of a filled button (\"Mark as done\", \"Get the Transit app\"): paper ground, theme-colour text, a 1.5px inset ring at 45% that turns solid on hover.",
+      "html": "<button class=\"ds-btn-secondary\" type=\"button\"><svg class=\"ds-btn2__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> Mark as done</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; background: var(--page, #fff); color: var(--tint, #0a5bc4); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tint, #0a5bc4) 45%, transparent); } .ds-btn-secondary:hover { box-shadow: inset 0 0 0 1.5px var(--tint, #0a5bc4); } .ds-btn-secondary:active { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; border-radius: 8px; } .ds-btn2__i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.2; }"
     },
     {
       "name": "Filter Chips",
       "kind": "chip",
       "refersTo": "chip",
-      "description": "White hairline capsules for job quick picks and cities; the selected chip turns NC blue.",
-      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Quick picks\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">Restaurant</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Retail</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Warehouse</button></div>",
-      "css": ".ds-chips { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { flex: none; min-height: 38px; padding: 0 15px; border: 0; border-radius: 999px; background: var(--cell, #fff); box-shadow: inset 0 0 0 0.5px var(--separator, rgba(60, 60, 67, 0.22)); color: var(--label, #000); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 0.2s, color 0.2s, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1); } .ds-chip:hover { background: color-mix(in srgb, var(--cell-pressed, #e5e5ea) 55%, var(--cell, #fff)); } .ds-chip:active { transform: scale(0.96); } .ds-chip:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: 2px; } .ds-chip[aria-pressed=\"true\"] { background: var(--tint-fill, #0a5bc4); color: #fff; box-shadow: none; }"
+      "description": "44px paper capsules with a 1.5px strong-rule ring for job quick picks and map filters; the selected chip fills with the theme colour.",
+      "html": "<div class=\"ds-chips\" role=\"group\" aria-label=\"Show\"><button class=\"ds-chip\" type=\"button\" aria-pressed=\"true\">All</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Offices</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Banks</button><button class=\"ds-chip\" type=\"button\" aria-pressed=\"false\">Groceries</button></div>",
+      "css": ".ds-chips { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-wrap: wrap; gap: 8px; } .ds-chip { flex: none; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--page, #fff); box-shadow: inset 0 0 0 1.5px var(--rule-strong, #c9ceda); color: var(--ink, #131b2e); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; } .ds-chip:hover { background: var(--wash, #f4f5f8); } .ds-chip:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; border-radius: 8px; } .ds-chip[aria-pressed=\"true\"] { background: var(--tint-fill, #0a5bc4); color: #fff; box-shadow: none; font-weight: 600; }"
+    },
+    {
+      "name": "Tags and Phase Marker",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Labels are plain 14px/600 words with a shape (circle, square, diamond), never badges; the phase marker is a 16x4px bar in the phase colour.",
+      "html": "<p class=\"ds-meta\"><span class=\"ds-phase\" style=\"--c: var(--line-week1, #0e8fc7)\"><span class=\"ds-phase__line\" aria-hidden=\"true\"></span>First week</span><span class=\"ds-tag\"><svg class=\"ds-tag__shape\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><circle cx=\"5\" cy=\"5\" r=\"4\"/></svg>All students</span><span class=\"ds-tag\"><svg class=\"ds-tag__shape\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><rect x=\"1.2\" y=\"1.2\" width=\"7.6\" height=\"7.6\" rx=\"1\"/></svg>Domestic</span><span class=\"ds-tag\"><svg class=\"ds-tag__shape\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 .6 9.4 5 5 9.4.6 5z\"/></svg>International</span><span class=\"ds-meta__stop\">Stop 9 of 26</span></p>",
+      "css": ".ds-meta { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; } .ds-phase { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2, #4a5366); } .ds-phase__line { width: 16px; height: 4px; border-radius: 2px; background: var(--c); } .ds-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2, #4a5366); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; } .ds-tag__shape { width: 8px; height: 8px; fill: currentColor; } .ds-meta__stop { font-size: 14px; color: var(--ink-2, #4a5366); font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Section with Hairline List",
+      "kind": "card",
+      "refersTo": "list-row",
+      "description": "The default container: a sentence-case 20px heading, rows divided by 1px hairlines that start where the text starts, a 14px footer. No box, no ground; rows bleed 12px for their hover ground.",
+      "html": "<section class=\"ds-group\"><h2 class=\"ds-group__header\">Shortcuts</h2><div class=\"ds-group__body\"><a class=\"ds-row\" href=\"#\"><span class=\"ds-row__lead\"><svg class=\"ds-row__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/></svg></span><span class=\"ds-row__text\"><span class=\"ds-row__title\">Jobs near campus</span></span><svg class=\"ds-row__acc\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-row__lead ds-row__lead--red\"><svg class=\"ds-row__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg></span><span class=\"ds-row__text\"><span class=\"ds-row__title\">Help and emergency</span></span><svg class=\"ds-row__acc\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></a><a class=\"ds-row\" href=\"#\"><span class=\"ds-row__lead\"><svg class=\"ds-row__icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></span><span class=\"ds-row__text\"><span class=\"ds-row__title\">Get your SIN</span><span class=\"ds-row__sub\">Service Canada</span></span><svg class=\"ds-row__acc\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a></div><p class=\"ds-group__footer\">Last checked November 30, 2026.</p></section>",
+      "css": ".ds-group { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 36rem; margin: 0; padding: 0 12px; color: var(--ink, #131b2e); } .ds-group__header { margin: 0 0 6px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', system-ui, sans-serif; font-size: 20px; line-height: 1.3; font-weight: 700; letter-spacing: -0.008em; } .ds-group__footer { margin: 10px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2, #4a5366); } .ds-row { position: relative; display: flex; align-items: center; gap: 14px; width: calc(100% + 24px); min-height: 48px; margin: 0 -12px; padding: 12px; border-radius: 10px; color: var(--ink, #131b2e); text-decoration: none; transition: background-color 0.15s; } .ds-row + .ds-row::before { content: \"\"; position: absolute; top: 0; right: 12px; left: 50px; border-top: 1px solid var(--rule, #e2e5ec); } .ds-row:hover { background: var(--wash, #f4f5f8); } .ds-row:hover::before, .ds-row:hover + .ds-row::before { opacity: 0; } .ds-row:active { background: var(--wash-2, #e8ebf1); } .ds-row:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; border-radius: 8px; } .ds-row__lead { display: grid; place-items: center; flex: none; width: 24px; height: 24px; color: var(--ink-2, #4a5366); } .ds-row__lead--red { color: var(--red, #c8102e); } .ds-row__icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 1.8; } .ds-row__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; } .ds-row__title { font-size: 17px; line-height: 1.4; font-weight: 500; } .ds-row__sub { font-size: 15px; line-height: 1.45; color: var(--ink-2, #4a5366); } .ds-row__acc { width: 18px; height: 18px; color: var(--ink-3, #8b93a5); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.2; }"
+    },
+    {
+      "name": "Note",
+      "kind": "custom",
+      "refersTo": "callout",
+      "description": "An aside set between two hairlines with a 20px icon; no fill, no box. A warning note only colours its icon orange; stacked notes share one rule.",
+      "html": "<div class=\"ds-notes\"><p class=\"ds-note ds-note--warn\"><svg class=\"ds-note__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg><span>Rules can change. Check the official page before you decide.</span></p><p class=\"ds-note\"><svg class=\"ds-note__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/></svg><span><strong>Tip.</strong> Book an appointment online to skip the line.</span></p></div>",
+      "css": ".ds-notes { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 36rem; color: var(--ink, #131b2e); } .ds-note { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 14px 0; border-top: 1px solid var(--rule, #e2e5ec); border-bottom: 1px solid var(--rule, #e2e5ec); font-size: 16px; line-height: 1.55; text-wrap: pretty; } .ds-note + .ds-note { border-top: 0; } .ds-note__i { width: 20px; height: 20px; margin-top: 2px; color: var(--ink-2, #4a5366); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; } .ds-note--warn .ds-note__i { color: var(--orange, #a84300); } .ds-note strong { font-weight: 700; }"
+    },
+    {
+      "name": "Next Step with Line of Stops",
+      "kind": "custom",
+      "refersTo": "button-primary",
+      "description": "The signature on Home: an open section (no panel) with the next step title, summary, meta line, filled + secondary buttons and the line of stops in the theme colour, closed by a hairline rule.",
+      "html": "<section class=\"ds-hero\" aria-labelledby=\"ds-hero-t\"><h2 class=\"ds-hero__title\" id=\"ds-hero-t\"><a href=\"#\">Choose your timetable</a></h2><p class=\"ds-hero__short\">Pick your class times when selection opens.</p><p class=\"ds-hero__meta\"><span class=\"ds-phase\" style=\"--c: var(--line-before, #9333ea)\"><span class=\"ds-phase__line\" aria-hidden=\"true\"></span>Before you start</span><span class=\"ds-hero__stop\">Stop 3 of 26</span></p><div class=\"ds-hero__actions\"><a class=\"ds-hb ds-hb--filled\" href=\"#\">Open step <svg class=\"ds-hb__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></a><button class=\"ds-hb ds-hb--secondary\" type=\"button\"><svg class=\"ds-hb__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> Mark as done</button></div><div class=\"ds-hero__line\"><div class=\"ds-route\" role=\"img\" aria-label=\"Your line: 2 of 26 steps done\"><span class=\"ds-stop is-done\"></span><span class=\"ds-rail is-lit\"></span><span class=\"ds-stop is-done\"></span><span class=\"ds-rail is-lit\"></span><span class=\"ds-stop is-current\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span><span class=\"ds-rail\"></span><span class=\"ds-stop\"></span></div><p class=\"ds-hero__caption\">Your line: 2 of 26 steps done</p></div></section>",
+      "css": ".ds-hero { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 36rem; margin: 0; padding: 4px 0 28px; border-bottom: 1px solid var(--rule, #e2e5ec); color: var(--ink, #131b2e); } .ds-hero__title { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', system-ui, sans-serif; font-size: 27px; line-height: 1.2; font-weight: 700; letter-spacing: -0.012em; text-wrap: balance; } .ds-hero__title a { color: var(--ink, #131b2e); text-decoration: none; } .ds-hero__title a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; } .ds-hero__title a:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; border-radius: 8px; } .ds-hero__short { margin: 10px 0 0; color: var(--ink-2, #4a5366); font-size: 18px; line-height: 1.5; } .ds-hero__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 16px 0 0; } .ds-phase { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--ink-2, #4a5366); } .ds-phase__line { width: 16px; height: 4px; border-radius: 2px; background: var(--c); } .ds-hero__stop, .ds-hero__caption { font-size: 14px; color: var(--ink-2, #4a5366); font-variant-numeric: tabular-nums; } .ds-hero__caption { margin: 10px 0 0; } .ds-hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 20px 0 0; } .ds-hb { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border: 0; border-radius: 12px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; font-size: 17px; font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, color 0.15s, box-shadow 0.15s; } .ds-hb--filled { background: var(--tint-fill, #0a5bc4); color: #fff; } .ds-hb--filled:hover { background: var(--tint-pressed, #084a9f); } .ds-hb--secondary { background: var(--page, #fff); color: var(--tint, #0a5bc4); box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--tint, #0a5bc4) 45%, transparent); } .ds-hb--secondary:hover { box-shadow: inset 0 0 0 1.5px var(--tint, #0a5bc4); } .ds-hb:active { transform: translateY(1px); } .ds-hb:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; border-radius: 8px; } .ds-hb__i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.2; } .ds-hero__line { margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--rule, #e2e5ec); container-type: inline-size; } .ds-route { --dot: clamp(5px, 2cqi, 9px); --ring: clamp(12px, 4.4cqi, 18px); display: flex; align-items: center; height: 20px; padding: 0 1px; } .ds-rail { flex: 1 1 0; min-width: 3px; height: 3px; background: var(--tint-fill, #0a5bc4); opacity: 0.2; } .ds-rail.is-lit { opacity: 1; } .ds-stop { flex: none; width: var(--dot); height: var(--dot); border-radius: 50%; box-shadow: inset 0 0 0 max(1.5px, calc(var(--dot) * 0.2)) color-mix(in srgb, var(--tint-fill, #0a5bc4) 50%, transparent); } .ds-stop.is-done { background: var(--tint-fill, #0a5bc4); box-shadow: none; } .ds-stop.is-current { width: var(--ring); height: var(--ring); background: var(--page, #fff); box-shadow: inset 0 0 0 calc(var(--ring) * 0.26) var(--tint-fill, #0a5bc4); }"
+    },
+    {
+      "name": "Checklist Line",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "One phase as a line of stops: phase bar heading with a tabular count, a 2px line in the phase colour through 44px checks with 20px rings, the next stop as a thick ink ring, tags and the orange alert under the title.",
+      "html": "<section class=\"ds-line\" style=\"--c: var(--line-before, #9333ea)\"><h2 class=\"ds-line__head\"><span class=\"ds-line__swatch\" aria-hidden=\"true\"></span><span class=\"ds-line__name\">Before you start</span><span class=\"ds-line__count\">2 of 7</span></h2><ol class=\"ds-line__list\"><li class=\"ds-ls is-done\"><input class=\"ds-ls__check\" type=\"checkbox\" checked aria-label=\"Accept your offer and pay your deposit\"><a class=\"ds-ls__link\" href=\"#\"><span class=\"ds-ls__title\">Accept your offer and pay your deposit</span><span class=\"ds-ls__short\">Save your seat in your program.</span></a><svg class=\"ds-ls__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></li><li class=\"ds-ls is-done\"><input class=\"ds-ls__check\" type=\"checkbox\" checked aria-label=\"Set up MyNC and your college email\"><a class=\"ds-ls__link\" href=\"#\"><span class=\"ds-ls__title\">Set up MyNC and your college email</span><span class=\"ds-ls__short\">Important messages go to your college email.</span></a><svg class=\"ds-ls__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></li><li class=\"ds-ls is-next\"><input class=\"ds-ls__check\" type=\"checkbox\" aria-label=\"Choose your timetable\"><a class=\"ds-ls__link\" href=\"#\"><span class=\"ds-ls__title\">Choose your timetable</span><span class=\"ds-ls__short\">Pick your class times when selection opens.</span></a><svg class=\"ds-ls__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></li><li class=\"ds-ls\"><input class=\"ds-ls__check\" type=\"checkbox\" aria-label=\"Check your study permit\"><a class=\"ds-ls__link\" href=\"#\"><span class=\"ds-ls__title\">Check your study permit</span><span class=\"ds-ls__short\">Mistakes are easiest to fix early.</span><span class=\"ds-ls__meta\"><span class=\"ds-tag\"><svg class=\"ds-tag__shape\" viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 .6 9.4 5 5 9.4.6 5z\"/></svg>International</span><span class=\"ds-ls__rules\"><svg class=\"ds-ls__alert\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/></svg></span></span></a><svg class=\"ds-ls__chev\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m9 18 6-6-6-6\"/></svg></li></ol></section>",
+      "css": ".ds-line { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 36rem; padding: 0 12px; color: var(--ink, #131b2e); } .ds-line__head { display: flex; align-items: center; gap: 10px; margin: 0 0 4px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI', system-ui, sans-serif; font-size: 20px; line-height: 1.3; font-weight: 700; } .ds-line__swatch { flex: none; width: 16px; height: 4px; border-radius: 2px; background: var(--c); } .ds-line__name { flex: 1; } .ds-line__count { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; font-size: 15px; font-weight: 500; color: var(--ink-2, #4a5366); font-variant-numeric: tabular-nums; } .ds-line__list { margin: 0; padding: 0; list-style: none; } .ds-ls { position: relative; display: flex; align-items: center; min-height: 64px; margin: 0 -12px; padding-right: 10px; border-radius: 10px; transition: background-color 0.15s; } .ds-ls + .ds-ls { background-image: linear-gradient(var(--rule, #e2e5ec), var(--rule, #e2e5ec)); background-size: calc(100% - 64px) 1px; background-position: left 52px top; background-repeat: no-repeat; } .ds-ls:hover { background-color: var(--wash, #f4f5f8); } .ds-ls::before, .ds-ls::after { content: \"\"; position: absolute; left: 23px; width: 2px; background: var(--c); opacity: 0.25; transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1); } .ds-ls::before { top: 0; height: 50%; } .ds-ls::after { top: 50%; bottom: 0; } .ds-ls:first-child::before, .ds-ls:last-child::after { display: none; } .ds-ls.is-done::after, .ds-ls.is-done + .ds-ls::before { opacity: 1; } .ds-ls__check { position: relative; z-index: 1; flex: none; width: 44px; height: 44px; margin: 0 6px 0 2px; border-radius: 50%; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; } .ds-ls__check::before { content: \"\"; position: absolute; left: 12px; top: 12px; width: 20px; height: 20px; border-radius: 50%; background: var(--page, #fff); box-shadow: inset 0 0 0 2.5px var(--c); transition: background-color 0.2s, box-shadow 0.2s; } .ds-ls__check::after { content: \"\"; position: absolute; left: 17.5px; top: 18px; width: 9px; height: 5px; border-left: 2.5px solid var(--tick, #fff); border-bottom: 2.5px solid var(--tick, #fff); transform: rotate(-45deg) scale(0); transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1); } .ds-ls__check:checked::before { background: var(--c); box-shadow: none; } .ds-ls__check:checked::after { transform: rotate(-45deg) scale(1); } .ds-ls__check:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; } .ds-ls.is-next .ds-ls__check::before { left: 10px; top: 10px; width: 24px; height: 24px; box-shadow: inset 0 0 0 5px var(--ink, #131b2e); } .ds-ls__link { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 14px 8px 14px 0; color: var(--ink, #131b2e); text-decoration: none; } .ds-ls__title { font-size: 17px; line-height: 1.4; font-weight: 500; } .ds-ls.is-next .ds-ls__title { font-weight: 700; } .ds-ls.is-done .ds-ls__title { color: var(--ink-2, #4a5366); } .ds-ls__short { font-size: 15px; line-height: 1.45; color: var(--ink-2, #4a5366); } .ds-ls__meta { display: flex; align-items: center; gap: 6px; margin-top: 6px; } .ds-tag { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2, #4a5366); font-size: 14px; font-weight: 600; line-height: 1.3; white-space: nowrap; } .ds-tag__shape { width: 8px; height: 8px; fill: currentColor; } .ds-ls__rules { display: inline-flex; color: var(--orange, #a84300); } .ds-ls__alert { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; } .ds-ls__chev { width: 16px; height: 16px; color: var(--ink-3, #8b93a5); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 2.2; }"
     },
     {
       "name": "Search Field",
       "kind": "input",
       "refersTo": "search-field",
-      "description": "White 50px field with an inset hairline and leading search icon, uppercase label above and footnote hint below; 3px blue ring on focus.",
+      "description": "52px paper field with a 1.5px strong-rule inset ring and a leading search icon; a 17px/600 label above and a 14px hint below; focus turns the ring into a 2px theme-colour ring.",
       "html": "<div class=\"ds-search\"><label class=\"ds-search__label\" for=\"ds-q\">What kind of job?</label><div class=\"ds-search__field\"><svg class=\"ds-search__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input id=\"ds-q\" type=\"search\" placeholder=\"For example: cashier, cook, cleaner\"></div><p class=\"ds-search__hint\">Leave it empty to see all part-time jobs.</p></div>",
-      "css": ".ds-search { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 420px; } .ds-search__label { display: block; padding: 0 16px 7px; font-size: 13px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--label-2, #5f5f66); } .ds-search__field { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 14px; border-radius: 12px; background: var(--cell, #fff); box-shadow: inset 0 0 0 0.5px var(--separator, rgba(60, 60, 67, 0.22)); transition: box-shadow 0.2s; } .ds-search__field:hover { box-shadow: inset 0 0 0 0.5px var(--label-3, #8e8e93); } .ds-search__field:focus-within { box-shadow: 0 0 0 3px color-mix(in srgb, var(--tint, #0a5bc4) 40%, transparent); } .ds-search__i { width: 20px; height: 20px; color: var(--label-2, #5f5f66); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; } .ds-search__field input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: var(--label, #000); font: inherit; font-size: 17px; outline: none; caret-color: var(--tint, #0a5bc4); } .ds-search__field input::placeholder { color: var(--label-2, #5f5f66); opacity: 1; } .ds-search__hint { margin: 0; padding: 7px 16px 0; font-size: 13px; color: var(--label-2, #5f5f66); }"
+      "css": ".ds-search { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; max-width: 36rem; color: var(--ink, #131b2e); } .ds-search__label { display: block; margin: 0 0 8px; font-size: 17px; font-weight: 600; } .ds-search__field { display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 16px; border-radius: 12px; background: var(--page, #fff); box-shadow: inset 0 0 0 1.5px var(--rule-strong, #c9ceda); transition: box-shadow 0.15s; } .ds-search__field:focus-within { box-shadow: inset 0 0 0 2px var(--tint, #0a5bc4); } .ds-search__i { width: 20px; height: 20px; color: var(--ink-2, #4a5366); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; } .ds-search__field input { flex: 1; min-width: 0; min-height: 48px; border: 0; background: transparent; color: var(--ink, #131b2e); font: inherit; font-size: 17px; outline: none; caret-color: var(--tint, #0a5bc4); -webkit-appearance: none; appearance: none; } .ds-search__field input::placeholder { color: var(--ink-2, #4a5366); opacity: 1; } .ds-search__hint { margin: 8px 0 0; font-size: 14px; line-height: 1.5; color: var(--ink-2, #4a5366); }"
     },
     {
-      "name": "Segmented Control and Switch",
-      "kind": "input",
-      "refersTo": "segmented",
-      "description": "iOS segmented control (white thumb with micro-shadow) and an iOS switch row, used for checklist scope, job distance and settings.",
-      "html": "<div class=\"ds-ctrls\"><div class=\"ds-seg\" role=\"group\" aria-label=\"Show\"><button type=\"button\" aria-pressed=\"true\">Me · International</button><button type=\"button\" aria-pressed=\"false\">All students</button></div><label class=\"ds-swrow\" for=\"ds-sw\"><span>Part-time only</span><input class=\"ds-switch\" type=\"checkbox\" id=\"ds-sw\" role=\"switch\" checked></label></div>",
-      "css": ".ds-ctrls { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: grid; gap: 16px; max-width: 420px; } .ds-seg { display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: var(--fill, rgba(118, 118, 128, 0.12)); } .ds-seg button { flex: 1; min-height: 36px; padding: 4px 8px; border: 0; border-radius: 8px; background: transparent; color: var(--label, #000); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; transition: background-color 0.2s, box-shadow 0.2s; } .ds-seg button:hover:not([aria-pressed=\"true\"]) { background: var(--fill, rgba(118, 118, 128, 0.12)); } .ds-seg button[aria-pressed=\"true\"] { background: var(--seg-on, #fff); font-weight: 600; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04); } .ds-seg button:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: 2px; } .ds-swrow { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 11px 16px; border-radius: 12px; background: var(--cell, #fff); color: var(--label, #000); font-size: 17px; cursor: pointer; } .ds-switch { position: relative; flex: none; width: 51px; height: 31px; margin: 0; border-radius: 999px; background: var(--switch-off, #8e8e93); -webkit-appearance: none; appearance: none; cursor: pointer; transition: background-color 0.25s; } .ds-switch::after { content: \"\"; position: absolute; top: 2px; left: 2px; width: 27px; height: 27px; border-radius: 50%; background: #fff; box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06); transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-switch:checked { background: var(--switch-on, #34c759); } .ds-switch:checked::after { transform: translateX(20px); } .ds-switch:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: 3px; }"
-    },
-    {
-      "name": "Tab Bar",
+      "name": "Top Menu",
       "kind": "nav",
-      "refersTo": "tab-bar",
-      "description": "Frosted bottom tab bar on phones: five line icons over 11px labels, active in NC blue; becomes a 248px sidebar with brand on top and Settings at the bottom at >=1024px.",
-      "html": "<nav class=\"ds-tabbar\" aria-label=\"Main\"><a href=\"#\" class=\"is-active\" aria-current=\"page\"><svg class=\"ds-tab__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/></svg><span>Home</span></a><a href=\"#\"><svg class=\"ds-tab__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/><path d=\"M13 6h8\"/><path d=\"M13 12h8\"/><path d=\"M13 18h8\"/></svg><span>Checklist</span></a><a href=\"#\"><svg class=\"ds-tab__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16\"/><rect width=\"20\" height=\"14\" x=\"2\" y=\"6\" rx=\"2\"/></svg><span>Jobs</span></a><a href=\"#\"><svg class=\"ds-tab__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/></svg><span>Get around</span></a><a href=\"#\"><svg class=\"ds-tab__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m4.93 4.93 4.24 4.24\"/><path d=\"m14.83 9.17 4.24-4.24\"/><path d=\"m14.83 14.83 4.24 4.24\"/><path d=\"m9.17 14.83-4.24 4.24\"/><circle cx=\"12\" cy=\"12\" r=\"4\"/></svg><span>Help</span></a></nav>",
-      "css": ".ds-tabbar { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; display: flex; justify-content: center; max-width: 420px; background: var(--bar-bg, rgba(246, 246, 250, 0.82)); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 -0.5px 0 var(--separator, rgba(60, 60, 67, 0.22)); } .ds-tabbar a { flex: 1; max-width: 128px; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 5px 2px 3px; color: var(--label-2, #5f5f66); font-size: 11px; font-weight: 500; line-height: 1.1; text-align: center; text-decoration: none; } .ds-tabbar a:hover { color: var(--label, #000); } .ds-tabbar a:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 75%, transparent); outline-offset: -3px; border-radius: 8px; } .ds-tab__i { width: 25px; height: 25px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 1.9; } .ds-tabbar a.is-active { color: var(--tint, #0a5bc4); } .ds-tabbar a.is-active .ds-tab__i { stroke-width: 2.3; }"
+      "refersTo": "tab",
+      "description": "One slim sticky bar on paper with a hairline under it: brand and Settings, then five text tabs; the active tab is ink with a 3px theme-colour underline. Two rows on phones, one 60px row from 760px; it tucks away while reading down.",
+      "html": "<header class=\"ds-topbar\"><div class=\"ds-topbar__row\"><a class=\"ds-brand\" href=\"#\"><span class=\"ds-brand__logo\" aria-hidden=\"true\"></span><span>First Steps Niagara</span></a><nav class=\"ds-tabs\" aria-label=\"Main\"><a href=\"#\" class=\"is-active\" aria-current=\"page\">Home</a><a href=\"#\">Checklist</a><a href=\"#\">Jobs</a><a href=\"#\">Get around</a><a href=\"#\">Help</a></nav><a class=\"ds-gear\" href=\"#\" aria-label=\"Settings\"><svg class=\"ds-gear__i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/></svg></a></div></header>",
+      "css": ".ds-topbar { font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI', system-ui, sans-serif; background: var(--page, #fff); box-shadow: 0 1px 0 var(--rule, #e2e5ec); padding: 0 18px; } .ds-topbar__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: \"brand settings\" \"tabs tabs\"; align-items: center; } .ds-brand { grid-area: brand; display: inline-flex; align-items: center; gap: 10px; min-width: 0; min-height: 52px; color: var(--ink, #131b2e); font-size: 17px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; white-space: nowrap; } .ds-brand__logo { flex: none; width: 30px; height: 30px; border-radius: 22.5%; background: #131b2e; } .ds-gear { grid-area: settings; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -10px; border-radius: 10px; color: var(--ink-2, #4a5366); transition: background-color 0.15s, color 0.15s; } .ds-gear:hover { background: var(--wash, #f4f5f8); color: var(--ink, #131b2e); } .ds-gear__i { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; stroke-width: 1.9; } .ds-tabs { grid-area: tabs; display: flex; margin: 0 -18px; padding: 0 9px; overflow-x: auto; scrollbar-width: none; } .ds-tabs a { position: relative; flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 9px; color: var(--ink-2, #4a5366); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: color 0.15s; } .ds-tabs a:hover, .ds-tabs a.is-active { color: var(--ink, #131b2e); } .ds-tabs a.is-active::after { content: \"\"; position: absolute; left: 9px; right: 9px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: var(--tint-fill, #0a5bc4); } .ds-tabs a:focus-visible, .ds-brand:focus-visible, .ds-gear:focus-visible { outline: 3px solid color-mix(in srgb, var(--tint, #0a5bc4) 70%, transparent); outline-offset: 2px; border-radius: 8px; } @media (min-width: 760px) { .ds-topbar__row { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); grid-template-areas: \"brand tabs settings\"; column-gap: 20px; } .ds-brand { justify-self: start; min-height: 60px; } .ds-gear { justify-self: end; } .ds-tabs { justify-content: center; margin: 0; padding: 0; overflow: visible; } .ds-tabs a { min-height: 60px; padding: 0 12px; font-size: 16px; } .ds-tabs a.is-active::after { left: 12px; right: 12px; } }"
     }
   ],
   "narrative": {
-    "northStar": "The Midnight Transit Map, Apple-simple",
-    "overview": "The system is Apple's own iOS grammar, used straight: a large bold title on every page, inset grouped lists of white cells on a pale grey ground, iOS switches and segmented controls, a frosted tab bar, light and dark mode. On top of that sits one idea of its own, the one the user picked in the direction round: your first semester is a transit line. The four phases are four coloured lines, every step is a stop, a white ring marks where you are, and the line lights up only behind you. Niagara College navy is the night the line runs across. It appears as a single card per screen (the next stop on Home, the U-Pass on Get around), never as a page background.\n\nDensity is phone-first and calm: one 680px column, a 17px body, 44px minimum targets, 30px of air between groups. Everything is quiet so that the next stop is the loudest thing on the screen. Colour is spent only on meaning: phase (line inks), label (Domestic sky, International navy), action (NC blue), caution (orange) and emergency (red). Motion behaves like system controls, with one authored moment: when you mark a stop done, the rail you just travelled lights up and the ring settles on the next stop.\n\nTwo things the direction contract rejects: the stock onboarding checklist of identical cards, and a progress ring. The brand commitment in PRODUCT.md also limits the visuals: the site is always shown as student-made, with no Niagara College logo, crest or wordmark and nothing that imitates niagaracollege.ca's layout. The only mark is the app icon, two lines meeting at a ring.",
+    "northStar": "The Clean Guidebook",
+    "overview": "The site reads like a well-made printed guide that a senior student hands to a newcomer. It has a white page, navy-black ink and one calm column of plain words, about 70 characters wide. Sections open with real headings in sentence case, and lists are divided by 1px hairlines instead of boxes. Nothing sits in a card. The next step is the loudest thing on Home because it is the biggest type on a quiet page, not because it sits in a coloured panel.\n\nColour is spent sparingly, and every use means something. The student's own theme colour (Niagara Blue, unless they pick Sky, Bubblegum, Rose or Mint) marks only what you can press or have chosen, plus the one drawn device the guide keeps: the transit line. Phases are lines and steps are stops. Four small phase colours mark the checklist line and its rings, and on Home a quiet line of stops fills in behind you. Orange means a rule can change, red means emergency, and green means done.\n\nThe density is phone-first and airy: reading text at 17px with a 1.6 line height, tap targets of at least 44px, 40px between sections, and a slim top menu that slides away while you read. The design works in light and dark mode, in six languages across five scripts, with the phone's own text size and with reduced motion. It replaces the earlier \"Apple-like simplicity\" style (inset grouped lists, a translucent tab bar, navy hero cards, drifting bubbles). The direction contract names what it refuses: the app-dashboard pile of cards, bubbles and badges. PRODUCT.md adds one durable limit: the site is always shown as student-made, with no Niagara College logo, crest or wordmark.",
     "keyCharacteristics": [
-      "iOS native grammar: large titles, inset grouped lists, switches, segmented controls, a frosted bar material, hairline separators.",
-      "Niagara College colours: navy for the one \"night\" card, NC blue for every action.",
-      "Four phase inks (indigo, cyan, green, orange) used only for lines, rings, swatches and tiles.",
-      "State shown by form as well as colour: hollow ring for to do, a filled stop for done, a bigger ring for next; circle, square and diamond tag shapes for the three labels.",
-      "One type family (SF, with self-hosted Inter elsewhere), with sizes taken from the iOS text styles.",
-      "Flat and tonal; only the navy cards float.",
-      "Calm motion with one authored moment, the rail lighting up."
+      "One centred 36rem reading column on every screen, desktop included.",
+      "A white page, navy-black ink, grey secondary ink and 1px hairline rules. No cards and no shadows around content.",
+      "Real sentence-case headings (20px, bold) instead of small uppercase labels.",
+      "One student-chosen theme colour, used only on links, buttons, controls, the active tab and the line of stops.",
+      "Phase colours as small markers and the checklist line, with state shown by form as well as colour.",
+      "One system type family (SF on Apple devices, bundled Inter elsewhere) for all six languages.",
+      "Calm motion: small state changes, the menu tucking away, and one authored moment when the line fills in."
     ],
     "rules": [
       {
-        "name": "The One Night Card Rule",
-        "body": "Navy appears as at most one large card per screen: the next stop on Home, the U-Pass on Get around. It is never a page background or a section band.",
+        "name": "The Ink on Paper Rule",
+        "body": "Reading text is `ink` or `ink-2` on the page, never on a tint or a fill. `ink-3` is only for chevrons, arrows and bullet dots, never for words.",
         "section": "colors"
       },
       {
-        "name": "The Line Ink Rule",
-        "body": "Each phase owns one ink, and the ink marks only lines, rings, swatches, numbered-step circles and tiles. Text is never set in a line ink. Every ink keeps at least 3:1 against white, because it carries state.",
+        "name": "The Theme Colour Rule",
+        "body": "The theme colour marks only what you can press or have chosen (links, buttons, controls, the active tab, the focus ring) and the line of stops. It never colours headings, reading text, backgrounds or static decoration. Always use the `tint` tokens and never hard-code a theme hex, so all five themes and dark mode follow.",
         "section": "colors"
       },
       {
-        "name": "The Tile Palette Rule",
-        "body": "Settings-style icon tiles use only NC navy, NC blue, the four line inks and Tile Gray. Red tiles exist only for the emergency path.",
+        "name": "The Phase Marker Rule",
+        "body": "Phase colours are small markers and the checklist line, nothing else. They are never text, never a fill behind text and never a second accent.",
         "section": "colors"
       },
       {
-        "name": "The Blue Means Do Rule",
-        "body": "NC Action Blue is for things you can press or have chosen. On static content it appears only as small icon accents (fact rings, the \"what to bring\" icons, info and tip callout icons, welcome feature icons), never as body text or as a fill.",
+        "name": "The Meaning Colour Rule",
+        "body": "Orange means \"rules that change\", red means emergency or a destructive action, and green means done or a safety tip. Don't use these three for decoration.",
         "section": "colors"
       },
       {
-        "name": "The iOS Text Style Rule",
-        "body": "Every size is an iOS text style on a 17px root: 34, 30, 27, 22, 18, 17, 16, 15, 13, 12, 11. Do not invent sizes in between.",
+        "name": "The One Family, Six Scripts Rule",
+        "body": "One system family carries every role in English, French, Hindi, Punjabi, Chinese and Mongolian. A serif was rejected (ADR-010) because it covers only Latin and Cyrillic. Any face added later must cover all five scripts, or fall back without breaking the hierarchy.",
         "section": "typography"
       },
       {
-        "name": "The One Family Rule",
-        "body": "A single system family handles everything. Display tracking tightens (-0.01 to -0.02em) only at 27px and above.",
+        "name": "The 14px Floor Rule",
+        "body": "Nothing a student reads is smaller than 0.824rem (14px).",
+        "section": "typography"
+      },
+      {
+        "name": "The Sentence-case Heading Rule",
+        "body": "Sections open with real `<h2>` headings in sentence case at 20px, bold. Don't use uppercase labels, kickers or eyebrows.",
         "section": "typography"
       },
       {
         "name": "The Counting Rule",
-        "body": "Stop numbers, \"n of N\" counts, progress lines, route numbers and pill-button phone numbers use tabular numerals.",
+        "body": "Stop numbers, \"n of N\" counts, route numbers, distances, phone numbers and the setup step count use tabular numerals.",
         "section": "typography"
       },
       {
-        "name": "The Only Night Cards Float Rule",
-        "body": "Shadows belong to the navy cards. Everything else separates by tone and hairline.",
+        "name": "The One Column Rule",
+        "body": "Every page is one 36rem column at every width. Wider screens get more margin, not more columns, sidebars or side-by-side cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Text Edge Rule",
+        "body": "Text always starts on the column edge. Hover grounds, hairline insets and hanging numerals reach outside the column so the text doesn't have to move.",
+        "section": "layout"
+      },
+      {
+        "name": "The Hairline, Not Shadow Rule",
+        "body": "Things separate with a 1px `rule` and space. Shadows belong only to the segment thumb, the switch knob and the floating \"Show map\" button.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Panel Rule",
+        "body": "The red 911 panel on Help is the only filled panel in the system. Feature sections are open and closed by a hairline, notes sit between two hairlines, and no reading text sits inside a tinted or filled box.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** open every tab view with one large title (34px, 700, -0.02em) and at most one 15px Label 2 subline, and let the navbar take the title only once it scrolls away.",
-      "**Do** put content in inset grouped lists: white 12px groups on `bg`, a 13px uppercase section header above, a 13px footnote below, 30px between groups, and separators inset to where the text starts.",
-      "**Do** colour a phase only with its line ink, and switch to the lifted on-navy inks (#a7a2ff, #5ac8fa, #4ade80, #ffad33) inside navy cards.",
-      "**Do** show state by form as well as colour: a hollow ring for to do, a filled stop for done, a larger ring for next, and circle, square and diamond tag marks for All, Domestic and International.",
-      "**Do** place tags and meta under the row title, so every title in a list starts at the same x.",
-      "**Do** keep every tap target at least 44px, including the checklist checkboxes (a 44px hit area around a 20px ring).",
-      "**Do** use tabular numerals for stop numbers, counts, route numbers and progress.",
-      "**Do** pair every rule that changes with the orange alert (an orange tile, or a 16px orange icon in the checklist) and a \"last checked\" footnote.",
-      "**Do** draw icons as Lucide line icons (24px grid, 2px round stroke), in white inside 30px tiles from the tile palette, or in blue or Label 2 elsewhere."
+      "**Do** set every page in the one 36rem column with an 18px gutter, the same on phone and desktop.",
+      "**Do** open every section with a sentence-case heading (20px/700) and set reading text at 17px with a 1.6 line height.",
+      "**Do** divide lists with 1px `rule` hairlines that start where the text starts (inset 12px, or 50px after a leading icon or stop dot).",
+      "**Do** close a page's feature section (the next step, the U-Pass) with a 1px hairline and 44px of space, not a box.",
+      "**Do** set notes between two hairlines with a 20px icon, and colour only the icon when the note is a warning.",
+      "**Do** take the theme colour from the `tint` tokens and check every new screen in all five themes and in dark mode.",
+      "**Do** show state by form as well as colour: a hollow ring for to do, a filled ring with a tick for done, a larger `ink` ring for next, and a circle, square or diamond for each label.",
+      "**Do** keep every tap target at least 44px, including the checklist checks (a 44px hit area around a 20px ring).",
+      "**Do** use tabular numerals for stop numbers, counts, route numbers, distances and phone numbers.",
+      "**Do** pair every rule that changes with the orange alert and a \"last checked\" date.",
+      "**Do** end every page with the student-made fine print under a hairline."
     ],
     "donts": [
-      "**Don't** use red outside emergency and destructive actions (the 911 card and button, the Help-and-emergency tile, reset and start-over confirmations).",
-      "**Don't** put a second navy card on a screen or use navy as a page or section background.",
-      "**Don't** draw progress as a ring, gauge or percentage bar. The route strip and the \"n of N\" footnote are the progress.",
-      "**Don't** build steps as a deck of identical cards. Steps are stops in a list.",
-      "**Don't** put drop shadows on groups, rows, chips, callouts or the emergency card.",
-      "**Don't** set text in a line ink. Inks are for lines, rings, swatches and tiles.",
-      "**Don't** put kickers or eyebrow labels above page titles or inside cards. Uppercase is only for grouped-list section headers.",
-      "**Don't** add a second typeface or a display serif. Hierarchy comes from size and weight within SF and Inter.",
-      "**Don't** use the Niagara College logo, crest or wordmark, or imitate niagaracollege.ca's layout. The app icon is the only mark.",
-      "**Don't** add entrance, page-transition or decorative scroll animations. Beyond system-like state changes, the rail-light sequence is the only authored motion."
+      "**Don't** put reading text inside a filled or tinted panel. The red 911 panel on Help is the only panel.",
+      "**Don't** wrap sections, rows or steps in cards, borders or shadows. Steps are stops on a line, not a deck of cards.",
+      "**Don't** use the theme colour on headings, reading text, backgrounds or static icons.",
+      "**Don't** set text in a phase colour or use a phase colour as a second accent.",
+      "**Don't** turn tags into badges with fills or capsules.",
+      "**Don't** use uppercase labels, kickers or eyebrows above titles or sections.",
+      "**Don't** set anything a student reads smaller than 14px, or in `ink-3`.",
+      "**Don't** use red outside the 911 panel, the Help shortcut and destructive actions.",
+      "**Don't** draw progress as a bar, gauge or percentage ring. The line of stops and the \"n of N\" counts are the progress.",
+      "**Don't** add decorative motion: no drifting bubbles, confetti, pop-in pages or bobbing. The line filling in is the only authored animation.",
+      "**Don't** use the Niagara College logo, crest or wordmark, or imitate niagaracollege.ca's layout. The app icon is the only mark."
     ]
   }
 }

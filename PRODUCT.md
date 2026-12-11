@@ -45,7 +45,7 @@ A student-made companion, not an official college site. Its mechanism is filteri
 
 - Name: **First Steps Niagara**.
 - Always shown as *student-made, not an official Niagara College website*. No Niagara College logo, crest or wordmark, and nothing that imitates NC's website layout.
-- Visual direction (the user's decision, 2026-11-30): **Apple-like simplicity.** That means system fonts (SF on iPhone), large titles, inset grouped lists, iOS switches and segmented controls, a translucent tab bar, and light plus dark mode. On top of that, **Niagara College colours** (navy `#00164D`, blues `#0A4A9D`/`#0F3072`, sky `#97DBF8`, ice `#E7ECF8`, taken from niagaracollege.ca) and the transit-line idea the user picked in the direction round ("Midnight Transit Map"): phases are lines and steps are stops.
+- Visual direction (the user's decision, 2026-12-11, replacing "Apple-like simplicity" of 2026-11-30): **Clean guidebook.** The site reads like a well-made printed guide: one calm column of text, real headings, hairline-ruled lists, no boxes around the writing, larger and airier text, and a slim one-row top menu that slides away while reading. Kept from before: system fonts (SF on iPhone, Inter as the offline fallback), light plus dark mode, the theme-colour picker (Niagara Blue default plus four others), the top menu, segmented controls and switches in Settings, and the transit-line idea ("phases are lines and steps are stops") as the one drawn device. The theme colour appears only on links, buttons, tabs and the line of stops. See ADR-010.
 - Voice: plain, warm, short sentences; second person; no jargon; never alarmist, but direct about legal risk (work hours, study permit validity).
 
 ## Evidence on Hand

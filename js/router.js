@@ -14,7 +14,7 @@ FS.router = (function () {
     return { name: parts[0] || 'home', params: parts.slice(1), key: hash };
   }
 
-  // Highlight the active pill in the top menu (and slide it into view on phones).
+  // Highlight the active tab in the top menu (and slide it into view on phones).
   function setTabs(tab) {
     document.querySelectorAll('#pills a[data-tab], #settings-link').forEach(function (a) {
       var on = a.getAttribute('data-tab') === tab;

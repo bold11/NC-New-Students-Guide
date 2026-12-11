@@ -1,55 +1,44 @@
 ---
 name: First Steps Niagara
-description: A student-made first-semester checklist for new Niagara College students, drawn as one transit line in Apple-simple iOS grammar.
+description: A student-made first-semester guide for new Niagara College students, set like a clean printed guidebook with one calm column, real headings, hairline lists and the next step first.
 colors:
-  navy: "#00164d"
-  navy-2: "#0f3072"
   tint: "#0a5bc4"
   tint-fill: "#0a5bc4"
   tint-pressed: "#084a9f"
-  tint-soft: "#e7ecf8"
-  ink: "#00164d"
-  line-before: "#4f46e5"
+  tint-soft: "#e9effa"
+  accent-sky: "#0369a1"
+  accent-bubblegum: "#c81e6a"
+  accent-rose: "#be123c"
+  accent-mint: "#047857"
+  line-before: "#9333ea"
   line-week1: "#0e8fc7"
   line-month1: "#1f9d55"
   line-ongoing: "#d9730d"
-  line-before-on-navy: "#a7a2ff"
-  line-week1-on-navy: "#5ac8fa"
-  line-month1-on-navy: "#4ade80"
-  line-ongoing-on-navy: "#ffad33"
-  on-navy: "#dbe6fb"
-  on-navy-muted: "#aec3ea"
-  on-accent: "#ffffff"
-  dom-bg: "#dff2fc"
-  dom-fg: "#0b4f73"
-  intl-bg: "#00164d"
-  intl-fg: "#ffffff"
+  tick: "#ffffff"
+  orange: "#a84300"
+  red: "#c8102e"
+  red-fill: "#c8102e"
+  red-soft: "#fdecee"
   green: "#1e7b35"
   green-soft: "#e3f5e8"
-  red: "#d70015"
-  red-soft: "#fde8e8"
-  orange: "#b54200"
-  orange-soft: "#fff1e0"
-  bg: "#f2f2f7"
-  cell: "#ffffff"
-  cell-pressed: "#e5e5ea"
-  label: "#000000"
-  label-2: "#5f5f66"
-  label-3: "#8e8e93"
-  separator: "rgba(60, 60, 67, 0.22)"
-  fill: "rgba(118, 118, 128, 0.12)"
-  fill-2: "rgba(118, 118, 128, 0.2)"
-  bar-bg: "rgba(246, 246, 250, 0.82)"
+  page: "#ffffff"
+  ink: "#131b2e"
+  ink-2: "#4a5366"
+  ink-3: "#8b93a5"
+  rule: "#e2e5ec"
+  rule-strong: "#c9ceda"
+  wash: "#f4f5f8"
+  wash-2: "#e8ebf1"
   seg-on: "#ffffff"
-  switch-on: "#34c759"
-  switch-off: "#8e8e93"
-  tile-gray: "#6c6c72"
+  switch-off: "#8a91a2"
+  on-fill: "#ffffff"
+  toast: "#1b2232"
 typography:
   display:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: "2rem"
     fontWeight: 700
-    lineHeight: 1.18
+    lineHeight: 1.15
     letterSpacing: "-0.02em"
   display-step:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
@@ -61,22 +50,28 @@ typography:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: "1.588rem"
     fontWeight: 700
-    lineHeight: 1.16
-    letterSpacing: "-0.01em"
-  title:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
-    fontSize: "1.059rem"
+    lineHeight: 1.2
+    letterSpacing: "-0.012em"
+  heading:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, 'Segoe UI Variable Display', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    fontSize: "1.176rem"
     fontWeight: 700
-    lineHeight: 1.4
+    lineHeight: 1.3
+    letterSpacing: "-0.008em"
   lead:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
-    fontSize: "1.059rem"
+    fontSize: "1.118rem"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: 1.5
   body:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: "1rem"
     fontWeight: 400
+    lineHeight: 1.6
+  row-title:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    fontSize: "1rem"
+    fontWeight: 500
     lineHeight: 1.4
   button:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
@@ -87,445 +82,506 @@ typography:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: "0.941rem"
     fontWeight: 400
-    lineHeight: 1.4
+    lineHeight: 1.55
   subhead:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
     fontSize: "0.882rem"
     fontWeight: 400
-    lineHeight: 1.3
+    lineHeight: 1.45
+  control-label:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
+    fontSize: "0.882rem"
+    fontWeight: 600
+    lineHeight: 1.2
   footnote:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
-    fontSize: "0.765rem"
+    fontSize: "0.824rem"
     fontWeight: 400
-    lineHeight: 1.38
-  section-header:
+    lineHeight: 1.5
+  label:
     fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
-    fontSize: "0.765rem"
-    fontWeight: 400
-    lineHeight: 1.4
-    letterSpacing: "0.02em"
-  tag:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
-    fontSize: "0.706rem"
+    fontSize: "0.824rem"
     fontWeight: 600
-    lineHeight: 1
-  tab-label:
-    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', Inter, 'Segoe UI Variable Text', 'Segoe UI', system-ui, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Gurmukhi', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif"
-    fontSize: "0.647rem"
-    fontWeight: 500
-    lineHeight: 1.1
+    lineHeight: 1.3
 rounded:
-  tile: "7px"
-  control: "8px"
-  segmented: "10px"
+  plate: "6px"
+  row: "10px"
   radius: "12px"
-  button-large: "14px"
-  radius-lg: "22px"
+  radius-lg: "16px"
   pill: "999px"
 spacing:
-  meta-gap: "6px"
-  chip-gap: "8px"
-  row-gap: "12px"
-  pad: "16px"
-  block-gap: "26px"
-  group-gap: "30px"
-  card-gap: "34px"
+  meta: "6px"
+  action: "10px"
+  row: "12px"
+  row-gap: "14px"
+  gutter: "18px"
+  note: "32px"
+  section: "40px"
+  feature: "44px"
+  measure: "36rem"
 components:
   button-primary:
     backgroundColor: "{colors.tint-fill}"
-    textColor: "{colors.on-accent}"
+    textColor: "{colors.on-fill}"
     typography: "{typography.button}"
     rounded: "{rounded.radius}"
-    padding: "0 18px"
-    height: "44px"
+    padding: "0 20px"
+    height: "48px"
   button-primary-hover:
     backgroundColor: "{colors.tint-pressed}"
   button-primary-disabled:
-    backgroundColor: "{colors.fill-2}"
-    textColor: "{colors.label-2}"
+    backgroundColor: "{colors.wash-2}"
+    textColor: "{colors.ink-2}"
   button-primary-large:
     backgroundColor: "{colors.tint-fill}"
-    textColor: "{colors.on-accent}"
+    textColor: "{colors.on-fill}"
     typography: "{typography.button}"
-    rounded: "{rounded.button-large}"
-    height: "52px"
+    rounded: "{rounded.radius}"
+    height: "54px"
     width: "100%"
+  button-secondary:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.tint}"
+    typography: "{typography.button}"
+    rounded: "{rounded.radius}"
+    padding: "0 20px"
+    height: "48px"
   button-tinted:
     backgroundColor: "{colors.tint-soft}"
     textColor: "{colors.tint}"
     typography: "{typography.button}"
     rounded: "{rounded.radius}"
-    padding: "0 18px"
-    height: "44px"
+    padding: "0 20px"
+    height: "48px"
   button-done:
     backgroundColor: "{colors.green-soft}"
     textColor: "{colors.green}"
     typography: "{typography.button}"
-    rounded: "{rounded.button-large}"
-    height: "52px"
+    rounded: "{rounded.radius}"
+    height: "54px"
+    width: "100%"
   button-destructive:
-    backgroundColor: "{colors.red}"
-    textColor: "{colors.on-accent}"
+    backgroundColor: "{colors.red-fill}"
+    textColor: "{colors.on-fill}"
     typography: "{typography.button}"
     rounded: "{rounded.radius}"
-    height: "44px"
-  button-light:
-    backgroundColor: "{colors.on-accent}"
-    textColor: "{colors.navy}"
-    typography: "{typography.button}"
-    rounded: "{rounded.radius}"
-    padding: "0 16px"
-    height: "44px"
-  button-glass:
-    backgroundColor: "rgba(255, 255, 255, 0.14)"
-    textColor: "{colors.on-accent}"
-    typography: "{typography.button}"
-    rounded: "{rounded.radius}"
-    padding: "0 16px"
-    height: "44px"
-  button-glass-hover:
-    backgroundColor: "rgba(255, 255, 255, 0.2)"
+    padding: "0 20px"
+    height: "48px"
   pill-button:
     backgroundColor: "{colors.tint-soft}"
     textColor: "{colors.tint}"
-    rounded: "{rounded.pill}"
-    padding: "0 14px"
-    height: "36px"
+    typography: "{typography.control-label}"
+    rounded: "{rounded.row}"
+    padding: "0 12px"
+    height: "44px"
   pill-button-quiet:
-    backgroundColor: "{colors.fill}"
-    textColor: "{colors.label}"
+    backgroundColor: "{colors.wash-2}"
+    textColor: "{colors.ink}"
   chip:
-    backgroundColor: "{colors.cell}"
-    textColor: "{colors.label}"
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.pill}"
-    padding: "0 15px"
-    height: "38px"
+    padding: "0 16px"
+    height: "44px"
   chip-selected:
     backgroundColor: "{colors.tint-fill}"
-    textColor: "{colors.on-accent}"
-  tag-all:
-    backgroundColor: "{colors.fill}"
-    textColor: "{colors.label-2}"
-    typography: "{typography.tag}"
-    rounded: "{rounded.pill}"
-    padding: "0 9px 0 8px"
-    height: "22px"
-  tag-domestic:
-    backgroundColor: "{colors.dom-bg}"
-    textColor: "{colors.dom-fg}"
-  tag-international:
-    backgroundColor: "{colors.intl-bg}"
-    textColor: "{colors.intl-fg}"
-  list-group:
-    backgroundColor: "{colors.cell}"
-    rounded: "{rounded.radius}"
+    textColor: "{colors.on-fill}"
+  tag:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.label}"
   list-row:
-    backgroundColor: "{colors.cell}"
-    textColor: "{colors.label}"
-    typography: "{typography.body}"
-    padding: "11px 16px"
-    height: "44px"
+    textColor: "{colors.ink}"
+    typography: "{typography.row-title}"
+    rounded: "{rounded.row}"
+    padding: "12px"
+    height: "48px"
+  list-row-hover:
+    backgroundColor: "{colors.wash}"
   list-row-pressed:
-    backgroundColor: "{colors.cell-pressed}"
-  icon-tile:
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.tile}"
-    size: "30px"
+    backgroundColor: "{colors.wash-2}"
+  route-number:
+    backgroundColor: "{colors.ink}"
+    textColor: "{colors.page}"
+    rounded: "{rounded.plate}"
+    padding: "0 8px"
+    height: "30px"
   segmented:
-    backgroundColor: "{colors.fill}"
-    rounded: "{rounded.segmented}"
-    padding: "2px"
+    backgroundColor: "{colors.wash-2}"
+    rounded: "{rounded.radius}"
+    padding: "3px"
   segmented-selected:
     backgroundColor: "{colors.seg-on}"
-    textColor: "{colors.label}"
-    rounded: "{rounded.control}"
-    height: "36px"
+    textColor: "{colors.ink}"
+    typography: "{typography.control-label}"
+    height: "40px"
   switch:
     backgroundColor: "{colors.switch-off}"
     rounded: "{rounded.pill}"
     width: "51px"
     height: "31px"
   switch-on:
-    backgroundColor: "{colors.switch-on}"
+    backgroundColor: "{colors.tint-fill}"
   search-field:
-    backgroundColor: "{colors.cell}"
-    textColor: "{colors.label}"
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
     rounded: "{rounded.radius}"
+    padding: "0 16px"
+    height: "52px"
+  text-field:
+    backgroundColor: "{colors.page}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.row}"
     padding: "0 14px"
-    height: "50px"
-  callout-warn:
-    backgroundColor: "{colors.orange-soft}"
-    typography: "{typography.callout}"
-    rounded: "{rounded.radius}"
-    padding: "12px 14px"
-  callout-info:
-    backgroundColor: "{colors.tint-soft}"
-    typography: "{typography.callout}"
-    rounded: "{rounded.radius}"
-    padding: "12px 14px"
-  next-stop-card:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.radius-lg}"
-    padding: "22px 20px 0"
-  pass-card:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.radius-lg}"
-    padding: "18px 20px 20px"
-  emergency-card:
-    backgroundColor: "{colors.red-soft}"
-    textColor: "{colors.label}"
-    rounded: "{rounded.radius-lg}"
-    padding: "18px"
-  route-number:
-    backgroundColor: "{colors.navy}"
-    textColor: "{colors.on-accent}"
-    rounded: "{rounded.control}"
-    padding: "0 8px"
-    height: "30px"
-  tab-bar:
-    backgroundColor: "{colors.bar-bg}"
-    textColor: "{colors.label-2}"
-    typography: "{typography.tab-label}"
-    height: "50px"
-  tab-bar-active:
-    textColor: "{colors.tint}"
-  sidebar-item-active:
-    backgroundColor: "{colors.tint-soft}"
-    textColor: "{colors.tint}"
-    rounded: "{rounded.segmented}"
-    padding: "0 12px"
+    height: "48px"
+  tab:
+    textColor: "{colors.ink-2}"
+    typography: "{typography.control-label}"
     height: "44px"
+  tab-active:
+    textColor: "{colors.ink}"
+  emergency-panel:
+    backgroundColor: "{colors.red-soft}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.radius-lg}"
+    padding: "20px"
   toast:
-    backgroundColor: "rgba(28, 28, 30, 0.94)"
-    textColor: "{colors.on-accent}"
+    backgroundColor: "{colors.toast}"
+    textColor: "{colors.on-fill}"
     typography: "{typography.subhead}"
-    rounded: "{rounded.pill}"
-    padding: "10px 18px"
+    rounded: "{rounded.radius}"
+    padding: "11px 18px"
 ---
 
 # Design System: First Steps Niagara
 
 ## Overview
 
-**Creative North Star: "The Midnight Transit Map, Apple-simple"**
+**Creative North Star: "The Clean Guidebook"**
 
-The system is Apple's own iOS grammar, used straight: a large bold title on every page, inset grouped lists of white cells on a pale grey ground, iOS switches and segmented controls, a frosted tab bar, light and dark mode. On top of that sits one idea of its own, the one the user picked in the direction round: your first semester is a transit line. The four phases are four coloured lines, every step is a stop, a white ring marks where you are, and the line lights up only behind you. Niagara College navy is the night the line runs across. It appears as a single card per screen (the next stop on Home, the U-Pass on Get around), never as a page background.
+The site reads like a well-made printed guide that a senior student hands to a newcomer. It has a white page, navy-black ink and one calm column of plain words, about 70 characters wide. Sections open with real headings in sentence case, and lists are divided by 1px hairlines instead of boxes. Nothing sits in a card. The next step is the loudest thing on Home because it is the biggest type on a quiet page, not because it sits in a coloured panel.
 
-Density is phone-first and calm: one 680px column, a 17px body, 44px minimum targets, 30px of air between groups. Everything is quiet so that the next stop is the loudest thing on the screen. Colour is spent only on meaning: phase (line inks), label (Domestic sky, International navy), action (NC blue), caution (orange) and emergency (red). Motion behaves like system controls, with one authored moment: when you mark a stop done, the rail you just travelled lights up and the ring settles on the next stop.
+Colour is spent sparingly, and every use means something. The student's own theme colour (Niagara Blue, unless they pick Sky, Bubblegum, Rose or Mint) marks only what you can press or have chosen, plus the one drawn device the guide keeps: the transit line. Phases are lines and steps are stops. Four small phase colours mark the checklist line and its rings, and on Home a quiet line of stops fills in behind you. Orange means a rule can change, red means emergency, and green means done.
 
-Two things the direction contract rejects: the stock onboarding checklist of identical cards, and a progress ring. The brand commitment in PRODUCT.md also limits the visuals: the site is always shown as student-made, with no Niagara College logo, crest or wordmark and nothing that imitates niagaracollege.ca's layout. The only mark is the app icon, two lines meeting at a ring.
+The density is phone-first and airy: reading text at 17px with a 1.6 line height, tap targets of at least 44px, 40px between sections, and a slim top menu that slides away while you read. The design works in light and dark mode, in six languages across five scripts, with the phone's own text size and with reduced motion. It replaces the earlier "Apple-like simplicity" style (inset grouped lists, a translucent tab bar, navy hero cards, drifting bubbles). The direction contract names what it refuses: the app-dashboard pile of cards, bubbles and badges. PRODUCT.md adds one durable limit: the site is always shown as student-made, with no Niagara College logo, crest or wordmark.
 
 **Key Characteristics:**
-- iOS native grammar: large titles, inset grouped lists, switches, segmented controls, a frosted bar material, hairline separators.
-- Niagara College colours: navy for the one "night" card, NC blue for every action.
-- Four phase inks (indigo, cyan, green, orange) used only for lines, rings, swatches and tiles.
-- State shown by form as well as colour: hollow ring for to do, a filled stop for done, a bigger ring for next; circle, square and diamond tag shapes for the three labels.
-- One type family (SF, with self-hosted Inter elsewhere), with sizes taken from the iOS text styles.
-- Flat and tonal; only the navy cards float.
-- Calm motion with one authored moment, the rail lighting up.
+- One centred 36rem reading column on every screen, desktop included.
+- A white page, navy-black ink, grey secondary ink and 1px hairline rules. No cards and no shadows around content.
+- Real sentence-case headings (20px, bold) instead of small uppercase labels.
+- One student-chosen theme colour, used only on links, buttons, controls, the active tab and the line of stops.
+- Phase colours as small markers and the checklist line, with state shown by form as well as colour.
+- One system type family (SF on Apple devices, bundled Inter elsewhere) for all six languages.
+- Calm motion: small state changes, the menu tucking away, and one authored moment when the line fills in.
 
 ## Colors
 
-The neutral iOS greys carry everything. NC navy and NC blue give the site its identity, four transit inks show which phase you are in, and red is held back for emergencies.
+A paper-and-ink set of neutrals does nearly all the work. One student-chosen theme colour marks action, four phase colours draw the line, and three meaning colours (orange, red and green) carry warnings, emergencies and "done".
 
 ### Primary
-- **Niagara Night Navy** (`navy`): the next-stop hero card and the U-Pass card (as a radial or linear blend into **Lifted Navy**, `navy-2`, at the top right), the International tag, the route-number plates, the navy icon tile and the app icon. In dark mode the card navy becomes #06205e. Small navy surfaces (tile, route plate, International chip) lift to #1d3f8f so they stay visible on black.
-- **NC Action Blue** (`tint` / `tint-fill`): every action and selection. That means links, the back button and settings gear, the active tab, filled buttons, selected chips, choice checkmarks, the focus ring and the text caret. It also marks small icon accents on step pages and callouts. Pressed and hover states use `tint-pressed`. In dark mode the text tint becomes #6cb2ff and the fill becomes #1d6fd1.
-- **Ice** (`tint-soft`): the soft blue ground for tinted buttons, pill buttons, info callouts and the active sidebar item. In dark mode it is rgba(29, 111, 209, 0.24).
-- **You-are-here Ink** (`ink`): the thick 6px ring on the next stop in the checklist. It is navy in light mode and white in dark mode.
+- **Theme Colour, Niagara Blue by default** (`tint`, `tint-fill`, `tint-pressed`, `tint-soft`): the student's colour, in four roles.
+  - `tint` is for text and icons that act: links, the back link, the active Settings gear, choice checkmarks, the "Show map" icon, the focus ring (at 70%), the text caret and text selection (at 24%). It keeps at least 4.5:1 on the page.
+  - `tint-fill` is the ground of filled buttons and selected chips, the track of a switch that is on, the active-tab underline, and the line of stops on Home. White text on it keeps at least 4.5:1.
+  - `tint-pressed` is the hover ground of filled buttons.
+  - `tint-soft` is the quiet resting ground of pill buttons (Call, Text, Directions) and tinted buttons (Cancel, Back to checklist). Reading text never sits on it.
+- **Four more theme colours** (`accent-sky`, `accent-bubblegum`, `accent-rose`, `accent-mint`): js/theme.js sets one of them as `data-accent` on `<html>`, from Settings › Appearance or "About you" during setup. Each theme swaps all four `tint` tokens, separately for light and dark. The `accent-*` token is the swatch circle shown in the picker.
+
+| Theme (`data-accent`) | Light: tint / fill / pressed / soft | Dark: tint / fill / pressed / soft |
+|---|---|---|
+| Niagara Blue (`niagara`, default) | the frontmatter `tint` tokens | #6cb2ff / #1d6fd1 / #175eb4 / rgba(29, 111, 209, 0.2) |
+| Sky Blue (`sky`) | #0369a1 / #0369a1 / #075985 / #e5f4fd | #38bdf8 / #0369a1 / #075985 / rgba(56, 189, 248, 0.16) |
+| Bubblegum Pink (`bubblegum`) | #be185d / #c81e6a / #9d174d / #fdebf4 | #f472b6 / #be185d / #9d174d / rgba(244, 114, 182, 0.16) |
+| Rose (`rose`) | #be123c / #be123c / #9f1239 / #ffeaec | #fb7185 / #be123c / #9f1239 / rgba(251, 113, 133, 0.16) |
+| Mint (`mint`) | #047857 / #047857 / #065f46 / #e3f7ee | #34d399 / #047857 / #065f46 / rgba(52, 211, 153, 0.15) |
 
 ### Secondary
-The four line inks, one per phase. They are the transit map.
-- **Before You Start Indigo** (`line-before`): dark mode #8b85ff.
-- **First Week Cyan** (`line-week1`): dark mode #5ac8fa.
-- **First Month Green** (`line-month1`): dark mode #30d158.
-- **Ongoing Orange** (`line-ongoing`): dark mode #ff9f0a.
-- **Lifted inks for navy** (`line-*-on-navy`): inside the hero and U-Pass cards the four inks are redefined as brighter versions so that stops and stripes read against navy.
+- **Phase colours**: "Before you start" Purple (`line-before`), "First week" Cyan (`line-week1`), "First month" Green (`line-month1`) and "Ongoing" Orange (`line-ongoing`). They appear in only three places: the 16 × 4px marker beside a phase name, the checklist line and its stop rings (filled when done), and the 14px stop dot on a step page's "Next stop" row. Purple keeps "Before you start" clear of every theme colour, so it never reads as a second accent.
+- **Tick** (`tick`): the check drawn inside a filled checklist ring. It is white in light mode and turns into the page colour in dark mode, where the phase colours are light.
 
 ### Tertiary
-- **Domestic Sky Chip** (`dom-bg` / `dom-fg`): a pale sky ground with deep sky text, plus a square mark. In dark mode it is rgba(90, 200, 250, 0.18) with #8fd8fb text.
-- **International Navy Chip** (`intl-bg` / `intl-fg`): solid navy with white text, plus a diamond mark.
-- **Caution Orange** (`orange`, `orange-soft`): "rules that change" warnings, which appear as the alert icon in the checklist, the warning callout on step pages and the "last checked" rows.
-- **Done Green** (`green`, `green-soft`): the "Done" state of the step button and the job-safety tip icons.
-- **Emergency Red** (`red`, `red-soft`): the 911 card and button, the Help-and-emergency entry tile, and destructive actions only.
+- **Caution Orange** (`orange`): rules that change. It colours the alert icon in the checklist's meta line, the alert icon on "rules that change" rows and the icon of the warning note on step pages. It is never a fill.
+- **Emergency Red** (`red`, `red-fill`, `red-soft`): `red-soft` is the ground of the 911 panel on Help, the only filled panel in the system. `red` colours that panel's title, destructive row titles and the Help shortcut icon. `red-fill` is the ground of the Call 911 button and destructive confirm buttons.
+- **Done Green** (`green`, `green-soft`): the "Done" state of the step-page button (green text on `green-soft`) and the check icons beside safety tips on Jobs.
 
 ### Neutral
-- **Grouped Grey** (`bg`): the page ground behind every grouped list, and the theme colour. Dark mode is pure #000000.
-- **Cell White** (`cell`): every list group, row, chip and search field. Pressed state is `cell-pressed`. Dark mode is #1c1c1e (#2c2c2e when pressed).
-- **Label / Label 2 / Label 3** (`label`, `label-2`, `label-3`): primary text; secondary text (subtitles, footers, section headers, captions); and tertiary, which is only for chevrons, arrows and the scrollbar, never for reading text.
-- **Separator** (`separator`): 0.5px hairlines between rows, under bars and inset around chips and the search field.
-- **Fill / Fill 2** (`fill`, `fill-2`): the segmented-control track, the All-students tag, quiet pill buttons and the disabled button.
-- **Bar Material** (`bar-bg`): the translucent ground for the tab bar, sidebar and condensed navbar, always with `saturate(180%) blur(20px)`.
-- **Switch Green** (`switch-on`): the iOS switch only. Do not use it as a status colour.
-- **Tile Gray** (`tile-gray`): neutral utility tiles (Settings, email, feedback, Start over).
-- **On-navy text** (`on-navy`, `on-navy-muted`): secondary text inside navy cards (the phase pill and pass text, then the stop count and caption).
+- **Paper** (`page`): the page and the top menu. It is also the ground of secondary buttons, chips, fields and the current-stop ring.
+- **Ink** (`ink`): titles and reading text. It is also the ground of bus route-number plates and the thick ring on the next checklist stop.
+- **Secondary Ink** (`ink-2`): summaries, subtitles, footers, captions, inactive tabs, how-to numerals and every neutral line icon (7.6:1 on white).
+- **Faint Ink** (`ink-3`): chevrons, arrows and bullet dots only. Never words.
+- **Rule** (`rule`) and **Strong Rule** (`rule-strong`): `rule` draws the 1px hairlines between rows, around notes, under feature sections and under the top menu. `rule-strong` outlines chips, fields and the search field as a 1.5px inset ring, and colours the scrollbar.
+- **Wash** (`wash`, `wash-2`): `wash` is the hover ground of rows, chips and the Settings gear, and the ground of the map placeholder. `wash-2` is the pressed ground, the segmented-control track, quiet pill buttons and the disabled button.
+- **Segment Thumb** (`seg-on`) and **Switch Off** (`switch-off`): the selected segment and the track of a switch that is off.
+- **On-fill White** (`on-fill`): text and icons on `tint-fill` and `red-fill`, and the check in a selected theme swatch.
+- **Toast** (`toast`): the near-black ground of the toast.
+
+### Dark mode
+Dark mode applies when js/theme.js sets `data-theme="dark"` (Settings › Appearance: Light, Dark or Same as my phone). Light is the default. The theme-colour values for dark are in the table above.
+
+| Token | Dark value | Token | Dark value |
+|---|---|---|---|
+| `page` | #111318 | `seg-on` | #333845 |
+| `ink` | #eceef3 | `switch-off` | #5d6372 |
+| `ink-2` | #a8afbd | `toast` | #2c3240 |
+| `ink-3` | #6e7584 | `tick` | #111318 |
+| `rule` | #262a33 | `line-before` | #c084fc |
+| `rule-strong` | #3b404c | `line-week1` | #5ac8fa |
+| `wash` | #1a1d24 | `line-month1` | #30d158 |
+| `wash-2` | #252932 | `line-ongoing` | #ff9f0a |
+| `green` | #4ade80 | `green-soft` | rgba(48, 209, 88, 0.15) |
+| `red` | #ff7b72 | `red-fill` | #d1242f |
+| `red-soft` | rgba(255, 69, 58, 0.16) | `orange` | #ffb340 |
+
+In dark mode the app icon gets a 1px white ring at 14% so the navy icon stays visible, and the map tiles are inverted and dimmed.
 
 ### Named Rules
-**The One Night Card Rule.** Navy appears as at most one large card per screen: the next stop on Home, the U-Pass on Get around. It is never a page background or a section band.
+**The Ink on Paper Rule.** Reading text is `ink` or `ink-2` on the page, never on a tint or a fill. `ink-3` is only for chevrons, arrows and bullet dots, never for words.
 
-**The Line Ink Rule.** Each phase owns one ink, and the ink marks only lines, rings, swatches, numbered-step circles and tiles. Text is never set in a line ink. Every ink keeps at least 3:1 against white, because it carries state.
+**The Theme Colour Rule.** The theme colour marks only what you can press or have chosen (links, buttons, controls, the active tab, the focus ring) and the line of stops. It never colours headings, reading text, backgrounds or static decoration. Always use the `tint` tokens and never hard-code a theme hex, so all five themes and dark mode follow.
 
-**The Tile Palette Rule.** Settings-style icon tiles use only NC navy, NC blue, the four line inks and Tile Gray. Red tiles exist only for the emergency path.
+**The Phase Marker Rule.** Phase colours are small markers and the checklist line, nothing else. They are never text, never a fill behind text and never a second accent.
 
-**The Blue Means Do Rule.** NC Action Blue is for things you can press or have chosen. On static content it appears only as small icon accents (fact rings, the "what to bring" icons, info and tip callout icons, welcome feature icons), never as body text or as a fill.
+**The Meaning Colour Rule.** Orange means "rules that change", red means emergency or a destructive action, and green means done or a safety tip. Don't use these three for decoration.
 
 ## Typography
 
-**Display Font:** SF Pro Display on Apple devices (with self-hosted Inter, then Segoe UI Variable Display, system-ui and Noto/PingFang for other scripts)
-**Body Font:** SF Pro Text on Apple devices (with the same fallbacks, using Text optical sizes)
+**Display Font:** the system sans: SF Pro Display on Apple devices, then the bundled Inter, then Segoe UI Variable Display, system-ui and Roboto. Noto Sans Devanagari, Noto Sans Gurmukhi and PingFang SC / Hiragino Sans GB / Microsoft YaHei cover Hindi, Punjabi and Chinese.
+**Body Font:** the same stack, with the text optical sizes (SF Pro Text, Segoe UI Variable Text).
 
-**Character:** This is the platform's own voice: neutral, legible and familiar to anyone who has used a phone settings screen. Hierarchy comes from size, weight and tight tracking at large sizes, never from a second family. Inter (variable 400–800; Latin, Latin Extended, Cyrillic and Cyrillic Extended subsets; `font-display: swap`) is bundled with the site so Windows and Android get the same shape offline. Hindi, Punjabi and Chinese fall back to the device's own fonts.
+**Character:** one plain, familiar family that the student's phone already speaks. Hierarchy comes from size and weight, with slightly tightened tracking at large sizes, never from a second family. Inter is bundled with the site (variable 400–800, with Latin, Latin Extended, Cyrillic and Cyrillic Extended subsets, `font-display: swap`), so Windows and Android get the same shapes offline, Mongolian Cyrillic included. Hindi, Punjabi and Chinese use the phone's own fonts.
 
-The root size is 106.25% (17px), and on Apple devices `font: -apple-system-body` lets Dynamic Type scale the whole ramp. Every step is an iOS text style expressed in rem.
+The root size is 106.25% (17px), and every size is in rem. On iPhone and iPad, `font: -apple-system-body` lets Dynamic Type scale the whole ramp with the user's text-size setting.
 
 ### Hierarchy
-- **Display** (700, 2rem = 34px, rising to 2.235rem = 38px at ≥760px; 1.18; -0.02em; balanced wrap): the large title that opens every tab view ("Next stop", "Checklist"). It is also the welcome and setup title at 1.15 line-height and -0.012em.
-- **Display Step** (700, 1.765rem = 30px): step-page titles, which are often long.
-- **Headline** (700, 1.588rem = 27px, rising to 1.882rem = 32px at ≥760px; 1.16; -0.01em): the step title inside the next-stop card. The U-Pass card's name is the one heavier exception (800, 36px, line-height 1) and belongs to that card only.
-- **Title** (700, 1.059rem = 18px): checklist line headers, the app name in About and the sidebar brand. The emergency card title is 22px/700 in red.
-- **Lead** (400, 1.059rem, 1.4, Label 2): the one-line summary under a step title and setup screen text.
-- **Body** (400, 1rem = 17px, 1.4; rows 1.3): row titles, cell text, how-to steps (1.42). Prose stays inside cells and never runs wider than the 680px column.
-- **Button** (600, 1rem, 1.2): all buttons. Large buttons use 18px.
-- **Callout** (400, 0.941rem = 16px): callouts, confirm text and sidebar items.
-- **Subhead** (400–600, 0.882rem = 15px, 1.3): row subtitles, chips, pill buttons, the toast and route numbers (700).
-- **Footnote** (400, 0.765rem = 13px, 1.38): group footers, the "last checked" lines, the hero caption, stop counts and small print.
-- **Section Header** (400, 0.765rem, +0.02em, uppercase, Label 2): only above a grouped list or the search field, inset 16px.
-- **Tag** (600, 0.706rem = 12px, line-height 1): Domestic, International and All students chips.
-- **Tab Label** (500, 0.647rem = 11px): bottom tab bar labels only.
+- **Display** (700, 2rem = 34px, 2.235rem = 38px from 760px; 1.15; -0.02em; balanced wrap): the page title that opens every section ("Next stop", "Checklist"), and the welcome and setup titles.
+- **Display Step** (700, 1.765rem = 30px, 2rem = 34px from 760px; 1.18; -0.02em): step-page titles, which are often long.
+- **Headline** (700, 1.588rem = 27px; 1.2; -0.012em): the next step's title on Home (1.882rem = 32px from 760px) and the U-Pass title. The red emergency title on Help is the one size in between (1.294rem = 22px).
+- **Heading** (700, 1.176rem = 20px; 1.3; -0.008em; display stack): every section heading, in sentence case ("Why it matters", "How to do it"), and the checklist phase names.
+- **Lead** (400, 1.118rem = 19px; 1.5; `ink-2`): the summary under a step title, and setup text. The next step's summary on Home is one step smaller (1.059rem = 18px).
+- **Body** (400, 1rem = 17px; 1.6): reading prose, such as "Why it matters", how-to steps, bullet lists and tips. The page base under it is 17px at 1.5.
+- **Row Title** (500, 17px; 1.4): list-row and checklist titles. Contact and place names use 600, and the next checklist stop uses 700.
+- **Button** (600, 17px; 1.2): all buttons. Large buttons use 1.059rem (18px).
+- **Callout** (400, 0.941rem = 16px; 1.5–1.55): notes, contact and place descriptions, confirm text, and the subline under a page title. The back link, field labels and desktop tabs use this size at 600.
+- **Subhead** (400, 0.882rem = 15px; 1.45; `ink-2`): row subtitles, checklist summaries, the phase count (500), the toast (500) and route numbers (700).
+- **Control Label** (600, 0.882rem = 15px): phone tabs, pill buttons and segmented controls. Chips use this size at 500.
+- **Footnote** (400, 0.824rem = 14px; 1.5; `ink-2`): section footers, "last checked" dates, "Stop n of N", captions, hints and the student-made fine print.
+- **Label** (600, 0.824rem = 14px; 1.3; `ink-2`): tags and phase markers.
 
 ### Named Rules
-**The iOS Text Style Rule.** Every size is an iOS text style on a 17px root: 34, 30, 27, 22, 18, 17, 16, 15, 13, 12, 11. Do not invent sizes in between.
+**The One Family, Six Scripts Rule.** One system family carries every role in English, French, Hindi, Punjabi, Chinese and Mongolian. A serif was rejected (ADR-010) because it covers only Latin and Cyrillic. Any face added later must cover all five scripts, or fall back without breaking the hierarchy.
 
-**The One Family Rule.** A single system family handles everything. Display tracking tightens (-0.01 to -0.02em) only at 27px and above.
+**The 14px Floor Rule.** Nothing a student reads is smaller than 0.824rem (14px).
 
-**The Counting Rule.** Stop numbers, "n of N" counts, progress lines, route numbers and pill-button phone numbers use tabular numerals.
+**The Sentence-case Heading Rule.** Sections open with real `<h2>` headings in sentence case at 20px, bold. Don't use uppercase labels, kickers or eyebrows.
+
+**The Counting Rule.** Stop numbers, "n of N" counts, route numbers, distances, phone numbers and the setup step count use tabular numerals.
 
 ## Layout
 
-There is one centred column with a maximum width of 680px and a 16px gutter (`pad`), which respects the safe-area insets. A page reads top to bottom as: large title (with an optional 15px secondary subline), at most one feature card (34px below), then inset groups 30px apart, ending with the "student-made" small print. Callouts and the segmented control sit 26px above what follows. Rows use 11px × 16px padding with a 12px gap to a leading tile or stop dot. Hairline separators start where the text starts: 16px from the edge, 58px when a tile or stop dot leads, and 60px in the checklist line.
+**The column.** One centred reading column, `measure` (36rem, about 70 characters per line) plus an 18px `gutter` on each side. The gutter widens to the safe-area inset on phones with a notch. It is the same single column on every screen size, desktop included. Only the top menu is wider (64rem). Setup and welcome screens use a slightly narrower 32rem column with no menu.
 
-- **Navbar:** a sticky 44px bar. It is transparent until the large title scrolls away, then it turns into frosted bar material with a hairline and fades in the small 17px/600 title.
-- **Tab bar:** fixed to the bottom, 50px plus the safe area, five tabs each up to 128px wide, frosted. The body reserves its height plus 28px.
-- **≥640px:** chip rows wrap instead of scrolling sideways.
-- **≥760px:** the large title grows to 38px, the hero title to 32px and hero padding to 26px.
-- **≥1024px (iPad landscape and desktop):** the tab bar becomes a 248px left sidebar (the iPadOS pattern). The brand (34px icon and app name) sits at the top, the five tabs are 44px rows, and Settings is pinned to the bottom. The navbar gear hides. The canvas widens to 1040px. Home becomes two columns (1.1fr / 1fr, 32px gap): the next-stop card is sticky in the left column (top 64px) and the grouped lists sit on the right. Every other view stays a centred 680px column.
-- **Setup screens:** a 520px column with no chrome. A sticky action area at the bottom fades the grey ground over the content (transparent to `bg` at 26%).
-- **Touch:** every target is at least 44px. Checklist checkboxes are 44px hit areas around a 20px ring.
+**The vertical rhythm of a page:**
+1. Page title block: 32px above (44px from 760px) and 28px below. It holds a 16px `ink-2` subline 8px under the title, and on Home an optional "Classes start in N days" line.
+2. At most one feature section: the next step on Home, the U-Pass on Get around, or the 911 panel on Help. It is followed by 44px (`feature`).
+3. Sections, 40px apart (`section`). Each is a heading, 6px of space, then text or a hairline list, with an optional 14px footer 10px below.
+4. Notes and the checklist's segmented control are followed by 32px (`note`).
+5. The student-made fine print, under a hairline, ends every page. The body keeps 40px plus the safe area free at the bottom.
+
+**Rows bleed.** A list row reaches 12px past the column on each side (`row` padding), so hover and press grounds have room. Its text still lines up with the column edge. Hairlines between rows are inset 12px from each end. When a 24px icon or a stop dot leads the row, the hairline starts at 50px, where the text starts. Checklist stops bleed the same way, and their hairline starts at 52px.
+
+**Top menu.** A sticky bar on `page`, with a 1px `rule` line under it.
+- **Phones:** two rows. The first row holds the brand (a 30px app icon and the name, 17px/700) and a 44px Settings gear. The second row holds the five section tabs (Home, Checklist, Jobs, Get around, Help) as 44px text tabs that scroll sideways with a hidden scrollbar. The tabs get their own row because the labels in six languages, at 44px targets, do not fit beside the name at 390px.
+- **From 760px:** one 60px row on a three-column grid (`minmax(0, 1fr) auto minmax(0, 1fr)`, 20px gaps). The brand sits on the left, the tabs in the middle and the gear on the right. The equal side tracks keep the tabs on the page's centre line.
+- **Tuck on scroll:** while you read down the page, the bar slides up out of view (`translateY(-100%)`, 0.28s ease-out). Scrolling up brings it back, and so do tabbing into it and changing page. It never tucks in the first 80px, and it ignores scroll wobbles under 12px.
+
+**Breakpoints:**
+- 640px: chip rows wrap instead of scrolling sideways.
+- 700px: the welcome QR code grows from 112 to 140px, and its title switches to the computer wording.
+- 720px: how-to numerals hang in the left margin.
+- 760px: the menu fits on one row, and titles step up.
+- 1024px: the map box grows from 250 to 320px.
+
+**Touch.** Every target is at least 44px. Rows are at least 48px, buttons 48px (54px when large), and checklist checks are 44px hit areas around a 20px ring.
+
+**Languages.** Headings use `text-wrap: balance`, long words break (`overflow-wrap: break-word`), and buttons in a row wrap onto a new line rather than shrink. Official names stay in English in every language.
+
+### Named Rules
+**The One Column Rule.** Every page is one 36rem column at every width. Wider screens get more margin, not more columns, sidebars or side-by-side cards.
+
+**The Text Edge Rule.** Text always starts on the column edge. Hover grounds, hairline insets and hanging numerals reach outside the column so the text doesn't have to move.
 
 ## Elevation & Depth
 
-Depth is tonal, iOS-style: white cells on grey, with 0.5px hairlines. Groups, rows, chips, callouts and the search field never cast a shadow. Chips and the search field outline themselves with an inset 0.5px separator hairline instead of a border. The only floating objects are the navy cards. They use a navy-tinted, soft ambient shadow, which becomes a 1px white hairline ring at 7% in dark mode, where shadows cannot read. Bars get depth from material (translucent `bar-bg` plus `saturate(180%) blur(20px)`) and a 0.5px hairline, and the navbar gets this only after content scrolls under it. Native controls keep their iOS micro-shadows: the segmented thumb and the switch knob.
+The system is flat. Depth comes from hairlines and white space, not from shadows or panels. Sections, rows, notes and the two feature sections (the next step and the U-Pass) cast no shadow and have no fill. A feature section is an open block closed by a 1px `rule` at the bottom. The top menu's edge is a 1px line drawn as `box-shadow: 0 1px 0 var(--rule)`. Outlines on chips, fields, the search field and secondary buttons are inset rings (`box-shadow: inset 0 0 0 1.5px …`), not borders and not elevation.
 
 ### Shadow Vocabulary
-- **Night card** (`box-shadow: 0 1px 2px rgba(0, 22, 77, 0.08), 0 14px 32px -16px rgba(0, 22, 77, 0.45)`): the next-stop card and the U-Pass card only.
-- **Segment thumb** (`box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04)`): the selected segment.
-- **Switch knob** (`box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15), 0 3px 1px rgba(0, 0, 0, 0.06)`): the switch thumb.
-- **Bar hairline** (`box-shadow: 0 0.5px 0 var(--separator)`; `0 -0.5px 0` for the tab bar; `0.5px 0 0` for the sidebar).
-- **Focus ring** (`outline: 3px solid` NC blue at 75%, `outline-offset: 2px`, radius 8px). The search field uses a `0 0 0 3px` ring at 40% blue on focus-within.
+- **Segment thumb** (`box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1), 0 1px 4px rgba(16, 24, 40, 0.06)`): the selected segment of a segmented control.
+- **Switch knob** (`box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18)`): the white knob of a switch.
+- **Map button** (`box-shadow: inset 0 0 0 1px var(--rule-strong), 0 6px 18px -10px rgba(16, 24, 40, 0.35)`): the "Show map" button floating over the map placeholder.
+- **Focus ring** (`outline: 3px solid` `tint` at 70%, `outline-offset: 2px`, 8px corners): keyboard focus everywhere. Choice rows draw it inset (-3px). Fields and the search field also draw a 2px inset `tint` ring on focus.
+
+Map pins and Leaflet's zoom buttons carry their own small shadows, which belong to the map only.
 
 ### Named Rules
-**The Only Night Cards Float Rule.** Shadows belong to the navy cards. Everything else separates by tone and hairline.
+**The Hairline, Not Shadow Rule.** Things separate with a 1px `rule` and space. Shadows belong only to the segment thumb, the switch knob and the floating "Show map" button.
+
+**The One Panel Rule.** The red 911 panel on Help is the only filled panel in the system. Feature sections are open and closed by a hairline, notes sit between two hairlines, and no reading text sits inside a tinted or filled box.
 
 ## Shapes
 
-The shapes follow iOS: soft rounded rectangles for containers, capsules for anything chip-like, and circles for everything on the line.
+The shapes are soft, rounded rectangles for things you press, circles for everything on the line, and plain 1px lines for structure.
 
-- **Containers:** grouped lists, callouts, the search field and default buttons use gently curved corners (12px). Feature cards (next stop, U-Pass, emergency) are rounder (22px). Large buttons use 14px.
-- **Small squares:** icon tiles are 30px with 7px corners, the Settings-app proportion. Route-number plates and segment thumbs use 8px, and the segmented track 10px. The app icon is clipped at 22.5%.
-- **Capsules (999px):** tags, chips, pill buttons, the switch and the toast.
-- **Circles:** every stop. These are route-strip dots and rings, checklist checkboxes, "coming up" stop dots, numbered how-to steps and fact bullets, all drawn as inset ring strokes (`box-shadow: inset 0 0 0 Npx`) rather than borders.
-- **Lines:** phase lines are 4px wide. Phase swatches are 20–22px × 5–6px bars with 3px corners. Hairlines are 0.5px.
+- **Controls:** buttons, the segmented track, the search field, the map box, the toast and theme swatches have gently curved corners (`radius`, 12px). Rows (their hover and press grounds), pill buttons, form fields, the Settings gear and checklist stops use 10px (`row`). Segments inside the track use 9px.
+- **The one panel and the QR card:** 16px corners (`radius-lg`).
+- **Route-number plates:** 6px (`plate`), like the number on the front of a bus.
+- **Capsules** (`pill`, 999px): chips and the switch.
+- **Circles:** every stop on Home's line, checklist check rings, the next-stop ring, stop dots, theme swatch dots, bullet dots and mascot pictures. Rings are drawn as inset strokes (`box-shadow: inset 0 0 0 Npx`) rather than borders.
+- **Lines:** hairlines are 1px. The line of stops on Home is 3px. The checklist line is 2px. Phase markers are 16 × 4px bars with 2px corners. The active-tab underline is 3px with rounded top corners.
+- **Tag shapes:** an 8px filled circle (All students), square (Domestic) or diamond (International) before the word.
+- **App icon:** clipped at 22.5%.
 
 ## Components
 
 ### Buttons
-Firm and familiar. The button shapes iOS users already trust, with weight 600.
-- **Shape:** gently curved (12px). Large and full-width versions are 52px tall at 14px.
-- **Primary (filled):** NC blue fill, white text, 0 18px padding, at least 44px tall. Hover and press use the darker pressed blue. Disabled uses the strong grey fill with Label 2 text.
-- **Tinted:** Ice ground with blue text. Used for Cancel and secondary actions.
-- **On navy:** a pair. *Light* (white ground, navy text) for the main action, such as Open step or How to get it. *Glass* (white at 14%, 20% on hover, white text) for the second action, such as Mark as done or Get the Transit app. They grow to fill the row together.
-- **Done:** a green-soft ground with green text and a check icon, for a completed step.
-- **Destructive / SOS:** red fill and white text. Used only to confirm reset or start-over, and for Call 911.
-- **Press:** every button scales to 0.97 over 0.18s on the ease-out curve. Icons inside are 18px with a 2.4 stroke.
+Firm and plain: weight 600, 12px corners, no gradients.
+- **Filled (primary):** `tint-fill` with white text, 48px tall, with 20px side padding. Hover darkens it to `tint-pressed`. Press nudges it down 1px. Disabled uses `wash-2` with `ink-2` text.
+- **Large and block:** 54px tall with 18px text, full width. Used for "Mark as done" on step pages, for setup actions and for Call 911.
+- **Secondary:** a `page` ground with `tint` text and a 1.5px inset ring of `tint` at 45%, which turns solid on hover. It pairs with a filled button ("Open step" + "Mark as done" on Home, "How to get it" + "Get the Transit app" on Get around). The two grow to share the row and wrap when they don't fit.
+- **Tinted:** `tint-soft` with `tint` text, for Cancel and Back to checklist.
+- **Done:** `green-soft` with `green` text and a check icon, for a finished step.
+- **Destructive / SOS:** `red-fill` with white text. Used only to confirm reset or start over, and for Call 911.
+- **Plain:** `tint` text with no ground, for a low-key setup choice.
+- Icons inside buttons are 18px with a 2.2 stroke.
 
 ### Pill buttons
-- **Style:** 36px capsule, Ice ground, blue 15px/600 text, 16px icon, tabular numerals. Used for Call, Text and Website on help contacts. The *quiet* version (fill grey, label text) is for the website link.
+- **Style:** 44px tall, 10px corners and 12px side padding, with a `tint-soft` ground, `tint` text at 15px/600, a 16px icon and tabular numerals. Hover adds a 1.5px inset ring of `tint` at 45%. Used for Call, Text and Directions under contacts and places.
+- **Quiet:** `wash-2` with `ink` text, for "Website" and "Official page".
 
-### Chips (filter)
-- **Style:** 38px white capsules with an inset hairline, 15px/500 label, 8px apart. They scroll sideways in a bleed row on phones and wrap at ≥640px.
-- **State:** selected chips turn NC blue with white text and drop the hairline. Press scales to 0.96.
+### Chips (filters)
+- **Style:** 44px capsules on `page` with a 1.5px inset `rule-strong` ring and a 15px/500 label, 8px apart. Hover uses `wash`. On phones they scroll sideways in a row that bleeds to the screen edges, and from 640px they wrap.
+- **Selected:** `tint-fill` with white 600 text and no ring. Used for job quick picks and the map filters on Get around.
 
 ### Tags (labels)
-- **Style:** 22px capsule, 12px/600 text, with an 8px shape mark before the word: a circle for All students (fill grey, Label 2), a square for Domestic (sky chip) and a diamond for International (solid navy chip). On navy cards every tag becomes white at 14% with white text, and the shape alone tells them apart.
-- **Placement:** always under a row's title in the meta line (5px below, 6px gaps), never before the title, so every title starts at the same x.
+- **Style:** plain words, not a badge: 14px/600 `ink-2` text with an 8px shape in front (a circle for All students, a square for Domestic, a diamond for International). They have no ground, no capsule and no colour per label. The shape alone tells them apart.
+- **Placement:** in the meta line under a title, beside the phase marker and "Stop n of N". Home and the checklist hide the "All students" tag and show only Domestic and International.
 
-### Cards / Containers
-- **Inset group:** a white cell list with 12px corners, no shadow, an uppercase 13px section header above (inset 16px, 7px gap) and an optional 13px footer below.
-- **Next-stop card (signature):** navy with a radial lift toward the top right, 22px corners, the night-card shadow, and 22px × 20px padding (26px at ≥760px). From top to bottom: the 27px step title (a link), a one-line summary in pale blue, a meta line (phase pill, tag, "Stop n of N"), the Light and Glass buttons, then a foot band darkened by black at 20% with a top white hairline at 8%, holding the route strip and a 13px caption ("Your line: 8 of 26 steps done").
-- **U-Pass card:** the same navy material, with a 155° linear blend. It holds the 36px/800 pass name, a short text in a 36ch measure, four 5px stripes in the lifted line inks, and the Light and Glass pair. There is no kicker above the name.
-- **Emergency card:** a red-soft ground, 22px corners, 18px padding, a 22px red title, and a full-width red Call 911 button. Not navy and no shadow.
-- **Callouts:** 12px corners, 12px × 14px padding, 16px text with a 20px leading icon. *Warn* uses an orange-soft ground with an orange icon. *Info* uses Ice with a blue icon. *Tip* uses a white cell with a blue icon.
+### Phase marker
+A 16 × 4px bar in the phase colour, followed by the phase name at 14px/600 `ink-2`. It appears in meta lines on Home and step pages. The checklist's phase headings use the same bar at heading size.
 
-### Inputs / Fields
-- **Search field:** a white cell, 12px corners, 50px tall, an inset hairline, a leading 20px search icon in Label 2, and a 17px input with no border. It takes a 13px uppercase label above and a footnote hint below. **Focus:** a 3px NC blue ring at 40%.
-- **Segmented control:** a fill-grey track (10px corners, 2px padding). Segments are 36px tall, 15px/500, and the selected one is a white thumb (8px corners, 600 weight) with the segment-thumb shadow.
-- **Switch:** iOS geometry (51 × 31px track, 27px white knob). The off track is grey, on is switch green, and the knob slides 20px on the spring curve.
-- **Choice rows:** radio rows styled like iOS Settings, at least 62px tall. A blue 22px checkmark appears on the right when selected (scales in from 0.5 on the spring curve). An optional tag sits under the title. Keyboard focus draws an inset 3px blue outline on the whole row.
+### Sections and list rows
+- **Section:** a 20px/700 sentence-case heading, then either reading text (17px at 1.6, 14px between paragraphs) or a hairline list, and an optional 14px `ink-2` footer. There is no box, ground or border around the section.
+- **Row:** transparent, at least 48px tall, with 12px padding and a 14px gap. A 17px/500 title sits over a 15px `ink-2` subtitle, and tags go in a meta line 6px below. The trailing accessory is an 18px `ink-3` chevron for links inside the site, or an up-right arrow for official external links, which also carry a hidden "opens in a new tab". On devices that can hover, hover gives the row a `wash` ground with 10px corners; press uses `wash-2`. The hairlines on either side of a hovered row hide.
+- **Leading items:** a 24px line icon in `ink-2` (22px glyph, 1.8 stroke), a 14px stop dot (a 2.5px ring in the phase colour), or a route-number plate. Rows have no coloured squares.
+- **Destructive rows** set the title in `red`. They open an inline confirm block (16px `ink-2` text, then Cancel and a red confirm button sharing the row) instead of a dialog.
 
-### Navigation
-- **Navbar:** the back control is a blue chevron (26px) plus the previous page name. The settings gear is a 44px circle in blue. The centre title stays hidden until the large title scrolls away.
-- **Tab bar (phones):** frosted bottom bar with five items: 25px line icons (stroke 1.9, or 2.3 when active) over 11px/500 labels. Inactive items are Label 2 and the active item is NC blue. There are no pills or indicators.
-- **Sidebar (≥1024px):** 248px, frosted, with a hairline on the right. The brand row comes first, then 44px tab rows (22px icons, 16px labels, 10px corners), with Settings at the bottom. The active row gets an Ice ground and blue text. Hover gives inactive rows a fill-grey ground.
+### Icons
+Line icons on a 24px grid with a 2px round stroke, sized at 1.2em by default and coloured by `currentColor`. Neutral icons are `ink-2`. Only three colours carry meaning on icons: orange for rules that change, red for emergency and green for safety tips. Some data entries still give icons green or orange for other reasons (the Get around shortcut, the 211 line, grocery stores, the student association, clinics, the international grocery search and Reset progress). That is drift from this rule, not part of it.
 
-### List rows
-- **Style:** a white cell at least 44px tall, 11px × 16px padding, 17px title over a 15px Label 2 subtitle. The trailing accessory is a 17px Label 3 chevron for in-site links or an up-right arrow for official external links (which also carry a hidden "opens in a new tab"). Hover mixes in 55% of the pressed colour. Press uses the pressed colour.
-- **Leading items:** a 30px icon tile, a 16px stop dot (a 3.5px ring in the phase ink) or a navy route-number plate (62px minimum width, 30px tall, 15px/700 tabular).
-- **Destructive rows** set the title in red and drop the accessory, and open an inline confirm panel (text plus Cancel and red confirm buttons) instead of a dialog.
+### Notes (callouts)
+- **Style:** an aside set between two 1px `rule` hairlines, with 14px of padding above and below. There is no fill, box or corner. The text is 16px at 1.55, led by a 20px icon in `ink-2`, and 32px of space follows the note.
+- **Warning:** the same note with an orange alert icon ("Rules can change. Check the official page before you decide.").
+- **Stacked notes** share one hairline between them.
+- **Tip:** the same note, starting with a bold "Tip."
 
-### Icon tiles
-- **Style:** a 30px rounded square (7px) holding an 18px white Lucide line icon (2.2 stroke). Colours come only from the tile palette: blue, navy, indigo, cyan, green, orange, gray, and red for the emergency path.
+### Next step on Home (signature)
+- **Form:** an open section with no panel: 4px of padding on top and 28px at the bottom, closed by a 1px `rule`, with 44px below it.
+- **Content, top to bottom:**
+  - The step title in Headline type, as a link in `ink` that gets a 2px underline on hover.
+  - An 18px `ink-2` summary.
+  - A meta line: the phase marker, the tag, and "Stop n of N" (14px, tabular).
+  - The filled "Open step" and secondary "Mark as done" buttons.
+  - The line of stops, on a hairline 22px below the buttons, with a 14px caption under it ("Your line: 8 of 26 steps done").
+- **All done:** the title and summary change, a single filled button leads to the checklist, and the full line still shows.
 
-### Route strip (signature)
-The checklist drawn as a single line across the foot of the next-stop card.
-- **Stops:** done stops are solid dots in their phase ink. To-do stops are hollow (navy centre, ring in the ink at 20% of the dot size). The next stop is a larger navy ring with a thick white stroke.
-- **Rails:** 4px segments blend from the previous stop's ink to the next. They sit at 30% opacity until the stop behind them is done, then show at full opacity. The line lights up only behind you.
-- **Sizing:** the strip sizes to its own width with a container query (dot `clamp(5px, 2.2cqi, 10px)`, ring `clamp(12px, 5cqi, 20px)`), so all 26–29 stops fit from a 320px phone to the desktop column. Without container-query support it uses fixed 8px and 16px.
-- **The one authored moment:** on "Mark as done", the rail just travelled draws left to right (`clip-path`, 0.5s, ease-out), the finished stop settles from 0.9 to 1 (0.35s), and the new current ring arrives from 0.85 (0.45s after a 0.35s delay). The current ring sends a soft white ping twice (2.4s, starting after 0.8s), then stays still.
+### Line of stops (signature)
+Your progress, drawn as one quiet line in the theme colour.
+- **Rails:** 3px segments of `tint-fill` at 20% opacity, which turn fully opaque once the stop behind them is done. The line fills in only behind you.
+- **Stops:** a stop still to do is a hollow ring of `tint-fill` at 50%. A done stop is a solid `tint-fill` dot. The current stop is a larger ring with a `page` centre and a `tint-fill` stroke at 26% of its size.
+- **Sizing:** the line sizes itself to its container with a container query (dots `clamp(5px, 2cqi, 9px)`, the current ring `clamp(12px, 4.4cqi, 18px)`), so every stop fits from a 320px phone to the desktop column. Without container-query support, dots are 8px and the ring is 16px.
+- **The one authored moment:** after "Mark as done", the stretch just finished draws in from left to right (`clip-path`, 0.5s). The finished stop settles from 85% to full size (0.35s), then the ring arrives on the next stop from 80% (0.45s, after a 0.35s delay).
 
 ### Checklist line
-- **Structure:** one section per phase. Each has a sticky header (22 × 6px swatch in the ink, an 18px/700 phase name and a tabular "n of N" count on the grey ground) above a white 12px-radius list.
-- **Stops:** each row is at least 66px tall. A 4px line in the phase ink runs through the stop centres at 22% opacity, and the segments after a done stop go to full opacity. Each stop is a 44px checkbox with a 20px ring (a 3.5px stroke in the ink). When checked, the ring fills with the ink and a white check springs in. The next stop grows to a 26px ring with a 6px `ink` stroke, and its title turns 600 weight. Done titles fade to Label 2. Tags and the orange 16px alert icon sit in the meta line under the short description.
-- **Step pages** repeat the motif. Numbered how-to steps are 28px rings (3px stroke in the phase ink) joined by a 2px line at 35%. Fact bullets are 10px blue rings.
+- **Structure:** one section per phase. The heading is the 16 × 4px phase bar, the phase name (20px/700) and a "n of N" count (15px/500 `ink-2`, tabular). An ordered list of stops follows.
+- **Stops:** rows at least 64px tall. A 2px line in the phase colour runs through the centres of the rings at 25% opacity, and the stretch after a done stop turns fully opaque (0.4s).
+- **The check:** each stop is a 44px checkbox around a 20px ring (a 2.5px stroke in the phase colour on `page`). When checked, the ring fills with the phase colour and a `tick` check scales in (0.2s). The next stop grows to a 24px ring with a 5px `ink` stroke, and its title turns bold. Done titles fade to `ink-2`.
+- **Row content:** a 17px title, a 15px `ink-2` summary, and a meta line with Domestic or International tags and a 16px orange alert for rules that change. A 16px `ink-3` chevron ends the row. There are no per-step icons, because the ring already leads each row.
+- **Above the lines:** a segmented control ("Me · International" or "All students").
 
-### Toast
-- **Style:** a near-black capsule (#1c1c1e at 94%), white 15px/500 text, 10px × 18px padding, centred above the tab bar (and offset for the sidebar on desktop). It rises 12px and fades in over 0.3–0.35s, and it is also the polite live region.
+### Step page
+- **Title block:** Display Step title, a 19px lead, then a meta line with the phase marker, the tag and "Stop n of N". Notes come next.
+- **"At a glance" and "What to bring":** dot-bullet lists, with a 6px `ink-3` dot and a 22px indent, at 17px and 1.6. "At a glance" has a "last checked" footer.
+- **"How to do it":** an ordered list with plain bold `ink-2` numerals followed by a period, right-aligned in a 1.5rem column with a 10px gap, and 1.6 line height. From 720px the numerals hang in the left margin, so the step text lines up with the column edge.
+- **Further sections:** official links as rows (with a "last checked" footer), then a map of the nearest offices where the step has one.
+- **The end:** a large full-width "Mark as done" button, which turns into the green Done button with a 14px undo hint, and a "Next stop" row led by a stop dot.
+
+### U-Pass on Get around
+The same open section as the next step on Home: a Headline title, `ink-2` text capped at 44ch, and a filled + secondary button pair, closed by a hairline. Bus routes below it are rows led by route-number plates (`ink` ground, `page` text, at least 56px wide, 30px tall, 15px/700 tabular).
+
+### Emergency panel on Help
+The one panel. A `red-soft` ground, 16px corners and 20px padding hold a 22px/700 `red` title, a short line of text, and a large full-width red "Call 911" button with a phone icon. No shadow.
+
+### Contacts and places
+Lists without row hover: each item is a 24px icon, a name (17px/600), a 16px `ink-2` description or address (with tabular distance in km), and a wrap of pill buttons. Each item has 16px of padding above and below, with a hairline between items. A place list shows a type icon only when it mixes kinds of place; a list of one kind drops the icon.
+
+### Map box
+- **Placeholder:** a 250px box (320px from 1024px) with 12px corners and a 1px inset `rule` ring. Its ground is `wash` with a quiet 32px street grid drawn in `rule`. Nothing loads until the student taps the centred "Show map" button (on `page`, with a `tint` map icon and a 14px note). Loading, offline and failed states replace the button with a centred line of 15px `ink-2` text.
+- **Map:** OpenStreetMap tiles toned down (saturation 35%). In dark mode they are inverted and dimmed. Pins are white-ringed circles in a fixed colour per place type, separate from the theme colour, so place types read on the map.
+
+### Inputs and fields
+- **Search field:** 52px tall on `page`, with 12px corners, a 1.5px inset `rule-strong` ring and a leading 20px `ink-2` search icon. A 17px/600 label sits above and a 14px `ink-2` hint below. On focus, the ring becomes a 2px inset `tint` ring.
+- **Form fields ("About you"):** 48px tall on `page`, with 10px corners and the same inset ring and focus. Labels are 16px/600. The select draws its own small `ink-2` chevron.
+- **Segmented control:** a `wash-2` track with 12px corners and 3px padding. Segments are 40px tall, 15px/600 `ink-2`. The selected segment is a `seg-on` thumb with 9px corners, `ink` text and the segment-thumb shadow.
+- **Switch:** a 51 × 31px track and a 27px white knob. Off is `switch-off`, on is `tint-fill`, and the knob slides 20px (0.25s ease-out).
+- **Choice rows:** radio rows at least 62px tall. A 22px `tint` checkmark fades in on the right when selected, and the title turns 600. Keyboard focus draws the focus ring inset around the whole row.
+- **Theme picker:** five swatches in one row. Each is a 40px circle in its theme colour with the name under it. The selected one gets a double ring (a 3px `page` gap, then 2px of its colour), a white check, and an `ink` name.
+
+### Navigation
+- **Top menu:** see Layout. Tabs are `ink-2` and turn `ink` on hover. The active tab is `ink` with a 3px `tint-fill` underline inset to the label. The Settings gear is `ink-2` on a 44px square with 10px corners. It gets a `wash` ground on hover and turns `tint` on the Settings page.
+- **Back link:** a `tint` chevron (20px) and the previous page name (16px/600) at the top of a step page, pulling the title up under it. Hover underlines the label.
+- **Skip link:** "Skip to content", hidden above the screen until focused, on `tint-fill`.
+
+### Welcome and setup
+- **Layout:** a 32rem column at full screen height, with no menu. The step count is 15px `ink-2` tabular. The app icon or a mascot sits over a Display title and 19px `ink-2` text.
+- **Welcome content:** a list of four features (a 24px line icon, a 17px/600 title and 16px `ink-2` text). Then comes a QR card: a 16px-cornered box with a 1px `rule` ring, holding a 112px code (140px from 700px). The code keeps a white ground so it scans in dark mode too.
+- **Actions:** they stick to the bottom over a fade from transparent to `page` at 26%. The student-made note sits under them at 14px.
+
+### Toast and fine print
+- **Toast:** a `toast` ground with 12px corners and white 15px/500 text (11 × 18px padding), centred near the bottom. It rises 10px and fades in (0.25–0.3s), and it is the polite live region.
+- **Fine print:** at the end of every page, under a 1px `rule` with 18px of space, a 14px `ink-2` line with a 15px info icon: student-made, not an official Niagara College website.
+
+### Mascots
+The owner's own pictures in circles on `tint-soft`: 140px by default, 84px beside a page title and 96px on Home's all-done state. They stay hidden until the image files exist. There is no frame, bubble or motion.
 
 ### Motion
-Use the two curves, `ease-out` (cubic-bezier(0.22, 1, 0.36, 1)) and `spring` (cubic-bezier(0.16, 1, 0.3, 1)). State transitions take 0.15–0.3s: row press, button scale, chip, switch knob, checkmark, navbar material and title. The route-strip sequence is the only authored animation. `prefers-reduced-motion` reduces every animation and transition to 0.01ms and removes the ping.
+One curve, `ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`), sets the pace.
+- **State changes** take 0.15–0.25s: row, chip and button grounds, the rings on outlines, the switch knob, the choice checkmark, and the checklist tick (0.2s).
+- **The top menu** tucks away and returns in 0.28s.
+- **The checklist line** brightens in 0.4s, and the rails on Home's line in 0.5s.
+- **The rail-light sequence** on Home is the only authored animation. Checking a stop on the checklist replays the same 0.35s settle on its ring.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, every animation and transition runs at 0.01ms and smooth scrolling is off.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** open every tab view with one large title (34px, 700, -0.02em) and at most one 15px Label 2 subline, and let the navbar take the title only once it scrolls away.
-- **Do** put content in inset grouped lists: white 12px groups on `bg`, a 13px uppercase section header above, a 13px footnote below, 30px between groups, and separators inset to where the text starts.
-- **Do** colour a phase only with its line ink, and switch to the lifted on-navy inks (#a7a2ff, #5ac8fa, #4ade80, #ffad33) inside navy cards.
-- **Do** show state by form as well as colour: a hollow ring for to do, a filled stop for done, a larger ring for next, and circle, square and diamond tag marks for All, Domestic and International.
-- **Do** place tags and meta under the row title, so every title in a list starts at the same x.
-- **Do** keep every tap target at least 44px, including the checklist checkboxes (a 44px hit area around a 20px ring).
-- **Do** use tabular numerals for stop numbers, counts, route numbers and progress.
-- **Do** pair every rule that changes with the orange alert (an orange tile, or a 16px orange icon in the checklist) and a "last checked" footnote.
-- **Do** draw icons as Lucide line icons (24px grid, 2px round stroke), in white inside 30px tiles from the tile palette, or in blue or Label 2 elsewhere.
+- **Do** set every page in the one 36rem column with an 18px gutter, the same on phone and desktop.
+- **Do** open every section with a sentence-case heading (20px/700) and set reading text at 17px with a 1.6 line height.
+- **Do** divide lists with 1px `rule` hairlines that start where the text starts (inset 12px, or 50px after a leading icon or stop dot).
+- **Do** close a page's feature section (the next step, the U-Pass) with a 1px hairline and 44px of space, not a box.
+- **Do** set notes between two hairlines with a 20px icon, and colour only the icon when the note is a warning.
+- **Do** take the theme colour from the `tint` tokens and check every new screen in all five themes and in dark mode.
+- **Do** show state by form as well as colour: a hollow ring for to do, a filled ring with a tick for done, a larger `ink` ring for next, and a circle, square or diamond for each label.
+- **Do** keep every tap target at least 44px, including the checklist checks (a 44px hit area around a 20px ring).
+- **Do** use tabular numerals for stop numbers, counts, route numbers, distances and phone numbers.
+- **Do** pair every rule that changes with the orange alert and a "last checked" date.
+- **Do** end every page with the student-made fine print under a hairline.
 
 ### Don't:
-- **Don't** use red outside emergency and destructive actions (the 911 card and button, the Help-and-emergency tile, reset and start-over confirmations).
-- **Don't** put a second navy card on a screen or use navy as a page or section background.
-- **Don't** draw progress as a ring, gauge or percentage bar. The route strip and the "n of N" footnote are the progress.
-- **Don't** build steps as a deck of identical cards. Steps are stops in a list.
-- **Don't** put drop shadows on groups, rows, chips, callouts or the emergency card.
-- **Don't** set text in a line ink. Inks are for lines, rings, swatches and tiles.
-- **Don't** put kickers or eyebrow labels above page titles or inside cards. Uppercase is only for grouped-list section headers.
-- **Don't** add a second typeface or a display serif. Hierarchy comes from size and weight within SF and Inter.
+- **Don't** put reading text inside a filled or tinted panel. The red 911 panel on Help is the only panel.
+- **Don't** wrap sections, rows or steps in cards, borders or shadows. Steps are stops on a line, not a deck of cards.
+- **Don't** use the theme colour on headings, reading text, backgrounds or static icons.
+- **Don't** set text in a phase colour or use a phase colour as a second accent.
+- **Don't** turn tags into badges with fills or capsules.
+- **Don't** use uppercase labels, kickers or eyebrows above titles or sections.
+- **Don't** set anything a student reads smaller than 14px, or in `ink-3`.
+- **Don't** use red outside the 911 panel, the Help shortcut and destructive actions.
+- **Don't** draw progress as a bar, gauge or percentage ring. The line of stops and the "n of N" counts are the progress.
+- **Don't** add decorative motion: no drifting bubbles, confetti, pop-in pages or bobbing. The line filling in is the only authored animation.
 - **Don't** use the Niagara College logo, crest or wordmark, or imitate niagaracollege.ca's layout. The app icon is the only mark.
-- **Don't** add entrance, page-transition or decorative scroll animations. Beyond system-like state changes, the rail-light sequence is the only authored motion.
