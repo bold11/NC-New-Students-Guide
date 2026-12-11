@@ -5,7 +5,7 @@ window.FS = window.FS || {};
 
 FS.map = (function () {
   var loading = null;
-  var registry = {};   // key -> { places, campus, title }
+  var registry = {};   // key -> { places, campus, onShow(map, L) }
   var shown = {};      // keys the student opened this session (re-open after a re-draw)
   var TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 
@@ -71,6 +71,8 @@ FS.map = (function () {
       });
       if (bounds.length > 1) map.fitBounds(bounds, { padding: [30, 30], maxZoom: 15 });
       else if (bounds.length) map.setView(bounds[0], 14);
+      // Pages can draw more once the map exists (bus routes and live buses, js/views/bus.js).
+      if (data.onShow) data.onShow(map, L);
       setTimeout(function () { map.invalidateSize(); }, 50);
       return map;
     });

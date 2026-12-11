@@ -17,13 +17,16 @@ Progress is saved only in the browser on that device (localStorage). There are n
 index.html            the page shell (all pages are drawn by JavaScript)
 css/style.css         the whole design ("clean guidebook": one reading column, theme colours, light + dark mode)
 js/config.js          settings: languages, feedback link, content review date
-js/views/*.js         one file per page (home, checklist, step, jobs, around, help, settings, onboarding)
+js/views/*.js         one file per page (home, checklist, step, jobs, around, bus, help, settings, onboarding)
+js/transit.js         bus times: reads the timetable in data/transit/ and live times from the relay
 js/*.js               the engine: storage, translations, routing, small UI helpers
 data/steps.js         THE CHECKLIST: each step's label, phase and official links
 data/links.js         every official link in one place
 data/places.js        campuses, bus routes, job-search cities, map searches
 data/job-boards.js    Indeed / Job Bank / MyCareer search links
 data/help.js          phone numbers for the Help page
+data/transit/         Niagara Transit's timetable, made small for phones (built by tools/build-transit.mjs)
+relay/                the live bus relay (a free Cloudflare Worker), see relay/README.md
 lang/en.js            all English text (the master file for translations)
 lang/<code>.js        other languages
 img/                  app icon
@@ -58,6 +61,10 @@ tools/                checkers for links and content (need Node.js)
 Then raise `VERSION` in `sw.js`.
 
 **Bus routes:** they're in `data/places.js`, copied word for word from Niagara Transit's Niagara College page. Re-check them every term.
+
+**Bus timetable (when Niagara Transit changes its schedule, about every 6 weeks):** run `node tools/build-transit.mjs`, then commit the `data/transit/` folder. It downloads Niagara Transit's open GTFS timetable and rebuilds the files the bus pages read. The bus pages say so when the timetable has ended, and the Buses page shows the dates it covers.
+
+**Live buses:** see `relay/README.md`. Until the relay is running, `liveBusUrl` in `js/config.js` stays empty and the bus pages show timetable times.
 
 **After changing any file on the live site:** raise `VERSION` in `sw.js` so phones get the new version.
 

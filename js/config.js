@@ -21,6 +21,11 @@ FS.config = {
     knight: '',
   },
 
+  // Live buses: the address of the relay in relay/worker.js once it is running (see relay/README.md),
+  // for example 'https://first-steps-bus.<your-name>.workers.dev/live'.
+  // Leave it as '' and the bus pages show timetable times only.
+  liveBusUrl: '',
+
   // Where progress is saved on the phone (localStorage). Change the version
   // only if you change the shape of the saved data.
   storageKey: 'firstStepsNiagara.v1',

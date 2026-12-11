@@ -339,7 +339,7 @@ In dark mode the app icon gets a 1px white ring at 14% so the navy icon stays vi
 
 **The Phase Marker Rule.** Phase colours are small markers and the checklist line, nothing else. They are never text, never a fill behind text and never a second accent.
 
-**The Meaning Colour Rule.** Orange means "rules that change", red means emergency or a destructive action, and green means done or a safety tip. Don't use these three for decoration.
+**The Meaning Colour Rule.** Orange means "rules that change" (and, on bus times, a bus running late or early), red means emergency or a destructive action, and green means done, a safety tip, or a bus that is on time. Don't use these three for decoration.
 
 ## Typography
 
@@ -514,6 +514,13 @@ Your progress, drawn as one quiet line in the theme colour.
 
 ### U-Pass on Get around
 The same open section as the next step on Home: a Headline title, `ink-2` text capped at 44ch, and a filled + secondary button pair, closed by a hairline. Bus routes below it are rows led by route-number plates (`ink` ground, `page` text, at least 56px wide, 30px tall, 15px/700 tabular).
+
+### Bus times (Get around, #/bus, #/bus/route, #/bus/stop)
+- **Search:** the jobs search field (52px, 1.5px `rule-strong` ring, `tint` ring on focus) under a quiet 16px `ink-2` label. While the student types, results replace the list below: routes first, then stops (a pin icon, the stop name, "Stop WLC · 34, 60, 65").
+- **Departure row:** a list row led by the route-number plate (52px wide here), the destination as the title, the stop name as a 15px `ink-2` line when the list covers more than one stop, and a right-aligned time block. The time is 18px/700 tabular: "Now", "4 min", or a clock time an hour or more away. Under it is a 14px status: `green` "On time", `orange` "3 min late" or "2 min early" when the time is live, or the timetable clock time in `ink-2`. No badges and no pulsing "live" dots: the words say it.
+- **Route page:** the title leads with a large route-number plate (64px, 38px tall). Then come the buses running now, the map, and the stops. The stops are a vertical line in the theme colour with 12px rings, the same device as the line of stops, and the next two times under each stop. A bus sits on the stop it is heading to as a filled theme-colour circle with a white bus icon and a bold "Bus arriving in 5 min · On time". Two destinations use the segmented control; three or more use chips.
+- **On the map:** the route is a 4px theme-colour line, stops are small white rings in `ink`, and each live bus is a small `ink` plate with its route number, like the sign on the bus.
+- **Small print:** every list of times ends with one line saying whether the times are live or from the timetable, when they were updated, and "Check the Transit app before you go."
 
 ### Emergency panel on Help
 The one panel. A `red-soft` ground, 16px corners and 20px padding hold a 22px/700 `red` title, a short line of text, and a large full-width red "Call 911" button with a phone icon. No shadow.

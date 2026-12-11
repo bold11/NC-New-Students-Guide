@@ -38,6 +38,7 @@ A student-made companion, not an official college site. Its mechanism is filteri
 - About 29 checklist steps, each labelled All students, Domestic or International, with official links and a last-checked date. Steps whose rules change often carry a warning.
 - Progress, profile and last job search are stored only in localStorage. No accounts, no analytics, no personal data collected.
 - The jobs page is quick links only: Indeed, Job Bank (postal code + km) and NC MyCareer (NC login), with no job API or server.
+- Buses (2026-12-11, ADR-011): next departures from the campus, search for any route or stop, a page per route and per stop. Times come from Niagara Transit's open GTFS timetable (stored in the site), and live positions and arrival times from its GTFS-Realtime feed through one small free relay (a Cloudflare Worker), because the feed is plain http without permission for other sites. The site itself stays static. Live times are labelled as live, and every bus page says to check the Transit app before you go.
 - Languages: English first. French, Hindi, Punjabi (Gurmukhi), Chinese (Simplified) and Mongolian (Cyrillic) are added after the English build; until a native speaker reviews them, they are marked as draft translations.
 - Feedback link: the user fills it in later in `js/config.js`.
 

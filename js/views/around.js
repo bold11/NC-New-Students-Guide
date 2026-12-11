@@ -1,4 +1,5 @@
-/* #/around: the U-Pass, your bus, official routes and stops at your campus, and a map of your area. */
+/* #/around: the U-Pass, next buses (live when connected) and bus search, your bus, official routes
+   and stops at your campus, and a map of your area. */
 window.FS = window.FS || {};
 FS.views = FS.views || {};
 
@@ -28,13 +29,14 @@ FS.views = FS.views || {};
       '</div>' +
     '</section>';
 
+    // Each route opens its own page with live buses and stops ("60 / 65" opens both).
     var routeRow = function (r) {
       return ui.row({
+        href: '#/bus/route/' + r.number.replace(/\s*\/\s*/g, ','),
         lead: '<span class="route-no">' + esc(r.number) + '</span>',
         titleHtml: ui.routeName(r.name),
         title: '',
         sub: r.seasonal ? t('around.seasonal') : t('around.kind.' + r.kind),
-        cls: 'row--static',
       });
     };
 
@@ -69,6 +71,7 @@ FS.views = FS.views || {};
       '<header class="large-title"><h1>' + esc(t('around.title')) + '</h1>' +
         '<p class="large-title__sub">' + esc(ui.campusName(profile)) + '</p></header>' +
       pass +
+      FS.busUI.campusBlock(profile) +
       yourBus +
       ui.group({
         header: t('around.routesTitle'),
@@ -111,6 +114,7 @@ FS.views = FS.views || {};
       html: html,
       mount: function (root) {
         FS.map.mount(root);
+        FS.busUI.mountCampus(root, profile);
         root.addEventListener('click', function (e) {
           var chip = e.target.closest('[data-filter]');
           if (!chip) return;

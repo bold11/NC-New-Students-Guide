@@ -1,7 +1,7 @@
 /* Offline mode. After the first visit (over https), the site keeps working without internet,
    which helps new arrivals who don't have a phone plan yet.
    When you change any file, raise VERSION so phones download the new files. */
-var VERSION = 'first-steps-2026-12-11-10';
+var VERSION = 'first-steps-2026-12-11-11';
 
 var FILES = [
   './',
@@ -25,6 +25,7 @@ var FILES = [
   'js/model.js',
   'js/ui.js',
   'js/map.js',
+  'js/transit.js',
   'data/map-places.js',
   'vendor/leaflet/leaflet.js',
   'vendor/leaflet/leaflet.css',
@@ -36,6 +37,7 @@ var FILES = [
   'js/views/step.js',
   'js/views/jobs.js',
   'js/views/around.js',
+  'js/views/bus.js',
   'js/views/help.js',
   'js/views/settings.js',
   'data/links.js',
@@ -71,9 +73,23 @@ self.addEventListener('activate', function (event) {
 });
 
 // Serve from the phone first (fast, works offline), and refresh the copy in the background.
+// The bus timetable list (data/transit/index.json) asks the network first, so a new timetable
+// shows up the same day; the copy on the phone is the fallback when offline.
+// Live bus times come from another site (the relay) and are never stored.
 self.addEventListener('fetch', function (event) {
   var req = event.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  if (/\/data\/transit\/index\.json$/.test(new URL(req.url).pathname)) {
+    event.respondWith(
+      caches.open(VERSION).then(function (cache) {
+        return fetch(req).then(function (res) {
+          if (res && res.ok) cache.put(req, res.clone());
+          return res;
+        }).catch(function () { return cache.match(req, { ignoreSearch: true }); });
+      })
+    );
+    return;
+  }
   event.respondWith(
     caches.open(VERSION).then(function (cache) {
       return cache.match(req, { ignoreSearch: true }).then(function (cached) {

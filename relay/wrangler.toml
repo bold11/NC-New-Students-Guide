@@ -1,0 +1,5 @@
+# Cloudflare Worker settings for the live bus relay. Deploy from this folder: npx wrangler deploy
+name = "first-steps-bus"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true

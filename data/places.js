@@ -9,6 +9,9 @@ FS.campuses = {
   welland: {
     address: '100 Niagara College Blvd, Welland, ON L3C 7L3',
     jobCity: 'welland',
+    // Niagara Transit stop codes at the college (shown as "Stop WLC" etc.): the loading zone
+    // outside the front door, and the Rice Rd (502) stop at Chippawayan Tr. Used for "Next buses".
+    busStops: ['WLC', '4070'],
     routes: [
       { number: '502', name: 'Rice Rd', kind: 'local' },
       { number: '503', name: 'First Ave', kind: 'local' },
@@ -21,6 +24,7 @@ FS.campuses = {
   notl: {
     address: '135 Taylor Rd, Niagara-on-the-Lake, ON L0S 1J0',
     jobCity: 'notl',
+    busStops: ['GDC'], // the loading zone outside the front doors
     routes: [
       { number: '40 / 45', name: 'Niagara Falls ⬌ Niagara College (NOTL) ⬌ St. Catharines', kind: 'regional' },
       { number: '34', name: 'Niagara College Campus Link', kind: 'link', seasonal: true },
