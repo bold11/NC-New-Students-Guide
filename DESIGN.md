@@ -401,7 +401,7 @@ The root size is 106.25% (17px), and every size is in rem. On iPhone and iPad, `
 - 1000px: two columns on pages made of several sections (see The column). When the window is at least 640px tall, the next step on Home and a route's map stick 84px from the top (below the menu) while the other column scrolls.
 - 1024px: the map box grows from 250 to 320px.
 
-**Touch.** Every target is at least 44px. Rows are at least 48px, buttons 48px (54px when large), and checklist checks are 44px hit areas around a 20px ring.
+**Touch.** Every target is at least 44px. Rows are at least 48px, buttons 48px (54px when large), and checklist checks are 44px hit areas around a 20px ring. Every control answers the moment a finger lands: rows, chips and checklist stops take a `wash-2` ground, filled buttons go to `tint-pressed`, outline buttons fill with `tint-soft`, and tabs, links and icons dim to 60%. The pressed look appears with no fade-in, and controls skip the double-tap-zoom wait (`touch-action: manipulation`). iPhone Safari shows it because `js/app.js` adds an empty touchstart listener.
 
 **Languages.** Headings use `text-wrap: balance`, long words break (`overflow-wrap: break-word`), and buttons in a row wrap onto a new line rather than shrink. Official names stay in English in every language.
 

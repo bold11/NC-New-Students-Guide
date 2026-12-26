@@ -1434,6 +1434,18 @@ input[type="date"].field__input { line-height: 46px; }
   .tabs a.is-active::after { left: 4px; right: 4px; }
 }
 
+/* ---------- Tap feedback ----------
+   Every control answers the moment a finger lands: no wait for a double-tap zoom, and the pressed
+   look appears at once (it still fades out on release). iPhone needs the touchstart listener in js/app.js. */
+a, button, label, summary, input, select { touch-action: manipulation; }
+a:active, button:active, label:active, summary:active, .stop:active { transition-duration: 0s !important; }
+:where(a, button, summary):active { opacity: 0.6; }          /* tabs, back link, gear, text links, map buttons */
+.row:active, .btn:active, .chip:active, .stop__link:active, .pill-btn:active { opacity: 1; } /* these shade instead */
+.stop:active { background-color: var(--wash-2); }
+.btn--filled:active { background: var(--tint-pressed); }
+.btn--secondary:active, .btn--plain:active { background: var(--tint-soft); }
+.btn--tinted:active, .btn--done:active, .btn--destructive:active, .btn--sos:active, .pill-btn:active { filter: brightness(0.92); }
+
 /* ---------- Respect "reduce motion" ---------- */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {

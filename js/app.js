@@ -60,6 +60,8 @@ FS.app = {
     FS.i18n.use(lang).then(function () {
       FS.app.renderChrome();
       FS.app.tuckOnScroll();
+      // iPhone Safari only shows :active (the pressed look, css "Tap feedback") when a touchstart listener exists.
+      document.addEventListener('touchstart', function () {}, { passive: true });
       FS.router.start();
     });
 
