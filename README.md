@@ -62,7 +62,7 @@ Then raise `VERSION` in `sw.js`.
 
 **Bus routes:** they're in `data/places.js`, copied word for word from Niagara Transit's Niagara College page. Re-check them every term.
 
-**Bus timetable (when Niagara Transit changes its schedule, about every 6 weeks):** run `node tools/build-transit.mjs`, then commit the `data/transit/` folder. It downloads Niagara Transit's open GTFS timetable and rebuilds the files the bus pages read. The bus pages say so when the timetable has ended, and the Buses page shows the dates it covers.
+**Bus timetable (when Niagara Transit changes its schedule, about every 6 weeks):** run `node tools/build-transit.mjs`, then commit the `data/transit/` folder. It downloads Niagara Transit's open GTFS timetable and rebuilds the files the bus pages read. The bus pages say so when the timetable has ended, and the Buses page shows the dates it covers. Niagara Transit usually posts the next timetable about 10 days before it starts. If the downloaded one starts in the future, the script warns you: save the zip, then run it with both files, `node tools/build-transit.mjs current.zip next.zip` (the site switches on the day the new one starts). The current one can be downloaded again from Mobility Database (feed tld-859).
 
 **Live buses:** see `relay/README.md`. Until the relay is running, `liveBusUrl` in `js/config.js` stays empty and the bus pages show timetable times.
 

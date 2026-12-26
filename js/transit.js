@@ -30,7 +30,9 @@ FS.transit = (function () {
     if (data) return Promise.resolve(data);
     if (loadingIndex) return loadingIndex;
     loadingIndex = getJSON(BASE + 'index.json').then(function (raw) {
-      var d = { version: raw.version, from: raw.from, to: raw.to, services: raw.services, routes: {}, routeList: [], stops: {}, stopList: [] };
+      // Usually one timetable; two when Niagara Transit has already published the next one (tools/build-transit.mjs).
+      var feeds = raw.feeds || [{ version: raw.version, from: raw.from, to: raw.to, services: raw.services }];
+      var d = { feeds: feeds, from: feeds[0].from, to: feeds[feeds.length - 1].to, routes: {}, routeList: [], stops: {}, stopList: [] };
       raw.routes.forEach(function (r) {
         var o = { id: r[0], short: r[1], name: r[2], color: r[3], key: fold(r[1] + ' ' + r[2]) };
         d.routes[o.id] = o;
@@ -47,25 +49,37 @@ FS.transit = (function () {
     return loadingIndex;
   }
 
-  // One route's stop patterns and trips. Trip times become seconds after the start of the service day.
+  // The timetable for a day: the newest one that has started by then.
+  // shortcut: chosen by today's date, so on a new timetable's first night the old one's after-midnight trips are missed; fine for one night.
+  function feedFor(d, ymd) {
+    for (var i = d.feeds.length - 1; i > 0; i--) if (ymd >= d.feeds[i].from) return d.feeds[i];
+    return d.feeds[0];
+  }
+
+  // One route's stop patterns and trips, from today's timetable. Trip times become seconds after the start of the service day.
   function route(id) {
-    if (routeFiles[id]) return routeFiles[id];
-    routeFiles[id] = index().then(function (d) {
-      return getJSON(BASE + d.version + '/r-' + encodeURIComponent(id) + '.json');
-    }).then(function (r) {
-      r.byTrip = {};
-      r.patterns.forEach(function (p) {
-        p.trips = p.trips.map(function (raw) {
-          var times = [raw[2]];
-          for (var i = 3; i < raw.length; i++) times.push(times[times.length - 1] + raw[i]);
-          var trip = { id: raw[0], service: raw[1], times: times, pattern: p };
-          r.byTrip[trip.id] = trip;
-          return trip;
-        });
+    return index().then(function (d) {
+      var feed = feedFor(d, parts(new Date()).ymd);
+      var key = feed.version + '/r-' + encodeURIComponent(id) + '.json';
+      if (!routeFiles[key]) routeFiles[key] = getJSON(BASE + key).then(function (r) { return readRoute(r, feed); })
+        .catch(function (e) { delete routeFiles[key]; throw e; });
+      return routeFiles[key];
+    });
+  }
+
+  function readRoute(r, feed) {
+    r.services = feed.services;
+    r.byTrip = {};
+    r.patterns.forEach(function (p) {
+      p.trips = p.trips.map(function (raw) {
+        var times = [raw[2]];
+        for (var i = 3; i < raw.length; i++) times.push(times[times.length - 1] + raw[i]);
+        var trip = { id: raw[0], service: raw[1], times: times, pattern: p };
+        r.byTrip[trip.id] = trip;
+        return trip;
       });
-      return r;
-    }).catch(function (e) { delete routeFiles[id]; throw e; });
-    return routeFiles[id];
+    });
+    return r;
   }
 
   // ---------- Niagara's clock ----------
@@ -94,8 +108,8 @@ FS.transit = (function () {
     return (zeroCache[ymd] = (noon - offset) / 1000 - 12 * 3600);
   }
 
-  function runs(serviceId, ymd) {
-    var s = data && data.services[serviceId];
+  function runs(services, serviceId, ymd) {
+    var s = services[serviceId];
     if (!s) return false;
     if (s.remove.indexOf(ymd) !== -1) return false;
     if (s.add.indexOf(ymd) !== -1) return true;
@@ -206,7 +220,7 @@ FS.transit = (function () {
               for (var di = 0; di < days.length; di++) {
                 var t = dayZero(days[di]) + tr.times[k];
                 if (t < now - 1800 || t > now + horizon) continue;
-                if (!runs(tr.service, days[di])) continue;
+                if (!runs(r.services, tr.service, days[di])) continue;
                 list.push(applyLive({ route: r.id, pattern: p, trip: tr.id, stop: p.stops[k], sched: t }));
               }
             }
