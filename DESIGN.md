@@ -265,7 +265,7 @@ Colour is spent sparingly, and every use means something. The student's own them
 The density is phone-first and airy: reading text at 17px with a 1.6 line height, tap targets of at least 44px, 40px between sections, and a slim top menu that slides away while you read. The design works in light and dark mode, in six languages across five scripts, with the phone's own text size and with reduced motion. It replaces the earlier "Apple-like simplicity" style (inset grouped lists, a translucent tab bar, navy hero cards, drifting bubbles). The direction contract names what it refuses: the app-dashboard pile of cards, bubbles and badges. PRODUCT.md adds one durable limit: the site is always shown as student-made, with no Niagara College logo, crest or wordmark.
 
 **Key Characteristics:**
-- One centred 36rem reading column on every screen, desktop included.
+- One 36rem reading column on phones and tablets. From 1000px, pages made of several sections open into two columns; pages you read top to bottom keep one.
 - A white page, navy-black ink, grey secondary ink and 1px hairline rules. No cards and no shadows around content.
 - Real sentence-case headings (20px, bold) instead of small uppercase labels.
 - One student-chosen theme colour, used only on links, buttons, controls, the active tab and the line of stops.
@@ -376,7 +376,7 @@ The root size is 106.25% (17px), and every size is in rem. On iPhone and iPad, `
 
 ## Layout
 
-**The column.** One centred reading column, `measure` (36rem, about 70 characters per line) plus an 18px `gutter` on each side. The gutter widens to the safe-area inset on phones with a notch. It is the same single column on every screen size, desktop included. Only the top menu is wider (64rem). Setup and welcome screens use a slightly narrower 32rem column with no menu.
+**The column.** One centred reading column, `measure` (36rem, about 70 characters per line) plus an 18px `gutter` on each side. The gutter widens to the safe-area inset on phones with a notch. From 1000px, pages made of several sections (Home, Get around, Jobs, Help, a bus route or stop) wrap them in `.split` (`FS.ui.split(main, side)`): two equal columns 64px apart, as wide as the top menu (64rem). The main section sits left (the next step, the U-Pass and buses, the job search, the 911 panel, a route's map, a stop's next buses) and the rest sits right. Phones get the same sections in the same order, one under another. A step, the checklist, Settings and the all-routes list keep the one 36rem column. Setup and welcome screens use a slightly narrower 32rem column with no menu.
 
 **The vertical rhythm of a page:**
 1. Page title block: 32px above (44px from 760px) and 28px below. It holds a 16px `ink-2` subline 8px under the title, and on Home an optional "Classes start in N days" line.
@@ -397,6 +397,8 @@ The root size is 106.25% (17px), and every size is in rem. On iPhone and iPad, `
 - 700px: the welcome QR code grows from 112 to 140px, and its title switches to the computer wording.
 - 720px: how-to numerals hang in the left margin.
 - 760px: the menu fits on one row, and titles step up.
+- Under 375px: tabs tighten (4px padding, 13.6px text, spread edge to edge) so all five fit at 320px in every language.
+- 1000px: two columns on pages made of several sections (see The column). When the window is at least 640px tall, the next step on Home and a route's map stick 84px from the top (below the menu) while the other column scrolls.
 - 1024px: the map box grows from 250 to 320px.
 
 **Touch.** Every target is at least 44px. Rows are at least 48px, buttons 48px (54px when large), and checklist checks are 44px hit areas around a 20px ring.
@@ -404,7 +406,7 @@ The root size is 106.25% (17px), and every size is in rem. On iPhone and iPad, `
 **Languages.** Headings use `text-wrap: balance`, long words break (`overflow-wrap: break-word`), and buttons in a row wrap onto a new line rather than shrink. Official names stay in English in every language.
 
 ### Named Rules
-**The One Column Rule.** Every page is one 36rem column at every width. Wider screens get more margin, not more columns, sidebars or side-by-side cards.
+**The Reading Column Rule.** Text you read top to bottom stays in one column at most 36rem wide. From 1000px, a page made of separate sections (Home, Get around, Jobs, Help, a bus route or stop) opens into two equal columns, main section left; a step, the checklist and Settings keep one centred column. Never a sidebar of cards, and never a step's text split across columns.
 
 **The Text Edge Rule.** Text always starts on the column edge. Hover grounds, hairline insets and hanging numerals reach outside the column so the text doesn't have to move.
 
@@ -529,7 +531,7 @@ The one panel. A `red-soft` ground, 16px corners and 20px padding hold a 22px/70
 Lists without row hover: each item is a 24px icon, a name (17px/600), a 16px `ink-2` description or address (with tabular distance in km), and a wrap of pill buttons. Each item has 16px of padding above and below, with a hairline between items. A place list shows a type icon only when it mixes kinds of place; a list of one kind drops the icon.
 
 ### Map box
-- **Placeholder:** a 250px box (320px from 1024px) with 12px corners and a 1px inset `rule` ring. Its ground is `wash` with a quiet 32px street grid drawn in `rule`. Nothing loads until the student taps the centred "Show map" button (on `page`, with a `tint` map icon and a 14px note). Loading, offline and failed states replace the button with a centred line of 15px `ink-2` text.
+- **Placeholder:** a 250px box, kept under 55% of the screen height on phones (at least 190px, so it fits a phone turned sideways), 320px from 1024px, and `min(60vh, 520px)` in a main column with 12px corners and a 1px inset `rule` ring. Its ground is `wash` with a quiet 32px street grid drawn in `rule`. Nothing loads until the student taps the centred "Show map" button (on `page`, with a `tint` map icon and a 14px note). Loading, offline and failed states replace the button with a centred line of 15px `ink-2` text.
 - **Map:** OpenStreetMap tiles toned down (saturation 35%). In dark mode they are inverted and dimmed. Pins are white-ringed circles in a fixed colour per place type, separate from the theme colour, so place types read on the map.
 
 ### Inputs and fields

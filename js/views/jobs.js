@@ -68,7 +68,7 @@ FS.views.jobs = function (params, profile) {
   var html =
     '<header class="large-title"><h1>' + esc(t('jobs.title')) + '</h1>' +
       '<p class="large-title__sub">' + esc(t('jobs.subtitle')) + '</p></header>' +
-    '<div class="search">' +
+    ui.split('<div class="search">' +
       '<label class="search__label" for="job-what">' + esc(t('jobs.whatLabel')) + '</label>' +
       '<div class="search__field">' + ui.icon('search') +
         '<input id="job-what" type="search" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="none" spellcheck="false"' +
@@ -85,12 +85,12 @@ FS.views.jobs = function (params, profile) {
       body: '<label class="row row--switch" for="job-pt"><span class="row__text"><span class="row__title">' + esc(t('jobs.partTime')) + '</span></span>' +
         '<input class="switch" type="checkbox" id="job-pt" role="switch"' + (s.partTime ? ' checked' : '') + '></label>',
       footer: t('jobs.partTimeNote'),
-    }) +
+    }),
     ui.group({ header: t('jobs.searchOn'), body: boards }) +
     work +
     ui.group({ header: t('jobs.safetyTitle'), body: '<ul class="tips">' + tips + '</ul>' }) +
     ui.group({ header: t('jobs.rightsTitle'), body: ui.linkRow('minimumWage') + ui.linkRow('employmentStandards') + ui.linkRow('antiFraud') }) +
-    ui.group({ header: t('jobs.helpTitle'), body: ui.linkRow('ncCareerServices') + ui.linkRow('ncMyCareer') }) +
+    ui.group({ header: t('jobs.helpTitle'), body: ui.linkRow('ncCareerServices') + ui.linkRow('ncMyCareer') })) +
     ui.notOfficial();
 
   return {

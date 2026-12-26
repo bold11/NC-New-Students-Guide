@@ -74,10 +74,10 @@ FS.views.home = function (params, profile) {
     '<header class="large-title"><h1>' + esc(t('home.title')) + '</h1>' +
       '<p class="large-title__sub">' + (about.name ? esc(t('home.hi', { name: about.name })) + ' ' : '') +
         esc(t('labels.' + profile.type + 'Student')) + ' · ' + esc(ui.campusName(profile)) + '</p>' + countdown + '</header>' +
-    hero +
-    (coming ? ui.group({ header: t('home.comingUp'), body: coming }) : '') +
-    (rules ? ui.group({ header: t('home.rulesTitle'), body: rules, footer: t('home.rulesFooter') }) : '') +
-    ui.group({ header: t('home.shortcuts'), body: shortcuts }) +
+    ui.split(hero,
+      (coming ? ui.group({ header: t('home.comingUp'), body: coming }) : '') +
+      (rules ? ui.group({ header: t('home.rulesTitle'), body: rules, footer: t('home.rulesFooter') }) : '') +
+      ui.group({ header: t('home.shortcuts'), body: shortcuts })) +
     ui.notOfficial();
 
   return {

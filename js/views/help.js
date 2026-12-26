@@ -46,15 +46,15 @@ FS.views.help = function (params, profile) {
 
   var html =
     '<header class="large-title' + (ui.mascot('knight') ? ' mascot-row' : '') + '"><h1>' + esc(t('help.title')) + '</h1>' + ui.mascot('knight') + '</header>' +
-    emergency +
+    ui.split(emergency +
     '<section class="group" aria-labelledby="talk-h"><h2 class="group__header" id="talk-h">' + esc(t('help.talkTitle')) + '</h2>' +
-      '<div class="group__body">' + talk + '</div></section>' +
+      '<div class="group__body">' + talk + '</div></section>',
     ui.group({ header: t('help.collegeTitle'), body: college }) +
     ui.group({
       header: t('help.safetyTitle'),
       body: FS.helpSafety.map(function (id) { return ui.linkRow(id); }).join(''),
       footer: t('help.safetyFooter'),
-    }) +
+    })) +
     ui.notOfficial();
 
   return { title: t('help.title'), tab: 'help', settings: true, html: html };

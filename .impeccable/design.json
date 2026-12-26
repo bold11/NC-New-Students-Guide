@@ -891,8 +891,8 @@
         "section": "typography"
       },
       {
-        "name": "The One Column Rule",
-        "body": "Every page is one 36rem column at every width. Wider screens get more margin, not more columns, sidebars or side-by-side cards.",
+        "name": "The Reading Column Rule",
+        "body": "Text you read top to bottom stays in one column at most 36rem wide. From 1000px, a page made of separate sections (Home, Get around, Jobs, Help, a bus route or stop) opens into two equal columns, main section left; a step, the checklist and Settings keep one centred column. Never a sidebar of cards, and never a step's text split across columns.",
         "section": "layout"
       },
       {

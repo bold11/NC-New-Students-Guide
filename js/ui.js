@@ -94,6 +94,11 @@ FS.ui = (function () {
       '</section>';
   }
 
+  // Two columns side by side on wide screens (css: .split); one column, in this same order, on phones.
+  function split(main, side) {
+    return '<div class="split"><div class="split__main">' + main + '</div><div class="split__side">' + side + '</div></div>';
+  }
+
   // Your progress as one quiet line of stops. Filled stops are done,
   // the ring is your next step, and the line only fills in behind you.
   function routeStrip(profile) {
@@ -256,7 +261,7 @@ FS.ui = (function () {
     colourPicker: colourPicker, bindColourPicker: bindColourPicker, mascot: mascot,
     aboutFields: aboutFields, readAbout: readAbout,
     esc: esc, rich: rich, icon: icon, tile: tile, tag: tag, phasePill: phasePill, date: date,
-    row: row, linkRow: linkRow, group: group, routeStrip: routeStrip, notOfficial: notOfficial,
+    row: row, linkRow: linkRow, group: group, split: split, routeStrip: routeStrip, notOfficial: notOfficial,
     campusName: campusName, stepTile: stepTile, routeName: routeName, placeRow: placeRow, mapSection: mapSection,
   };
 })();

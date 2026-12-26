@@ -70,7 +70,7 @@ FS.views = FS.views || {};
     var html =
       '<header class="large-title"><h1>' + esc(t('around.title')) + '</h1>' +
         '<p class="large-title__sub">' + esc(ui.campusName(profile)) + '</p></header>' +
-      pass +
+      ui.split(pass +
       FS.busUI.campusBlock(profile) +
       yourBus +
       ui.group({
@@ -88,7 +88,7 @@ FS.views = FS.views || {};
             sub: FS.transitPhone.display + ' · ' + t('around.customerHours'),
           }),
       }) +
-      ui.group({ header: t('around.planTitle'), body: ui.linkRow('nrtHome') + ui.linkRow('nrtNcStudents') + ui.linkRow('ncParkingTransit') + ui.linkRow('ncsacTransit') }) +
+      ui.group({ header: t('around.planTitle'), body: ui.linkRow('nrtHome') + ui.linkRow('nrtNcStudents') + ui.linkRow('ncParkingTransit') + ui.linkRow('ncsacTransit') }),
       '<div class="chip-row" role="group" aria-label="' + esc(t('map.filter.label')) + '">' + chips + '</div>' +
       ui.mapSection({
         key: 'area', // one key, so an open map stays open when you change the filter
@@ -104,7 +104,7 @@ FS.views = FS.views || {};
           href: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(campus.address),
           external: true, tile: ['graduationCap', 'navy'], title: ui.campusName(profile), sub: campus.address,
         }) + ui.linkRow('ncMaps'),
-      }) +
+      })) +
       ui.notOfficial();
 
     return {

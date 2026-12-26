@@ -279,7 +279,7 @@ FS.busUI = (function () {
 
           holder.innerHTML =
             '<div class="callout-list" data-alerts></div>' +
-            '<section class="group" data-now-group hidden><h2 class="group__header">' + esc(t('bus.busesNow')) + '</h2><div class="group__body" data-now></div></section>' +
+            FS.ui.split('<section class="group" data-now-group hidden><h2 class="group__header">' + esc(t('bus.busesNow')) + '</h2><div class="group__body" data-now></div></section>' +
             '<section class="group" aria-labelledby="bus-map-h"><h2 class="group__header" id="bus-map-h">' + esc(t('bus.mapTitle')) + '</h2><div class="group__body">' +
               '<div class="mapbox" data-map="' + esc(mapKey) + '">' +
                 '<div class="mapbox__canvas" role="region" aria-label="' + esc(t('map.mapLabel', { title: title })) + '"></div>' +
@@ -287,9 +287,9 @@ FS.busUI = (function () {
                 '<p class="mapbox__state mapbox__state--loading">' + esc(t('map.loading')) + '</p>' +
                 '<p class="mapbox__state mapbox__state--offline">' + esc(t('map.offline')) + '</p>' +
                 '<p class="mapbox__state mapbox__state--failed">' + esc(t('map.failed')) + '</p>' +
-              '</div></div></section>' +
+              '</div></div></section>',
             '<section class="group" aria-labelledby="bus-stops-h"><h2 class="group__header" id="bus-stops-h">' + esc(t('bus.stops')) + '</h2>' +
-              picker + '<ol class="ride" data-ride></ol><p class="group__footer" data-foot></p></section>';
+              picker + '<ol class="ride" data-ride></ol><p class="group__footer" data-foot></p></section>');
           FS.map.mount(holder);
 
           holder.addEventListener('click', function (e) {
@@ -402,8 +402,8 @@ FS.busUI = (function () {
           });
 
           holder.innerHTML =
-            '<section class="group"><h2 class="group__header">' + esc(t('bus.nextBuses')) + '</h2><div class="group__body" data-deps>' + B.loading() + '</div>' +
-              '<p class="group__footer" data-foot></p></section>' +
+            FS.ui.split('<section class="group"><h2 class="group__header">' + esc(t('bus.nextBuses')) + '</h2><div class="group__body" data-deps>' + B.loading() + '</div>' +
+              '<p class="group__footer" data-foot></p></section>',
             FS.ui.group({ header: t('bus.routesHere'), body: s.routes.map(function (rid) { return d.routes[rid]; }).filter(Boolean).map(B.routeRow).join('') }) +
             '<section class="group"><h2 class="group__header">' + esc(t('bus.mapTitle')) + '</h2><div class="group__body">' +
               '<div class="mapbox" data-map="' + esc(mapKey) + '">' +
@@ -414,7 +414,7 @@ FS.busUI = (function () {
                 '<p class="mapbox__state mapbox__state--failed">' + esc(t('map.failed')) + '</p>' +
               '</div>' +
               FS.ui.row({ href: FS.directionsUrl(s.lat, s.lon), external: true, tile: ['navigation', 'gray'], title: t('bus.directions') }) +
-            '</div></section>';
+            '</div></section>');
           FS.map.mount(holder);
 
           var list = holder.querySelector('[data-deps]'), foot = holder.querySelector('[data-foot]');

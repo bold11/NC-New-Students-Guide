@@ -964,6 +964,7 @@ a.row:active, button.row:active, label.row:active { background: var(--wash-2); }
   transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
 }
 .chip:hover { background: var(--wash); }
+.chip:active { background: var(--wash-2); }
 .chip[aria-pressed="true"] { background: var(--tint-fill); color: #fff; box-shadow: none; font-weight: 600; }
 @media (min-width: 640px) {
   .chip-row { flex-wrap: wrap; overflow: visible; margin-left: 0; margin-right: 0; padding-left: 0; padding-right: 0; }
@@ -1261,6 +1262,7 @@ a.row:active, button.row:active, label.row:active { background: var(--wash-2); }
 .mapbox {
   position: relative;
   height: 250px;
+  height: clamp(190px, 55svh, 250px); /* shorter on a phone turned sideways */
   margin: 6px 0 4px;
   overflow: hidden;
   border-radius: var(--radius);
@@ -1409,6 +1411,27 @@ input[type="date"].field__input { line-height: 46px; }
 
 @media (min-width: 1024px) {
   .mapbox { height: 320px; }
+}
+
+/* ---------- Two columns on laptops and landscape tablets ----------
+   Pages made of several sections (Home, Get around, Jobs, Help, a bus route or stop) wrap them in
+   .split (FS.ui.split): main column left, the rest right, as wide as the top menu. Pages you read
+   top to bottom (a step, the checklist, Settings) keep the one centred column. */
+@media (min-width: 1000px) {
+  #app:has(.split) { max-width: 64rem; }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 64px; }
+  .split__main .mapbox { height: min(60vh, 520px); }
+}
+/* The next step, or the route map, stays in view while you scroll the other column (below the 60px menu). */
+@media (min-width: 1000px) and (min-height: 640px) {
+  .split__main > .hero, .split__main > .group:has(.mapbox) { position: sticky; top: 84px; }
+}
+
+/* Small phones (under 375px): all five tabs fit without scrolling, first tab still in line with the logo. */
+@media (max-width: 374px) {
+  .tabs { justify-content: space-between; padding: 0 calc(var(--pad) - 4px); }
+  .tabs a { padding: 0 4px; font-size: 0.8rem; }
+  .tabs a.is-active::after { left: 4px; right: 4px; }
 }
 
 /* ---------- Respect "reduce motion" ---------- */
